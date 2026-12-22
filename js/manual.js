@@ -5,6 +5,17 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const W2020 = '<span class="pill warn" title="Puede haber cambiado en tu 2020">⚠️ verificar en 2020</span>';
 const BOL = '<span class="pill ok">versión Bolivia</span>';
 
+export const WHEEL_STEPS = [
+    'Detén el auto en suelo firme y plano, pon freno de mano y primera o reversa. Prende las balizas y coloca el triángulo.',
+    'Saca el repuesto, el gato y las herramientas del baúl, bajo la alfombra.',
+    'Afloja una vuelta los 4 tornillos de la rueda con el auto todavía en el suelo.',
+    'Coloca el gato en la marca del zócalo más cercana a la rueda, con su ranura bien encajada, sobre suelo plano.',
+    'Sube el auto hasta que la rueda se despegue unos centímetros. Nunca te metas debajo del auto apoyado en el gato.',
+    'Saca los tornillos y la rueda. Monta el repuesto y pon primero el tornillo más cercano a la válvula.',
+    'Pon el resto de los tornillos, baja el auto y apriétalos en cruz.',
+    'Guarda la rueda pinchada sujeta en su lugar. Vuelve a revisar el apriete a los 100 km y repara el neumático pronto.',
+  ];
+
 // ---------- Tablas de datos ----------
 const ENGINE = [
   ['Código del motor', '327A0B8 (el manual lo indica para Perú, Bolivia, Ecuador y Colombia; en otros mercados 327A055)', true],
@@ -115,7 +126,7 @@ const TOPICS = [
   { g: 'arranque', t: 'Cómo dar arranque según el manual', k: 'arrancar encender llave embrague', b: `
     <ol class="list-plain"><li>Freno de mano puesto y cambio en neutro.</li><li>Pisa el embrague a fondo, sin acelerar.</li><li>Gira la llave a AVV y suéltala cuando el motor arranque.</li><li>Si no arranca, vuelve la llave a STOP antes de intentar otra vez: el conmutador no deja repetir sin pasar por STOP.</li><li>Con el motor caliente, deja la llave unos segundos en MAR antes de arrancar para que la bomba llene el sistema.</li></ol>
     <p class="small">El auto tiene catalizador: no lo arranques empujando, remolcando ni en bajada, porque la gasolina puede llegar al catalizador y dañarlo.</p>` },
-  { g: 'arranque', t: 'Interruptor de corte de gasolina por choque', w: true, k: 'inercial bomba corte golpe choque pulsador no arranca', b: `
+  { g: 'arranque', t: 'Interruptor de corte de gasolina por choque', v3d: '#sim3d?s=auto&h=inercial', w: true, k: 'inercial bomba corte golpe choque pulsador no arranca', b: `
     <div class="card alert small" style="margin:0 0 .6rem">Revísalo primero si el motor se apagó y no vuelve a arrancar: es gratis y toma un minuto.</div>
     <p>Algunas versiones traen un interruptor que corta la bomba de gasolina cuando detecta un golpe fuerte. El manual lo ubica abajo, junto al marco de la puerta del lado del pasajero, o en otras versiones bajo el tablero del lado del conductor, cerca de los pedales.</p>
     <p>Cuando se activa: el motor se apaga, puede aparecer un aviso, las puertas se desbloquean y la luz de techo queda prendida unos 15 minutos.</p>
@@ -124,7 +135,7 @@ const TOPICS = [
   { g: 'arranque', t: 'Llave codificada (Fiat Code)', k: 'inmovilizador llave chip code card duplicado', b: `
     <p>Cada llave tiene un chip. Al dar contacto, la luz de la llave parpadea una vez si el auto la reconoce. Si queda encendida junto con la de motor, el motor no arranca.</p>
     <ul class="list-plain"><li>Vuelve a STOP y luego a MAR. Si sigue, prueba con la otra llave.</li><li>Las llaves no deben recibir golpes fuertes: el chip se daña.</li><li>Para sacar una copia lleva todas las llaves y la tarjeta Code Card al taller: se pueden grabar hasta 8 llaves y las que no lleves dejan de funcionar.</li><li>Guarda la Code Card fuera del auto y anota su número.</li></ul>` },
-  { g: 'arranque', t: 'Arrancar con batería prestada (cables)', k: 'bateria descargada cables puente auxiliar', b: `
+  { g: 'arranque', t: 'Arrancar con batería prestada (cables)', v3d: '#sim3d?s=arranque', k: 'bateria descargada cables puente auxiliar', b: `
     <ol class="list-plain"><li>Usa una batería de igual o algo mayor capacidad.</li><li>Une los bornes positivos (+) de las dos baterías con un cable.</li><li>Une los negativos (−) con el otro cable.</li><li>Arranca el motor.</li><li>Quita los cables en orden inverso.</li></ol>
     <p class="small">Nunca uses un cargador de baterías para arrancar: puede dañar los módulos del motor. Si no arranca tras varios intentos, no insistas. No acerques llamas ni hagas chispas cerca de la batería.</p>` },
   { g: 'arranque', t: 'Después de desconectar la batería', k: 'acelerador drive by wire batería desconectar aprende', b: `
@@ -134,9 +145,9 @@ const TOPICS = [
   // Mantenimiento
   { g: 'mant', t: 'Revisiones cada 500 km o antes de un viaje', k: 'niveles revisar viaje aceite agua frenos', b: `
     <p>Revisa y completa si hace falta:</p><div id="tripChecklist"></div>` },
-  { g: 'mant', t: 'Cómo medir el aceite', k: 'varilla aceite nivel medir', b: `
+  { g: 'mant', t: 'Cómo medir el aceite', v3d: '#sim3d?s=auto&h=aceite', k: 'varilla aceite nivel medir', b: `
     <ul class="list-plain"><li>Auto en terreno plano, motor caliente, unos 10 minutos después de apagarlo.</li><li>El nivel debe quedar entre MIN y MAX en la varilla. De MIN a MAX hay cerca de 1 litro.</li><li>Nunca pases de MAX. Usa el mismo tipo de aceite que ya tiene.</li><li>Después de agregar, haz andar el motor unos segundos, apágalo y vuelve a medir.</li></ul>` },
-  { g: 'mant', t: 'Refrigerante y otros líquidos', k: 'agua refrigerante coolant frenos dirección lavaparabrisas', b: `
+  { g: 'mant', t: 'Refrigerante y otros líquidos', v3d: '#sim3d?s=auto&h=refrigerante', k: 'agua refrigerante coolant frenos dirección lavaparabrisas', b: `
     <ul class="list-plain"><li><b>Refrigerante:</b> se mide con el motor frío; no debe bajar de MIN. Se completa con mitad refrigerante orgánico rojo (OAT) y mitad agua pura. No uses el verde ni lo mezcles. El sistema trabaja con presión: no abras la tapa en caliente.</li><li><b>Dirección hidráulica:</b> con el motor frío, entre MIN y MAX. Si baja seguido, hay una fuga. No mantengas el volante girado a tope.</li><li><b>Frenos:</b> solo DOT 4. Es corrosivo para la pintura. Cámbialo cada 2 años porque absorbe humedad.</li><li><b>Lavaparabrisas:</b> 75 % agua y 25 % limpiador.</li></ul>` },
   { g: 'mant', t: 'Uso severo: cambiar antes', k: 'severo tierra polvo ciudad taxi', b: `
     <p>El manual pide cambiar el aceite a la mitad del intervalo si el auto se usa sobre todo en estas condiciones:</p>
@@ -144,7 +155,7 @@ const TOPICS = [
     <p>Fuera del plan, cada 2 años: líquido de frenos y refrigerante.</p>` },
   { g: 'mant', t: 'Si recorres menos de 10.000 km al año', k: 'anual revision poco uso', b: `
     <p>El manual sugiere una revisión anual: neumáticos, luces, escobillas, pastillas, mangueras, carga de batería, correas y niveles, más cambio de aceite, filtro de aceite y filtro antipolen.</p>` },
-  { g: 'mant', t: 'Batería: cómo cuidarla', k: 'bateria cargar sulfatada', b: `
+  { g: 'mant', t: 'Batería: cómo cuidarla', v3d: '#sim3d?s=auto&h=bateria', k: 'bateria cargar sulfatada', b: `
     <ul class="list-plain"><li>Es de bajo mantenimiento: normalmente no necesita agua.</li><li>Si pasa mucho tiempo bajo el 50 % de carga se sulfata y cuesta arrancar.</li><li>Para cargarla: desconecta los bornes y cárgala lento, con poca corriente, cerca de 24 horas, en un lugar ventilado.</li><li>Los accesorios conectados directo a la batería no deberían consumir más de 0,6 mA por cada Ah (unos 30 mA en una de 50 Ah).</li></ul>` },
   { g: 'mant', t: 'Aire acondicionado', k: 'aire acondicionado olor filtro r134a', b: `
     <ul class="list-plain"><li>Para evitar mal olor, una vez por semana apaga el aire y pon la calefacción 5 a 10 minutos antes de estacionar.</li><li>En invierno, enciéndelo al menos una vez al mes unos 10 minutos.</li><li>Usa gas R134a; el R12 no es compatible.</li><li>Cambia el filtro antipolen más seguido si estacionas bajo árboles o andas en polvo.</li></ul>` },
@@ -152,16 +163,7 @@ const TOPICS = [
     <ul class="list-plain"><li>Lugar cubierto y seco, con una marcha puesta y el freno de mano suelto.</li><li>Desconecta la batería (primero el negativo) y revisa su carga cada mes; cárgala si baja de 12,5 V.</li><li>Infla los neumáticos 0,5 bar más de lo normal.</li><li>No vacíes el sistema de refrigeración. Deja las ventanas apenas abiertas y cúbrelo con una tela que respire.</li></ul>` },
 
   // Emergencias
-  { g: 'emerg', t: 'Cambiar una rueda pinchada', k: 'rueda pinchada gato crique repuesto cambiar', stepper: [
-    'Detén el auto en suelo firme y plano, pon freno de mano y primera o reversa. Prende las balizas y coloca el triángulo.',
-    'Saca el repuesto, el gato y las herramientas del baúl, bajo la alfombra.',
-    'Afloja una vuelta los 4 tornillos de la rueda con el auto todavía en el suelo.',
-    'Coloca el gato en la marca del zócalo más cercana a la rueda, con su ranura bien encajada, sobre suelo plano.',
-    'Sube el auto hasta que la rueda se despegue unos centímetros. Nunca te metas debajo del auto apoyado en el gato.',
-    'Saca los tornillos y la rueda. Monta el repuesto y pon primero el tornillo más cercano a la válvula.',
-    'Pon el resto de los tornillos, baja el auto y apriétalos en cruz.',
-    'Guarda la rueda pinchada sujeta en su lugar. Vuelve a revisar el apriete a los 100 km y repara el neumático pronto.',
-  ] },
+  { g: 'emerg', t: 'Cambiar una rueda pinchada', v3d: '#sim3d?s=rueda', k: 'rueda pinchada gato crique repuesto cambiar', stepper: WHEEL_STEPS },
   { g: 'emerg', t: 'Si una luz no funciona', k: 'lampara foco ampolleta luz quemada', b: `
     <p>Antes de cambiar una lámpara, revisa su fusible y que los contactos no estén sulfatados. Las halógenas se tocan solo por el metal; si tocas el vidrio, límpialo con alcohol.</p>
     <table><thead><tr><th>Luz</th><th>Lámpara</th></tr></thead><tbody>
@@ -170,7 +172,7 @@ const TOPICS = [
     <tr><td>Posición y freno trasero</td><td>P21/5W</td></tr><tr><td>Reversa</td><td>P21W 21 W</td></tr>
     <tr><td>Patente</td><td>W5W 5 W</td></tr><tr><td>Luz interior</td><td>C10W 10 W</td></tr><tr><td>Guantera</td><td>C5W 5 W</td></tr>
     <tr><td>Tercera luz de freno</td><td>LED (cambio en taller)</td></tr></tbody></table>` },
-  { g: 'emerg', t: 'Levantar o remolcar el auto', k: 'gato hidraulico elevador remolque grua', b: `
+  { g: 'emerg', t: 'Levantar o remolcar el auto', v3d: '#sim3d?s=auto&h=gato', k: 'gato hidraulico elevador remolque grua', b: `
     <ul class="list-plain"><li>Con gato de taller: por el zócalo lateral, en las marcas. Nunca por la parte trasera ni por la suspensión.</li><li>Con elevador de brazos: en las zonas marcadas, con tacos de goma o madera si hace falta.</li><li>Para remolcarlo, el manual recomienda siempre una grúa.</li></ul>` },
   { g: 'emerg', t: 'En caso de accidente', k: 'accidente choque heridos', b: `
     <ul class="list-plain"><li>Apaga el motor, prende balizas y pon el triángulo. Llama a emergencias.</li><li>Si huele a gasolina, nadie fuma. Para un incendio usa extintor, arena o tierra, nunca agua.</li><li>No muevas a un herido salvo peligro de fuego o caída; si hay que hacerlo, mantén su cabeza y cuerpo alineados.</li><li>Después de un choque, deja la llave en STOP para no descargar la batería y revisa el interruptor de corte de gasolina.</li></ul>` },
@@ -186,7 +188,7 @@ const TOPICS = [
     <ul class="list-plain"><li>Desde 2.000 km antes de la revisión, la pantalla avisa cuántos km o días faltan.</li><li>En las versiones con computadora de viaje, el botón MODE/TRIP muestra en orden: distancia, consumo instantáneo, consumo promedio, autonomía, velocidad promedio y tiempo de viaje. Una presión larga los pone a cero.</li><li>La autonomía se calcula con el consumo de los últimos 5 minutos.</li></ul>` },
   { g: 'uso', t: 'Consejos de manejo del manual', k: 'manejar conducir montaña bajada apagar motor', b: `
     <ul class="list-plain"><li>Nunca bajes pendientes con el motor apagado o en neutro: pierdes el freno motor, el servofreno y la dirección asistida.</li><li>En bajadas largas usa marchas cortas para no recalentar los frenos.</li><li>Apaga el motor en ralentí; acelerar antes de apagar no sirve. Tras un viaje exigente, déjalo en ralentí unos minutos.</li><li>Con ABS, en una frenada fuerte se siente vibrar el pedal: sigue pisando.</li><li>No lleves bidones de gasolina dentro del auto.</li></ul>` },
-  { g: 'uso', t: 'Dónde están los números del auto', k: 'chasis vin motor numero placa pintura', b: `
+  { g: 'uso', t: 'Dónde están los números del auto', v3d: '#sim3d?s=auto&h=numeros', k: 'chasis vin motor numero placa pintura', b: `
     <ul class="list-plain"><li><b>Chasis:</b> etiquetas en el guardabarros delantero derecho y en el marco de la puerta delantera derecha; grabado en el piso bajo el asiento delantero derecho (y en los vidrios en algunos mercados).</li><li><b>Motor:</b> grabado en el bloque, lado derecho. Ahí puedes confirmar si es 327A0B8.</li><li><b>Pintura:</b> placa en el lateral interno de la puerta delantera izquierda.</li></ul>` },
 ];
 
@@ -197,7 +199,7 @@ const table = (rows, cols = 2) => `<table><tbody>${rows.map((r) => `<tr><td>${es
 
 function dataTopics() {
   return [
-    { g: 'datos', t: 'Motor (versión para Bolivia)', k: 'motor potencia torque ralenti bujias compresion codigo', b: `${BOL}${table(ENGINE)}<p class="note">El manual da 80 cv para Bolivia, pero la ficha colombiana del 2020 dice 86 hp. Puede haber cambios entre años: el código grabado en el bloque lo confirma.</p>` },
+    { g: 'datos', t: 'Motor (versión para Bolivia)', v3d: '#sim3d?s=motor', k: 'motor potencia torque ralenti bujias compresion codigo', b: `${BOL}${table(ENGINE)}<p class="note">El manual da 80 cv para Bolivia, pero la ficha colombiana del 2020 dice 86 hp. Puede haber cambios entre años: el código grabado en el bloque lo confirma.</p>` },
     { g: 'datos', t: 'Capacidades y líquidos', k: 'aceite litros refrigerante capacidad tanque frenos caja', b: `<table><thead><tr><th>Qué</th><th>Cantidad</th><th>Tipo</th></tr></thead><tbody>${CAPACITIES.map((r) => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td class="small">${esc(r[2])}</td></tr>`).join('')}</tbody></table><p class="note">Datos del manual 2011–2012. Confirma tipo de aceite y refrigerante en el taller para tu 2020.</p>` },
     { g: 'datos', t: 'Presión de neumáticos', k: 'presion neumaticos llantas psi bar inflar', b: `<div id="tirePressure"></div>` },
     { g: 'datos', t: 'Sistema eléctrico', k: 'bateria alternador amperios arranque', b: table(ELECTRIC) },
@@ -205,7 +207,7 @@ function dataTopics() {
     { g: 'datos', t: 'Pesos, medidas y rendimiento', k: 'peso medidas baul velocidad maxima', b: `${table(BODY)}
       <h3>Velocidad máxima por marcha (Way)</h3><table><tbody>${SPEEDS.map(([m, v]) => `<tr><td>${m}</td><td>${String(v).replace('.', ',')} km/h</td></tr>`).join('')}</tbody></table>
       <h3>Cuándo cambiar para gastar menos</h3><table><tbody>${SHIFT.map(([m, v]) => `<tr><td>${m}</td><td>${String(v).replace('.', ',')} km/h</td></tr>`).join('')}</tbody></table>` },
-    { g: 'mant', t: 'Plan de mantenimiento por kilometraje', k: 'plan mantenimiento km kilometraje correa dentada filtro bujias', b: `<div id="planTool"></div>` },
+    { g: 'mant', t: 'Plan de mantenimiento por kilometraje', v3d: '#sim3d?s=auto&h=correa', k: 'plan mantenimiento km kilometraje correa dentada filtro bujias', b: `<div id="planTool"></div>` },
   ];
 }
 
@@ -223,7 +225,7 @@ export function mount(el) {
   $('#mlist').innerHTML = all.map((t, i) => `
     <details class="mt" data-i="${i}" data-g="${t.g}" data-s="${esc(norm(t.t + ' ' + (t.k || '') + ' ' + (t.b || '').replace(/<[^>]+>/g, ' ') + ' ' + (t.stepper || []).join(' ')))}">
       <summary>${esc(t.t)}${t.w ? ' ' + W2020 : ''}</summary>
-      <div class="mbody">${t.stepper ? `<div class="stepper" data-steps='${esc(JSON.stringify(t.stepper))}'></div>` : t.b}</div>
+      <div class="mbody">${t.v3d ? `<a class="btn small" href="${t.v3d}" style="margin-bottom:.5rem">🧊 Ver en 3D</a>` : ''}${t.stepper ? `<div class="stepper" data-steps='${esc(JSON.stringify(t.stepper))}'></div>` : t.b}</div>
     </details>`).join('');
 
   let group = 'todo';

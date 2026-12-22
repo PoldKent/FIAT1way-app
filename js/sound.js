@@ -177,9 +177,15 @@ export function mount(el) {
   }
 
   $('#examples').innerHTML = EXAMPLES.map(([k, n, m]) => `<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(n)}</b>
-    <span><button class="btn small" data-ex="${k}">▶️ Oír</button><button class="btn small" data-an="${k}" data-m="${m}">🔍 Analizar</button></span></div><div id="exr-${k}"></div></div>`).join('');
+    <span><button class="btn small" data-ex="${k}">▶️ Oír</button><button class="btn small" data-an="${k}" data-m="${m}">🔍 Analizar</button></span></div><canvas class="wave" data-wv="${k}" width="600" height="60" style="height:60px"></canvas><div id="exr-${k}"></div></div>`).join('');
   const cache = {};
   const getEx = (k) => (cache[k] ||= synth(k));
+  // dibuja la forma de onda de cada ejemplo para ver su patrón
+  el.querySelectorAll('[data-wv]').forEach((c) => {
+    const { x } = getEx(c.dataset.wv); const g = c.getContext('2d'); const W = c.width, H = c.height, n = Math.floor(x.length / W);
+    g.fillStyle = '#05080b'; g.fillRect(0, 0, W, H); g.fillStyle = '#4b8ad6';
+    for (let i = 0; i < W; i++) { let mx = 0; for (let j = i * n; j < (i + 1) * n; j++) mx = Math.max(mx, Math.abs(x[j])); g.fillRect(i, H / 2 - mx * H / 2, 1, Math.max(1, mx * H)); }
+  });
   el.querySelectorAll('[data-ex]').forEach((b) => b.onclick = () => { const { x, sr } = getEx(b.dataset.ex); play(x, sr); });
   el.querySelectorAll('[data-an]').forEach((b) => b.onclick = () => { const { x, sr } = getEx(b.dataset.an); showResult('Análisis del ejemplo', b.dataset.m, x, sr, $(`#exr-${b.dataset.an}`)); });
 

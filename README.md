@@ -3,6 +3,8 @@
 App web (funciona en el navegador del celular y sin conexión) para el **Fiat Uno Way 2020 1.4 Evo**:
 
 - **No arranca: guía paso a paso** para separar gasolina, chispa, correa dentada, batería e inmovilizador.
+- **Tu auto en 3D**: hatchback compacto genérico verde oliva con las piezas ubicadas (batería, fusibles, tanque, filtro, interruptor de corte, etc.) y **cambio de rueda** paso a paso.
+- **Tablero simulado** que muestra qué luces se encienden al dar contacto y arrancar.
 - **Simulaciones 3D** (three.js) de fallas comunes: filtro de gasolina tapado, bomba débil, inyectores sucios, fusible de la bomba, falla de un cilindro, correa dentada cortada, batería débil, borne sulfatado, termostato trabado, electroventilador y bomba de agua. Se pueden grabar como video.
 - **Diagnóstico con cámara**: linterna y zoom, analizador de color (aceite, humo, bujía, refrigerante, luces del tablero) y detector de movimiento para ver si una polea o el árbol de levas gira.
 - **Diagnóstico por sonido**: espectro en vivo, ralentí estimado, velocidad de arranque, zumbido de la bomba, tic de válvulas, golpes y chirridos, con sonidos de ejemplo sintetizados.

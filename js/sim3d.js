@@ -2,51 +2,18 @@
 // con formas simples de three.js para esta app (no son modelos del fabricante).
 import * as THREE from './vendor/three.module.min.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+import { mat, glass, steel, plastic, rbox, label, flowParticles } from './sim-helpers.js';
+import { carMapScene, wheelScene } from './scenes-car.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.25, ...o });
-const glass = (color, opacity = 0.25) => new THREE.MeshStandardMaterial({ color, transparent: true, opacity, roughness: 0.2, metalness: 0, depthWrite: false });
-
-function label(text, { size = 48, color = '#fff', bg = 'rgba(0,0,0,.65)' } = {}) {
-  const c = document.createElement('canvas'), x = c.getContext('2d');
-  x.font = `600 ${size}px system-ui, sans-serif`;
-  const w = Math.ceil(x.measureText(text).width) + size, h = size * 1.6;
-  c.width = w; c.height = h;
-  x.font = `600 ${size}px system-ui, sans-serif`;
-  x.fillStyle = bg; x.beginPath(); x.roundRect(0, 0, w, h, h / 3); x.fill();
-  x.fillStyle = color; x.textBaseline = 'middle'; x.fillText(text, size / 2, h / 2);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true }));
-  s.scale.set(w / h * 0.32, 0.32, 1); s.renderOrder = 10;
-  return s;
-}
-
-// Partículas que viajan por una curva.
-function flowParticles(curve, n, radius, color) {
-  const m = new THREE.InstancedMesh(new THREE.SphereGeometry(radius, 8, 6), mat(color, { emissive: color, emissiveIntensity: 0.35 }), n);
-  const u = Float32Array.from({ length: n }, (_, i) => i / n);
-  const tmp = new THREE.Object3D();
-  return {
-    mesh: m, u,
-    step(dt, speedAt, colorAt) {
-      for (let i = 0; i < n; i++) {
-        u[i] = (u[i] + dt * speedAt(u[i], i)) % 1;
-        tmp.position.copy(curve.getPointAt(u[i]));
-        const sc = speedAt(u[i], i) <= 0 && u[i] < 0.02 ? 0.001 : 1;
-        tmp.scale.setScalar(sc); tmp.updateMatrix(); m.setMatrixAt(i, tmp.matrix);
-        if (colorAt) m.setColorAt(i, colorAt(u[i], i));
-      }
-      m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true;
-    },
-  };
-}
 
 // ======================= 1. Sistema de gasolina =======================
 function fuelScene(scene) {
   const g = new THREE.Group(); scene.add(g);
   // tanque
-  const tank = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.1, 1.4), glass(0x8fb4d0, 0.18)); tank.position.set(-3, 0.55, 0); g.add(tank);
-  const fuel = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.5, 1.3), mat(0xf2b84b, { transparent: true, opacity: 0.55 })); fuel.position.set(-3, 0.28, 0); g.add(fuel);
+  const tank = rbox(2.4, 1.1, 1.4, 0.18, glass(0x8fb4d0, 0.18)); tank.position.set(-3, 0.55, 0); g.add(tank);
+  const fuel = rbox(2.3, 0.5, 1.3, 0.12, new THREE.MeshPhysicalMaterial({ color: 0xf2b84b, transparent: true, opacity: 0.55, roughness: 0.05, transmission: 0.3 })); fuel.position.set(-3, 0.28, 0); g.add(fuel);
   const pump = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.8, 20), mat(0x4b8ad6)); pump.position.set(-3, 0.5, 0); g.add(pump);
   const imp = new THREE.Group(); for (let i = 0; i < 4; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.05, 0.06), mat(0xdddddd)); f.rotation.y = i * Math.PI / 4; imp.add(f); }
   imp.position.set(-3, 0.95, 0); g.add(imp);
@@ -63,8 +30,8 @@ function fuelScene(scene) {
   const filterMat = mat(0xc9a15a);
   const filter = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.8, 24), filterMat); filter.rotation.z = Math.PI / 2; filter.position.copy(pF); g.add(filter);
   // motor e inyectores
-  const block = new THREE.Mesh(new THREE.BoxGeometry(3, 1.4, 1.4), mat(0x5c6670, { transparent: true, opacity: 0.55 })); block.position.set(3.3, 0.7, 0); g.add(block);
-  const rail = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, 0.2), mat(0x9aa4ad)); rail.position.set(3.35, 2.6, 0); g.add(rail);
+  const block = rbox(3, 1.4, 1.4, 0.12, mat(0x8a939c, { transparent: true, opacity: 0.6, metalness: 0.7, roughness: 0.35 })); block.position.set(3.3, 0.7, 0); g.add(block);
+  const rail = rbox(2.6, 0.16, 0.2, 0.05, steel()); rail.position.set(3.35, 2.6, 0); g.add(rail);
   const injX = [2.3, 3.0, 3.7, 4.4];
   const sprays = [];
   injX.forEach((x, i) => {
@@ -139,15 +106,15 @@ function engineScene(scene) {
   const R = 0.35, L = 1.05, X = [-1.35, -0.45, 0.45, 1.35];
   const offs = [0, Math.PI, Math.PI, 0]; // cilindros 1-4 y 2-3 en pareja
   const fireAt = [0, 540, 180, 360]; // grados de cigüeñal en que explota cada cilindro (orden 1-3-4-2)
-  const block = new THREE.Mesh(new THREE.BoxGeometry(3.8, 2.2, 1.3), glass(0x8aa0b5, 0.12)); block.position.y = 1.0; g.add(block);
+  const block = rbox(3.8, 2.2, 1.3, 0.15, glass(0x8aa0b5, 0.12)); block.position.y = 1.0; g.add(block);
   const crank = new THREE.Group(); g.add(crank);
-  crank.add(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 4, 16).rotateZ(Math.PI / 2), mat(0x9aa4ad, { metalness: 0.7 })));
+  crank.add(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 4, 16).rotateZ(Math.PI / 2), steel()));
   const pistons = [], rods = [], glows = [], sparks = [], valves = [];
   X.forEach((x, i) => {
     const web = new THREE.Mesh(new THREE.BoxGeometry(0.12, R + 0.2, 0.3), mat(0x7d8790)); web.position.set(x, R / 2, 0);
     const wg = new THREE.Group(); wg.add(web); wg.rotation.x = offs[i]; crank.add(wg);
     const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 1.25, 24, 1, true), glass(0xcfd8e0, 0.18)); sleeve.position.set(x, 1.55, 0); g.add(sleeve);
-    const p = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.32, 24), mat(0xc0c6cc, { metalness: 0.6 })); g.add(p); pistons.push(p);
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.32, 32), mat(0xd0d5da, { metalness: 0.85, roughness: 0.25 })); g.add(p); pistons.push(p);
     const rod = new THREE.Mesh(new THREE.BoxGeometry(0.08, L, 0.12), mat(0x6f7a84)); g.add(rod); rods.push(rod);
     const glow = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 12), new THREE.MeshBasicMaterial({ color: 0xff7a1a, transparent: true, opacity: 0 })); glow.position.set(x, 2.0, 0); g.add(glow); glows.push(glow);
     const spark = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), new THREE.MeshBasicMaterial({ color: 0x9fd0ff })); spark.position.set(x, 2.22, 0); g.add(spark); sparks.push(spark);
@@ -221,13 +188,13 @@ function engineScene(scene) {
 // ======================= 3. Arranque eléctrico =======================
 function starterScene(scene) {
   const g = new THREE.Group(); scene.add(g);
-  const bat = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.1, 0.9), mat(0x2b2f33)); bat.position.set(-2.6, 0.55, 0); g.add(bat);
+  const bat = rbox(1.6, 1.1, 0.9, 0.08, plastic(0x2b2f33)); bat.position.set(-2.6, 0.55, 0); g.add(bat);
   const pos = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.2, 12), mat(0xc0392b)); pos.position.set(-3.0, 1.2, 0); g.add(pos);
   const neg = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.2, 12), mat(0x222222)); neg.position.set(-2.2, 1.2, 0); g.add(neg);
   const crust = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8), mat(0x9fe0b0, { roughness: 1 })); crust.position.copy(pos.position); crust.visible = false; g.add(crust);
   const cable = new THREE.CatmullRomCurve3([new THREE.Vector3(-3.0, 1.3, 0), new THREE.Vector3(-2.5, 2.0, 0), new THREE.Vector3(0, 1.9, 0), new THREE.Vector3(0.9, 1.1, 0), new THREE.Vector3(1.0, 0.75, 0)]);
   g.add(new THREE.Mesh(new THREE.TubeGeometry(cable, 80, 0.05, 8), mat(0xc0392b)));
-  const starter = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 1.3, 24).rotateZ(Math.PI / 2), mat(0x5c6670)); starter.position.set(0.6, 0.5, 0); g.add(starter);
+  const starter = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 1.3, 32).rotateZ(Math.PI / 2), mat(0x8a939c, { metalness: 0.75, roughness: 0.35 })); starter.position.set(0.6, 0.5, 0); g.add(starter);
   const pinion = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.25, 12).rotateZ(Math.PI / 2), mat(0xb7a26a)); pinion.position.set(1.4, 0.5, 0); g.add(pinion);
   const fly = new THREE.Group(); fly.position.set(1.65, 1.75, 0); g.add(fly);
   fly.add(new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.2, 48).rotateZ(Math.PI / 2), mat(0x7d8790, { metalness: 0.6 })));
@@ -261,9 +228,9 @@ function starterScene(scene) {
 // ======================= 4. Enfriamiento =======================
 function coolingScene(scene) {
   const g = new THREE.Group(); scene.add(g);
-  const block = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.6, 1.4), mat(0x5c6670, { transparent: true, opacity: 0.6 })); block.position.set(1.6, 0.9, 0); g.add(block);
+  const block = rbox(2.4, 1.6, 1.4, 0.12, mat(0x8a939c, { transparent: true, opacity: 0.65, metalness: 0.7, roughness: 0.35 })); block.position.set(1.6, 0.9, 0); g.add(block);
   const rad = new THREE.Group(); rad.position.set(-2.4, 1.1, 0); g.add(rad);
-  rad.add(new THREE.Mesh(new THREE.BoxGeometry(0.25, 2, 1.8), mat(0x7d8790, { transparent: true, opacity: 0.7 })));
+  rad.add(rbox(0.25, 2, 1.8, 0.04, mat(0x9aa2aa, { transparent: true, opacity: 0.75, metalness: 0.8, roughness: 0.3 })));
   for (let i = 0; i < 18; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(0.3, 1.9, 0.02), mat(0xb0bac4)); f.position.z = -0.85 + i * 0.1; rad.add(f); }
   const fan = new THREE.Group(); fan.position.set(-2.95, 1.1, 0); g.add(fan);
   for (let i = 0; i < 5; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.65, 0.18), mat(0x222222)); b.position.y = 0.33; const bg = new THREE.Group(); bg.add(b); bg.rotation.x = i / 5 * Math.PI * 2; fan.add(bg); }
@@ -303,13 +270,15 @@ function coolingScene(scene) {
         const k = Math.min(1, Math.max(0, (temp - 40) / 70)) * (u > 0.45 && u < 0.85 && open ? 0.45 : 1);
         return col.copy(cold).lerp(hot, k);
       });
-      block.material.color.copy(new THREE.Color(0x5c6670).lerp(hot, Math.max(0, (temp - 95) / 30)));
+      block.material.color.copy(new THREE.Color(0x8a939c).lerp(hot, Math.max(0, (temp - 95) / 30)));
     },
     camera: [0, 2.6, 7], target: [-0.3, 1, 0],
   };
 }
 
 export const SCENES = {
+  auto: { n: '🚗 Tu auto en 3D: dónde está cada pieza', make: carMapScene },
+  rueda: { n: '🛞 Cambiar una rueda, paso a paso', make: wheelScene },
   combustible: { n: '⛽ Gasolina: bomba, filtro e inyectores', make: fuelScene },
   motor: { n: '⚙️ Motor 4 tiempos y correa dentada', make: engineScene },
   arranque: { n: '🔋 Arranque: batería y motor de arranque', make: starterScene },
@@ -317,13 +286,16 @@ export const SCENES = {
 };
 
 export function mount(el) {
-  const initial = (location.hash.split('?')[1] || '').split('=')[1];
+  const params = new URLSearchParams(location.hash.split('?')[1] || '');
+  const initial = params.get('s'), initialHot = params.get('h');
   el.innerHTML = `
     <h1>Simulaciones 3D</h1>
-    <p class="small muted">Arrastra para girar, pellizca para acercar. Elige un caso para ver la falla. Los modelos son simplificados, hechos para entender cómo funciona cada sistema.</p>
+    <p class="small muted">Arrastra para girar, pellizca para acercar. Elige un caso para ver la falla. Los modelos son genéricos y hechos para esta app; el auto es un hatchback compacto verde oliva con detalles de aventura, sin marcas ni emblemas.</p>
     <select id="sc">${Object.entries(SCENES).map(([k, s]) => `<option value="${k}">${s.n}</option>`).join('')}</select>
     <div class="row" id="cases" style="margin:.6rem 0"></div>
+    <div class="row" id="filters" style="margin:-.2rem 0 .6rem"></div>
     <div class="sim-wrap" id="wrap"><div class="hud" id="hud"></div><div class="caption" id="cap"></div></div>
+    <div id="info"></div>
     <div class="row" style="margin-top:.6rem">
       <button class="btn" id="pause">⏸️ Pausa</button>
       <button class="btn" id="tour">🎞️ Recorrido de todos los casos</button>
@@ -336,37 +308,71 @@ export function mount(el) {
   const wrap = $('#wrap');
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: false });
+    renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   } catch (e) {
-    wrap.innerHTML = '<div class="card alert">Tu navegador no pudo iniciar los gráficos 3D (WebGL). Prueba con Chrome actualizado.</div>';
+    wrap.innerHTML = '<div class="card alert">Tu navegador no pudo iniciar los gráficos 3D (WebGL). Prueba con Chrome actualizado y revisa que la “aceleración por hardware” esté activada.</div>';
     return () => {};
   }
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
+  const mobile = Math.min(window.innerWidth, window.innerHeight) < 700;
+  renderer.setPixelRatio(Math.min(mobile ? 1.75 : 2, window.devicePixelRatio));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   wrap.prepend(renderer.domElement);
-  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.05, 100);
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
+  controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.52;
 
-  let scene, sim, caseKeys = [], cur = '', paused = false, tour = null, raf = 0, last = performance.now(), t = 0;
+  let scene, sim, caseKeys = [], cur = '', paused = false, tour = null, raf = 0, last = performance.now(), t = 0, camGoal = null;
 
-  function build(key) {
+  function build(key, hot) {
     if (scene) scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => { if (m.map) m.map.dispose(); m.dispose(); }); });
-    scene = new THREE.Scene(); scene.background = new THREE.Color(0x0a0e12);
-    scene.add(new THREE.HemisphereLight(0xdfe9f3, 0x202830, 1.1));
-    const d = new THREE.DirectionalLight(0xffffff, 1.6); d.position.set(4, 8, 6); scene.add(d);
-    const grid = new THREE.GridHelper(14, 28, 0x2e3b48, 0x1b242e); grid.position.y = -0.9; scene.add(grid);
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0d1318);
+    scene.environment = envTex;
+    scene.fog = new THREE.Fog(0x0d1318, 12, 26);
+    scene.add(new THREE.HemisphereLight(0xdfe9f3, 0x202830, 0.6));
+    const d = new THREE.DirectionalLight(0xffffff, 2.2); d.position.set(4, 8, 5);
+    d.castShadow = true; d.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048);
+    Object.assign(d.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 25 }); d.shadow.bias = -0.0005;
+    scene.add(d);
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(14, 48), new THREE.MeshStandardMaterial({ color: 0x1a2129, roughness: 0.95, metalness: 0 }));
+    ground.rotation.x = -Math.PI / 2; ground.position.y = -0.9; ground.receiveShadow = true; scene.add(ground);
+    const grid = new THREE.GridHelper(14, 28, 0x2e3b48, 0x222c36); grid.position.y = -0.895; grid.material.transparent = true; grid.material.opacity = 0.35; scene.add(grid);
     sim = SCENES[key].make(scene);
-    camera.position.set(...sim.camera); controls.target.set(...sim.target); controls.update();
+    // el auto se apoya en el suelo de la escena
+    if (key === 'auto') scene.children.forEach((o) => { if (o.isGroup) o.position.y = -0.9; });
+    scene.traverse((o) => { if (o.isMesh && !o.material.transparent) { o.castShadow = true; o.receiveShadow = true; } });
+    camera.position.set(...sim.camera); controls.target.set(...sim.target); controls.update(); camGoal = null;
     caseKeys = Object.keys(sim.cases);
     $('#cases').innerHTML = caseKeys.map((k) => `<button class="btn small" data-c="${k}">${esc(sim.cases[k].n)}</button>`).join('');
     el.querySelectorAll('[data-c]').forEach((b) => b.onclick = () => { stopTour(); setCase(b.dataset.c); });
+    $('#info').innerHTML = '';
+    $('#filters').innerHTML = sim.extra && sim.extra.cats
+      ? ['todo', ...Object.keys(sim.extra.cats)].map((c) => `<button class="btn small${c === 'todo' ? ' on' : ''}" data-f="${c}">${{ todo: 'Todas', motor: '🟡 Motor', combustible: '🟠 Gasolina', electrico: '🔵 Eléctrico', emergencia: '🟢 Emergencia' }[c]}</button>`).join('')
+      : '';
+    el.querySelectorAll('[data-f]').forEach((b) => b.onclick = () => { el.querySelectorAll('[data-f]').forEach((x) => x.classList.toggle('on', x === b)); sim.setFilter(b.dataset.f); });
     setCase(caseKeys[0]);
+    if (hot && sim.pick) showHot(hot);
   }
   function setCase(k) {
     cur = k; sim.setCase(k);
     el.querySelectorAll('[data-c]').forEach((b) => b.classList.toggle('on', b.dataset.c === k));
     $('#cap').textContent = sim.caption();
+  }
+  function showHot(id) {
+    const h = sim.pick(id); if (!h) return;
+    cur = sim.currentCase ? sim.currentCase() : cur;
+    el.querySelectorAll('[data-c]').forEach((b) => b.classList.toggle('on', b.dataset.c === cur));
+    $('#cap').textContent = sim.caption();
+    const p = new THREE.Vector3(...h.p).add(new THREE.Vector3(0, -0.9, 0));
+    camGoal = { target: p, pos: p.clone().add(new THREE.Vector3(1.4, 0.9, h.p[2] >= 0 ? 1.5 : -1.5)) };
+    $('#info').innerHTML = `<div class="card"><h3 style="margin-top:0">${esc(h.n)}</h3><p>${esc(h.d)}</p><a class="btn small" href="${h.link[0]}">${esc(h.link[1])}</a> <button class="btn small" id="resetCam">↺ Ver todo el auto</button><p class="small muted">Ubicación aproximada en un modelo genérico; puede variar en tu 2020.</p></div>`;
+    $('#resetCam').onclick = () => { camGoal = { target: new THREE.Vector3(...sim.target), pos: new THREE.Vector3(...sim.camera) }; };
   }
   function resize() {
     const w = wrap.clientWidth, h = wrap.clientHeight;
@@ -374,11 +380,28 @@ export function mount(el) {
   }
   const ro = new ResizeObserver(resize); ro.observe(wrap);
 
+  // tocar un marcador (sin arrastrar)
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let down = null;
+  renderer.domElement.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener('pointerup', (e) => {
+    if (!down || !sim.pickables) return;
+    if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8) return;
+    const r = renderer.domElement.getBoundingClientRect();
+    ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ptr, camera);
+    const hit = ray.intersectObjects(sim.pickables.filter((m) => m.visible), false)[0];
+    if (hit) { stopTour(); showHot(hit.object.userData.hot); }
+  });
+
   let hudTick = 0;
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (!paused) { t += dt; sim.update(dt, t); }
+    if (camGoal) {
+      controls.target.lerp(camGoal.target, 0.08); camera.position.lerp(camGoal.pos, 0.08);
+      if (camera.position.distanceTo(camGoal.pos) < 0.02) camGoal = null;
+    }
     controls.update();
     renderer.render(scene, camera);
     if ((hudTick += dt) > 0.2) { hudTick = 0; $('#hud').innerHTML = sim.hud().map(([k, v]) => `<span class="chip"><b>${esc(k)}:</b> ${esc(v)}</span>`).join(''); }
@@ -393,7 +416,7 @@ export function mount(el) {
       i++;
       if (i >= caseKeys.length) { stopTour(); if (onDone) onDone(); return; }
       setCase(caseKeys[i]);
-    }, 9000);
+    }, sim.tourMs || 9000);
   }
 
   // ---- Grabación de video: se compone la imagen 3D con el texto en un canvas 2D ----
@@ -410,7 +433,7 @@ export function mount(el) {
     rx.font = `600 ${Math.round(18 * s)}px system-ui,sans-serif`;
     const hud = sim.hud().map(([k, v]) => `${k}: ${v}`).join('   ·   ');
     rx.fillStyle = 'rgba(0,0,0,.6)'; rx.fillRect(0, 0, rc.width, 34 * s);
-    rx.fillStyle = '#fff'; rx.fillText(`${sim.cases[cur].n} — ${hud}`, 12 * s, 23 * s);
+    rx.fillStyle = '#fff'; rx.fillText(`${sim.cases[cur] ? sim.cases[cur].n : ''} — ${hud}`, 12 * s, 23 * s);
     rx.font = `${Math.round(17 * s)}px system-ui,sans-serif`;
     const lines = wrapText(rx, sim.caption(), rc.width - 24 * s);
     const h = (lines.length * 22 + 14) * s;
@@ -443,11 +466,11 @@ export function mount(el) {
   $('#sc').onchange = () => { stopTour(); build($('#sc').value); };
 
   if (initial && SCENES[initial]) $('#sc').value = initial;
-  build($('#sc').value); resize(); raf = requestAnimationFrame(frame);
+  build($('#sc').value, initialHot); resize(); raf = requestAnimationFrame(frame);
 
   return () => {
     cancelAnimationFrame(raf); stopTour(); ro.disconnect();
     if (rec && rec.state !== 'inactive') rec.stop();
-    controls.dispose(); renderer.dispose();
+    controls.dispose(); envTex.dispose(); pmrem.dispose(); renderer.dispose();
   };
 }

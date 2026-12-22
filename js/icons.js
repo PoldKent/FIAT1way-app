@@ -23,13 +23,13 @@ export const COLOR_LABEL = { rojo: 'Roja: detente', ambar: 'Ámbar: atención', 
 
 // Silueta genérica de un hatchback pequeño (dibujo propio).
 export const CAR_SVG = `<svg viewBox="0 0 400 170" class="car-svg" role="img" aria-label="Dibujo de un auto hatchback">
-  <defs><linearGradient id="body" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e8483f"/><stop offset="1" stop-color="#a8231c"/></linearGradient></defs>
+  <defs><linearGradient id="body" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7d8c55"/><stop offset="1" stop-color="#4a5630"/></linearGradient></defs>
   <ellipse cx="200" cy="150" rx="185" ry="10" fill="#000" opacity=".35"/>
   <path d="M30 118 L34 92 Q40 80 70 76 L120 72 L160 38 Q170 30 190 30 L300 30 Q318 30 326 44 L352 86 Q372 92 374 108 L372 124 Q370 130 362 130 L44 130 Q30 130 30 118 Z" fill="url(#body)"/>
   <path d="M168 42 L136 74 L222 74 L222 40 L184 40 Q174 40 168 42 Z" fill="#1d2b38" stroke="#0b1218" stroke-width="2"/>
   <path d="M230 40 L230 74 L332 78 L314 46 Q310 40 298 40 Z" fill="#1d2b38" stroke="#0b1218" stroke-width="2"/>
-  <line x1="226" y1="40" x2="226" y2="126" stroke="#7a1712" stroke-width="2"/>
-  <line x1="134" y1="76" x2="132" y2="126" stroke="#7a1712" stroke-width="2"/>
+  <line x1="226" y1="40" x2="226" y2="126" stroke="#3a4426" stroke-width="2"/>
+  <line x1="134" y1="76" x2="132" y2="126" stroke="#3a4426" stroke-width="2"/>
   <rect x="196" y="86" width="16" height="4" rx="2" fill="#ffd9d6"/>
   <rect x="290" y="88" width="16" height="4" rx="2" fill="#ffd9d6"/>
   <path d="M34 96 L58 92 L60 102 L36 104 Z" fill="#fff6c9"/>
@@ -38,7 +38,10 @@ export const CAR_SVG = `<svg viewBox="0 0 400 170" class="car-svg" role="img" ar
   <rect x="340" y="112" width="34" height="10" rx="3" fill="#2a2a2a"/>
   <g><circle cx="96" cy="130" r="27" fill="#161616"/><circle cx="96" cy="130" r="15" fill="#9aa4ad"/><circle cx="96" cy="130" r="4" fill="#333"/></g>
   <g><circle cx="304" cy="130" r="27" fill="#161616"/><circle cx="304" cy="130" r="15" fill="#9aa4ad"/><circle cx="304" cy="130" r="4" fill="#333"/></g>
-  <rect x="150" y="24" width="160" height="5" rx="2" fill="#333"/>
+  <rect x="150" y="22" width="160" height="6" rx="3" fill="#2a2e33"/>
+  <path d="M58 130 a38 38 0 0 1 76 0" fill="none" stroke="#1d2024" stroke-width="9"/><path d="M266 130 a38 38 0 0 1 76 0" fill="none" stroke="#1d2024" stroke-width="9"/>
+  <rect x="128" y="118" width="140" height="9" rx="4" fill="#1d2024"/>
+  <circle cx="42" cy="118" r="4.5" fill="#fff6c9"/>
 </svg>`;
 
 // Esquema del sistema de combustible (dibujo propio).

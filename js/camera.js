@@ -26,31 +26,31 @@ function hsl(r, g, b) {
 }
 
 const MODES = {
-  aceite: { n: 'Aceite (gota en papel blanco)', f({ h, s, l }) {
+  aceite: { ref: [['#d9a441', 'Nuevo'], ['#8a5a22', 'Usado'], ['#3a2410', 'Muy usado'], ['#141010', 'Negro'], ['#cdb89a', 'Lechoso: peligro']], n: 'Aceite (gota en papel blanco)', f({ h, s, l }) {
     if (l > 0.62 && s < 0.38 && h > 20 && h < 70) return ['bad', 'Color café con leche o lechoso', 'Puede haber agua o refrigerante mezclado con el aceite (por ejemplo, junta de culata). No manejes y llévalo al taller.'];
     if (l < 0.16) return ['warn', 'Negro', 'Aceite muy usado. Revisa cuándo fue el último cambio.'];
     if (l < 0.42) return ['ok', 'Marrón oscuro', 'Aceite usado, normal si ya tiene varios miles de km.'];
     if (h >= 20 && h <= 65) return ['ok', 'Ámbar o miel', 'Aceite nuevo o con poco uso.'];
     return ['', 'No reconocido', 'Pon la gota sobre papel blanco, con buena luz, y llena el cuadro con la mancha.'];
   }},
-  humo: { n: 'Humo del escape', f({ h, s, l }) {
+  humo: { ref: [['#e9eef2', 'Blanco'], ['#8fa3c0', 'Azulado'], ['#9a9a9a', 'Gris'], ['#2a2a2a', 'Negro']], n: 'Humo del escape', f({ h, s, l }) {
     if (l < 0.3) return ['bad', 'Negro o gris oscuro', 'Mezcla con exceso de gasolina: inyector que gotea, sensor o filtro de aire. Consumo alto.'];
     if (h >= 185 && h <= 260 && s > 0.08) return ['bad', 'Azulado', 'El motor quema aceite (anillos, retenes de válvula). Revisa el nivel de aceite seguido.'];
     if (l > 0.68 && s < 0.18) return ['warn', 'Blanco', 'Si es poco y se va al calentar, es vapor normal. Si es denso, constante y huele dulce, puede estar quemando refrigerante.'];
     return ['', 'Gris claro', 'Difícil de interpretar. Filma contra un fondo oscuro y de día.'];
   }},
-  bujia: { n: 'Punta de la bujía', f({ h, s, l }) {
+  bujia: { ref: [['#b88a5a', 'Café claro: bien'], ['#f0ece4', 'Blanca'], ['#1c1a18', 'Negra con hollín']], n: 'Punta de la bujía', f({ h, s, l }) {
     if (l < 0.2) return ['bad', 'Negra con hollín', 'Mezcla rica o motor ahogado. Si está mojada con gasolina, llega combustible pero no hay chispa.'];
     if (l > 0.78 && s < 0.2) return ['warn', 'Blanca', 'Mezcla pobre o bujía muy caliente: puede faltar gasolina (filtro, bomba, inyector).'];
     if (h >= 15 && h <= 50 && l >= 0.3) return ['ok', 'Marrón claro / café', 'Combustión normal.'];
     return ['', 'No reconocido', 'Acerca la punta de la bujía con la linterna encendida y llena el cuadro.'];
   }},
-  refrigerante: { n: 'Refrigerante en el depósito', f({ h, s, l }) {
+  refrigerante: { ref: [['#e2556b', 'Rojo/rosa'], ['#3fbf6f', 'Verde'], ['#f08a2a', 'Naranja'], ['#d8e6ee', 'Casi agua'], ['#7a4a22', 'Óxido']], n: 'Refrigerante en el depósito', f({ h, s, l }) {
     if (s < 0.12 && l > 0.55) return ['warn', 'Casi transparente', 'Parece agua sola o aditivo muy diluido. El aditivo protege la bomba de agua.'];
     if (h >= 15 && h <= 45 && l < 0.5) return ['bad', 'Marrón u óxido', 'Refrigerante viejo con óxido o con aceite. Conviene cambiarlo y revisar.'];
     return ['ok', 'Con color (rosa, verde, naranja o azul)', 'Tiene aditivo. Revisa que el nivel esté entre las marcas y que no tenga manchas de aceite.'];
   }},
-  luz: { n: 'Color de una luz del tablero', f({ h, s, l }) {
+  luz: { ref: [['#ff3b30', 'Roja'], ['#ffb020', 'Ámbar'], ['#36d46b', 'Verde'], ['#3d8bff', 'Azul']], n: 'Color de una luz del tablero', f({ h, s, l }) {
     if (s < 0.25) return ['', 'Sin color claro', 'Acerca más la cámara a la luz encendida.'];
     if (h < 18 || h > 340) return ['bad', 'Roja', 'Las luces rojas piden detenerse o revisar ya. Búscala en Luces del tablero.'];
     if (h < 65) return ['warn', 'Ámbar', 'Las luces ámbar piden atención pronto.'];
@@ -105,11 +105,14 @@ export function mount(el) {
       $('#panel').innerHTML = `
         <label>¿Qué estás mirando?</label>
         <select id="cmode">${Object.entries(MODES).map(([k, m]) => `<option value="${k}">${m.n}</option>`).join('')}</select>
+        <div class="row" id="refs" style="margin:.5rem 0;gap:.6rem"></div>
         <div class="card row" style="align-items:flex-start;gap:.8rem">
           <div class="swatch" id="sw"></div>
           <div><span class="pill" id="cpill">…</span><h3 id="ct" style="margin:.3rem 0">Enciende la cámara</h3><p class="small" id="cd"></p></div>
         </div>
         <button class="btn small" id="freeze">⏸️ Congelar lectura</button>`;
+      const drawRefs = () => { $('#refs').innerHTML = MODES[$('#cmode').value].ref.map(([c, t]) => `<div style="text-align:center;font-size:.75rem;width:64px"><div class="swatch" style="margin:0 auto;background:radial-gradient(circle at 35% 30%, #ffffff33, transparent 45%), ${c}"></div>${t}</div>`).join(''); };
+      $('#cmode').onchange = drawRefs; drawRefs();
       $('#freeze').onclick = () => { frozen = !frozen; $('#freeze').textContent = frozen ? '▶️ Seguir leyendo' : '⏸️ Congelar lectura'; };
     } else {
       $('#panel').innerHTML = `

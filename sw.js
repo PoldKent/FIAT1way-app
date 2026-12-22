@@ -1,9 +1,9 @@
 // Guarda la app para usarla sin conexión.
-const CACHE = 'uno-way-v2';
+const CACHE = 'uno-way-v3';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css',
-  'js/app.js', 'js/data.js', 'js/icons.js', 'js/camera.js', 'js/sound.js', 'js/sound-dsp.js', 'js/sim3d.js', 'js/manual.js',
-  'js/vendor/three.module.min.js', 'js/vendor/OrbitControls.js',
+  'js/app.js', 'js/data.js', 'js/icons.js', 'js/camera.js', 'js/sound.js', 'js/sound-dsp.js', 'js/sim3d.js', 'js/manual.js', 'js/sim-helpers.js', 'js/scenes-car.js', 'js/cluster.js',
+  'js/vendor/three.module.min.js', 'js/vendor/OrbitControls.js', 'js/vendor/RoomEnvironment.js', 'js/vendor/RoundedBoxGeometry.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))); self.skipWaiting(); });

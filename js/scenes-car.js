@@ -1,0 +1,169 @@
+// Escenas 3D del auto completo: mapa de piezas y cambio de rueda.
+// Ubicaciones aproximadas y genéricas, para orientarse; confírmalas en tu auto.
+import * as THREE from './vendor/three.module.min.js';
+import { mat, glass, steel, rubber, plastic, rbox, label, marker, flowParticles, wheel, buildCar, scissorJack } from './sim-helpers.js';
+import { WHEEL_STEPS } from './manual.js';
+
+export const HOTSPOTS = [
+  { id: 'bateria', cat: 'electrico', n: 'Batería', p: [1.38, 0.92, -0.42], d: '12 V, 50 Ah (60 Ah con aire acondicionado) según el manual. Revisa que los bornes estén firmes y sin polvo blanco o verde.', link: ['#manual', 'Cuidados de la batería'] },
+  { id: 'fusibles', cat: 'electrico', n: 'Caja de fusibles', p: [1.38, 0.95, -0.12], d: 'En el compartimiento del motor, al lado de la batería. Los números están dibujados dentro de la tapa. F21 es la bomba de gasolina y F22 los inyectores y la bobina.', link: ['#fusibles', 'Tabla de fusibles'] },
+  { id: 'aceite', cat: 'motor', n: 'Varilla y tapa del aceite', p: [1.2, 0.98, 0.12], d: '2,70 L con filtro. Mide con el auto en plano, 10 minutos después de apagarlo: entre MIN y MAX hay cerca de 1 litro.', link: ['#manual', 'Cómo medir el aceite'] },
+  { id: 'refrigerante', cat: 'motor', n: 'Depósito del refrigerante', p: [1.5, 0.95, 0.5], d: 'Se mide con el motor frío. Mitad refrigerante orgánico rojo y mitad agua. No lo abras en caliente.', link: ['#manual', 'Refrigerante y otros líquidos'] },
+  { id: 'frenos', cat: 'motor', n: 'Líquido de frenos', p: [1.05, 0.98, -0.5], d: 'DOT 4. Si la luz de freno se enciende andando, falta líquido: detente.', link: ['#tablero', 'Luces del tablero'] },
+  { id: 'filtroaire', cat: 'motor', n: 'Filtro de aire', p: [1.45, 1.0, 0.18], d: 'Cartucho de papel. Cambio cada 10.000 km; antes con polvo o tierra.', link: ['#mantenimiento', 'Mantenimiento'] },
+  { id: 'correa', cat: 'motor', n: 'Correa dentada (distribución)', p: [1.3, 0.62, 0.62], d: 'Si se corta, el motor se apaga andando y luego gira pero no arranca. Cambio cerca de cada 60.000 km o 5 años (aproximado).', link: ['#sim3d?s=motor', 'Simulación: correa cortada'] },
+  { id: 'bujias', cat: 'motor', n: 'Bujías y bobina', p: [1.25, 0.86, 0.0], d: 'NGK ZKR8B10 o Bosch YR6LEU según el manual. Bobina de chispa perdida: cilindros 1-4 y 2-3 en pareja.', link: ['#sim3d?s=motor', 'Simulación: motor 4 tiempos'] },
+  { id: 'inyectores', cat: 'combustible', n: 'Riel e inyectores', p: [1.12, 0.82, -0.05], d: 'Con gasolina con gomas se tapan y el chorro sale deformado o gotea.', link: ['#sim3d?s=combustible', 'Simulación: inyectores'] },
+  { id: 'tanque', cat: 'combustible', n: 'Tanque y bomba de gasolina', p: [-0.95, 0.32, 0.0], d: 'Tanque de 48 L bajo el asiento trasero, con la bomba eléctrica y su malla adentro. Al dar contacto, la bomba zumba unos segundos.', link: ['#sim3d?s=combustible', 'Simulación: bomba'] },
+  { id: 'filtrogas', cat: 'combustible', n: 'Filtro de gasolina', p: [-0.45, 0.2, 0.42], d: 'Bajo el piso, en la línea que va del tanque al motor. Con la gasolina de 2025–2026 en Bolivia es el primer sospechoso si la bomba suena y no arranca.', link: ['#sim3d?s=combustible', 'Simulación: filtro tapado'] },
+  { id: 'inercial', cat: 'combustible', n: 'Interruptor de corte de gasolina', p: [0.48, 0.32, 0.72], alt: [0.78, 0.45, -0.35], d: 'Algunas versiones lo traen. Corta la bomba después de un golpe. El manual lo ubica abajo junto al marco de la puerta del pasajero, o bajo el tablero cerca de los pedales (el segundo punto). Se reactiva con su botón si no huele a gasolina.', link: ['#manual', 'Cómo reactivarlo'] },
+  { id: 'obd', cat: 'electrico', n: 'Conector de diagnóstico (OBD)', p: [0.72, 0.62, -0.3], d: 'Aquí se conecta el escáner para leer el código de falla. Ubicación aproximada: bajo el tablero del lado del conductor.', link: ['#noarranca', 'Guía: no arranca'] },
+  { id: 'repuesto', cat: 'emergencia', n: 'Rueda de repuesto, gato y llave', p: [-1.6, 0.55, 0.0], d: 'En el baúl, bajo la alfombra. Infla el repuesto a 32 psi.', link: ['#sim3d?s=rueda', 'Simulación: cambiar una rueda'] },
+  { id: 'gato', cat: 'emergencia', n: 'Puntos para el gato', p: [-0.85, 0.22, 0.83], d: 'En el zócalo, cerca de cada rueda, donde hay una marca. Nunca por la parte trasera ni por la suspensión.', link: ['#sim3d?s=rueda', 'Simulación: cambiar una rueda'] },
+  { id: 'numeros', cat: 'emergencia', n: 'Número de motor y chasis', p: [1.15, 0.5, 0.45], d: 'El número y código del motor (327A0B8 para Bolivia según el manual) están grabados en el bloque, lado derecho. El chasis está bajo el asiento delantero derecho y en etiquetas de la puerta.', link: ['#manual', 'Dónde están los números'] },
+];
+
+const CATS = { motor: '#f2b84b', combustible: '#ff8a3d', electrico: '#4b9dff', emergencia: '#3fbf7f' };
+
+export function carMapScene(scene) {
+  const g = new THREE.Group(); scene.add(g);
+  const car = buildCar(); g.add(car);
+  const U = car.userData;
+  // piezas internas
+  const inner = new THREE.Group(); g.add(inner);
+  const engine = rbox(0.5, 0.42, 0.62, 0.05, mat(0x8a939c, { metalness: 0.7, roughness: 0.4 })); engine.position.set(1.22, 0.6, 0.08); inner.add(engine);
+  const head = rbox(0.42, 0.1, 0.58, 0.03, mat(0x2a2e33)); head.position.set(1.22, 0.86, 0.08); inner.add(head);
+  const gearbox = rbox(0.4, 0.3, 0.36, 0.06, mat(0x9aa2aa, { metalness: 0.6 })); gearbox.position.set(1.22, 0.5, -0.38); inner.add(gearbox);
+  const battery = rbox(0.24, 0.2, 0.17, 0.02, plastic(0x2b2f33)); battery.position.set(1.38, 0.8, -0.42); inner.add(battery);
+  [[-0.05, 0xc0392b], [0.05, 0x222222]].forEach(([dz, c]) => { const t = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.03, 10), mat(c)); t.position.set(1.42, 0.915, -0.42 + dz); inner.add(t); });
+  const fuse = rbox(0.16, 0.08, 0.2, 0.02, plastic(0x111316)); fuse.position.set(1.38, 0.86, -0.12); inner.add(fuse);
+  const airbox = rbox(0.3, 0.12, 0.26, 0.04, plastic(0x23272b)); airbox.position.set(1.45, 0.94, 0.2); inner.add(airbox);
+  const coolant = rbox(0.12, 0.12, 0.1, 0.03, glass(0xff9a9a, 0.7)); coolant.position.set(1.5, 0.88, 0.52); inner.add(coolant);
+  const brakeRes = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.08, 14), glass(0xfff3b0, 0.7)); brakeRes.position.set(1.05, 0.92, -0.5); inner.add(brakeRes);
+  const beltCover = rbox(0.36, 0.38, 0.05, 0.03, plastic(0x16191c)); beltCover.position.set(1.25, 0.65, 0.42); inner.add(beltCover);
+  const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.5, 8).rotateX(Math.PI / 2), steel()); rail.position.set(1.08, 0.8, 0.08); inner.add(rail);
+  const tank = rbox(0.6, 0.2, 0.9, 0.06, plastic(0x1b1e21)); tank.position.set(-0.95, 0.24, 0); inner.add(tank);
+  const pump = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.26, 14), mat(0x4b8ad6)); pump.position.set(-0.95, 0.3, 0); inner.add(pump);
+  const fline = new THREE.CatmullRomCurve3([new THREE.Vector3(-0.95, 0.38, 0.12), new THREE.Vector3(-0.75, 0.2, 0.42), new THREE.Vector3(-0.2, 0.18, 0.42), new THREE.Vector3(0.6, 0.2, 0.3), new THREE.Vector3(0.95, 0.5, 0.12), new THREE.Vector3(1.08, 0.8, 0.0)]);
+  inner.add(new THREE.Mesh(new THREE.TubeGeometry(fline, 80, 0.012, 6), steel()));
+  const ffilter = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.18, 14).rotateZ(Math.PI / 2), mat(0xc9a15a)); ffilter.position.copy(fline.getPointAt(0.3)); inner.add(ffilter);
+  const flow = flowParticles(fline, 24, 0.016, 0xffc34d); inner.add(flow.mesh);
+  const inertial = rbox(0.06, 0.06, 0.04, 0.01, mat(0xe8483f)); inertial.position.set(0.48, 0.32, 0.68); inner.add(inertial);
+  const inertial2 = rbox(0.06, 0.06, 0.04, 0.01, mat(0xe8483f, { transparent: true, opacity: 0.6 })); inertial2.position.set(0.78, 0.45, -0.35); inner.add(inertial2);
+  const spare = wheel(); spare.rotation.x = Math.PI / 2; spare.scale.setScalar(0.9); spare.position.set(-1.6, 0.42, 0); inner.add(spare);
+  const seats = [[0.1, -0.38], [0.1, 0.38], [-0.9, 0]].map(([x, z], i) => { const s = rbox(0.45, 0.45, i < 2 ? 0.45 : 1.2, 0.06, mat(0x2a2f36, { roughness: 0.9, metalness: 0 })); s.position.set(x, 0.62, z); inner.add(s); return s; });
+  const dash = rbox(0.3, 0.25, 1.4, 0.05, plastic(0x1a1d21)); dash.position.set(0.78, 0.85, 0); inner.add(dash);
+  const steer = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.02, 8, 24), plastic(0x111)); steer.rotation.y = Math.PI / 2; steer.rotation.x = 0.4; steer.position.set(0.58, 0.95, -0.38); inner.add(steer);
+
+  // marcadores
+  const markers = [];
+  HOTSPOTS.forEach((h, i) => {
+    const pts = [h.p, ...(h.alt ? [h.alt] : [])];
+    pts.forEach((p) => { const m = marker(i + 1, CATS[h.cat]); m.position.set(...p); m.userData.hot = h.id; g.add(m); markers.push(m); });
+  });
+
+  const CASES = {
+    exterior: { n: 'Exterior', cap: 'Un hatchback genérico del tamaño del Uno Way (3,8 m). Toca “Ver por dentro” o un número para saber dónde está cada pieza.' },
+    dentro: { n: 'Ver por dentro', cap: 'La carrocería se vuelve transparente para mostrar motor, batería, fusibles, tanque y la línea de gasolina. Las ubicaciones son aproximadas: confírmalas en tu auto.' },
+    combustible: { n: 'Recorrido de la gasolina', cap: 'La gasolina sale del tanque bajo el asiento trasero, pasa por el filtro bajo el piso y llega al riel de inyectores en el motor. El interruptor de corte (si lo tiene) corta la bomba tras un golpe.' },
+  };
+  let c = 'exterior', filter = 'todo';
+  const setVisual = () => {
+    const see = c !== 'exterior';
+    U.bodyMat.transparent = see; U.bodyMat.opacity = see ? 0.18 : 1; U.bodyMat.depthWrite = !see;
+    U.glassMat.opacity = see ? 0.15 : 0.75;
+    inner.visible = see;
+    flow.mesh.visible = c === 'combustible';
+    markers.forEach((m) => { const h = HOTSPOTS.find((x) => x.id === m.userData.hot); m.visible = (filter === 'todo' || h.cat === filter) && (c !== 'combustible' || h.cat === 'combustible'); });
+  };
+  return {
+    cases: CASES, tourMs: 8000,
+    setCase(k) { c = k; setVisual(); },
+    caption: () => CASES[c].cap,
+    hud: () => [['Marcadores', `${markers.filter((m) => m.visible).length} piezas`], ['Vista', CASES[c].n]],
+    update(dt) { if (c === 'combustible') flow.step(dt, () => 0.18); },
+    pickables: markers,
+    pick(id) { const h = HOTSPOTS.find((x) => x.id === id); if (h && c !== 'dentro' && !(c === 'combustible' && h.cat === 'combustible')) this.setCase('dentro'); return h; },
+    currentCase: () => c,
+    setFilter(f) { filter = f; setVisual(); },
+    focus(id) { const h = HOTSPOTS.find((x) => x.id === id); return h ? h.p : null; },
+    camera: [3.6, 2.4, 4.2], target: [0, 0.6, 0],
+    extra: { cats: CATS, hotspots: HOTSPOTS },
+  };
+}
+
+// ======================= Cambio de rueda =======================
+export function wheelScene(scene) {
+  const g = new THREE.Group(); scene.add(g);
+  const car = buildCar(); g.add(car);
+  const U = car.userData;
+  const target = U.wheels[2]; // trasera derecha (lado pasajero)
+  const wheelHome = target.position.clone();
+  const jack = scissorJack(); jack.position.set(-0.82, -0.9, 1.4); jack.rotation.y = Math.PI / 2; g.add(jack);
+  const wrench = new THREE.Group();
+  const wr1 = rbox(0.42, 0.022, 0.022, 0.008, steel()); wrench.add(wr1);
+  const wr2 = rbox(0.022, 0.022, 0.12, 0.008, steel()); wr2.position.set(0.2, 0, 0.05); wrench.add(wr2);
+  wrench.position.set(-1.6, -0.88, 1.5); g.add(wrench);
+  const spare = wheel(); spare.position.set(-1.6, -0.6, 1.9); spare.rotation.y = 0; g.add(spare);
+  const tri = new THREE.Group();
+  const tshape = new THREE.Shape(); tshape.moveTo(-0.22, 0); tshape.lineTo(0.22, 0); tshape.lineTo(0, 0.38); tshape.closePath();
+  const hole = new THREE.Path(); hole.moveTo(-0.13, 0.05); hole.lineTo(0.13, 0.05); hole.lineTo(0, 0.27); hole.closePath(); tshape.holes.push(hole);
+  tri.add(new THREE.Mesh(new THREE.ExtrudeGeometry(tshape, { depth: 0.02, bevelEnabled: false }), mat(0xff2a1a, { emissive: 0x801008, emissiveIntensity: 0.5 })));
+  tri.position.set(-4.2, -0.9, 0.3); tri.rotation.y = Math.PI / 2; g.add(tri);
+  const flat = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.02, 6, 30), rubber()); // marca de neumático bajo
+  const nums = target.userData.bolts.map((b, i) => { const m = marker([1, 3, 2, 4][i], '#2b5fa8'); m.scale.setScalar(0.09); target.add(m); m.position.copy(b.position).add(new THREE.Vector3(0, 0, 0.05)); m.visible = false; return m; });
+  const hz = [-1, 1].map((s) => { const l = rbox(0.04, 0.08, 0.1, 0.02, mat(0xffa000, { emissive: 0xff8800, emissiveIntensity: 0 })); l.position.set(-1.92, 0.65, s * 0.7); g.add(l); return l; });
+  car.position.y = -0.9; // suelo en y = -0.9 (como en las demás escenas)
+
+  const CASES = {};
+  WHEEL_STEPS.forEach((t, i) => { CASES['p' + (i + 1)] = { n: `Paso ${i + 1}`, cap: t }; });
+  const state = { lift: 0, jackIn: 0, jackH: 0.14, bolt: 0, off: 0, spareIn: 0, tools: 0, tri: 0, store: 0, nums: 0 };
+  const TARGETS = [
+    { tri: 1 },
+    { tri: 1, tools: 1 },
+    { tri: 1, tools: 1, bolt: 0.3 },
+    { tri: 1, tools: 1, bolt: 0.3, jackIn: 1 },
+    { tri: 1, tools: 1, bolt: 0.3, jackIn: 1, lift: 1 },
+    { tri: 1, tools: 1, bolt: 1, jackIn: 1, lift: 1, off: 1, spareIn: 1 },
+    { tri: 1, tools: 1, bolt: 0, jackIn: 1, lift: 0, off: 1, spareIn: 1, nums: 1 },
+    { tri: 0, tools: 0, bolt: 0, jackIn: 0, lift: 0, off: 1, spareIn: 1, store: 1 },
+  ];
+  let step = 0, t = 0;
+  const lerp = (a, b, k) => a + (b - a) * k;
+  return {
+    cases: CASES, tourMs: 7000,
+    setCase(k) { step = +k.slice(1) - 1; },
+    caption: () => CASES['p' + (step + 1)].cap,
+    hud: () => [['Paso', `${step + 1} de ${WHEEL_STEPS.length}`], ['Auto', state.lift > 0.5 ? 'Levantado' : 'En el suelo']],
+    update(dt) {
+      t += dt;
+      const tg = { lift: 0, jackIn: 0, bolt: 0, off: 0, spareIn: 0, tools: 0, tri: 0, store: 0, nums: 0, ...TARGETS[step] };
+      const k = Math.min(1, dt * 2.2);
+      Object.keys(tg).forEach((key) => { state[key] = lerp(state[key], tg[key], k); });
+      tri.visible = state.tri > 0.05; tri.scale.setScalar(Math.max(0.01, state.tri));
+      hz.forEach((l) => { l.material.emissiveIntensity = state.tri > 0.5 && Math.sin(t * 6) > 0 ? 1.4 : 0; });
+      // herramientas: del baúl al suelo junto a la rueda
+      wrench.position.set(lerp(-1.95, -1.55, state.tools), lerp(-0.4, -0.88, state.tools), lerp(0, 1.25, state.tools));
+      wrench.visible = state.tools > 0.03 || step >= 2;
+      // gato: entra bajo el zócalo y sube
+      jack.position.set(-0.82, -0.9, lerp(1.45, 0.83, state.jackIn));
+      const jackTop = 0.14 + state.lift * 0.1 + 0.08 * state.jackIn;
+      jack.userData.setHeight(jackTop);
+      jack.visible = state.tools > 0.05;
+      // auto sube
+      car.position.y = -0.9 + state.lift * 0.08;
+      // tornillos que se aflojan y salen
+      target.userData.bolts.forEach((b, i) => { b.position.z = b.userData.base.z + state.bolt * 0.08; b.rotation.z += dt * (Math.abs(tg.bolt - state.bolt) > 0.02 ? 8 : 0); });
+      if (step >= 2 && step <= 6 && Math.abs(tg.bolt - state.bolt) > 0.02) { wrench.position.copy(target.getWorldPosition(new THREE.Vector3())).add(new THREE.Vector3(0.18, 0.05, 0.2)); wrench.rotation.z += dt * 4; }
+      // rueda pinchada sale y entra el repuesto
+      target.position.z = wheelHome.z + state.off * 0.6;
+      target.visible = state.store < 0.9;
+      spare.position.set(lerp(-1.6, -1.18, state.spareIn), lerp(-0.6, -0.9 + 0.29 + state.lift * 0.08, state.spareIn), lerp(1.9, wheelHome.z, state.spareIn));
+      spare.visible = state.off > 0.5;
+      nums.forEach((m) => { m.visible = state.nums > 0.5; });
+      if (state.store > 0.5) { target.position.set(-1.6, 0.25, 0); target.rotation.x = Math.PI / 2; target.visible = true; target.scale.setScalar(0.9); }
+      else { target.rotation.x = 0; target.scale.setScalar(1); target.position.x = wheelHome.x; target.position.y = wheelHome.y; }
+    },
+    camera: [-0.1, 0.7, 3.9], target: [-1.0, -0.45, 0.4],
+  };
+}
