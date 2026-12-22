@@ -33,7 +33,7 @@ export const SPECS = [
     { k: 'Combustible', v: 'Gasolina', s: ['S1'] },
     { k: 'Inyección', v: 'Electrónica multipunto secuencial, acelerador electrónico (drive by wire)', s: ['S1', 'S3'] },
     { k: 'Gestión del motor', v: 'Magneti Marelli IAW7GF, secuencial indirecta', s: ['M1', 'S3'], nota: 'Según el manual 2012; el módulo de tu 2020 podría ser otro.' },
-    { k: 'Orden de encendido', v: '1-3-4-2', s: ['S3'] },
+    { k: 'Orden de encendido', v: '1-3-4-2', s: ['S3', 'S13'], nota: 'El manual del Uno europeo (S13, otro motor de la misma marca) usa el mismo orden; el cilindro 1 es el del lado de la correa.' },
     { k: 'Encendido', v: 'Bobina estática de chispa perdida: cilindros 1-4 y 2-3 en pareja', s: ['S3'] },
     { k: 'Sensor de rotación', v: 'Rueda fónica de 60-2 dientes', s: ['S3'] },
     { k: 'Al dar arranque', v: 'Todos los inyectores inyectan juntos; por encima de unas 1.200 rpm pasa a secuencial', s: ['S3'] },
@@ -59,7 +59,7 @@ export const SPECS = [
     { k: 'Refrigerante', v: '5,2 L (5,3 L con A/C), mitad refrigerante orgánico rojo y mitad agua', s: ['M1'], nota: 'No mezclar con refrigerante verde. Dato del manual 2012.' },
     { k: 'Batería / alternador', v: '50 Ah (60 Ah con A/C) / 90 A (110 A con A/C)', s: ['M1'] },
     { k: 'Gasolina', v: 'Sin plomo de 95 octanos o más', s: ['M1'] },
-    { k: 'Presión de gasolina', v: 'No confirmada', s: ['S9'], nota: 'No se encontró el valor oficial. Pide al taller que la compare con el manual de servicio. En un caso publicado de una Strada, menos de 1,5 bar era muy bajo.' },
+    { k: 'Presión de gasolina', v: 'Sin dato oficial; guía de 3,5 a 4,2 bar', s: ['S9', 'R1'], nota: 'Medida por talleres en una Strada con el mismo motor (unos 4,2 bar con la bomba buena; menos de 1,5 bar con falla). No es el dato oficial de tu versión.' },
     { k: 'Presión de neumáticos', v: '28 psi (1,9 bar) media carga; 32 psi (2,2 bar) carga completa y repuesto', s: ['M1', 'M2'], nota: 'En frío. Compara con la etiqueta de tu puerta.' },
   ]},
   { g: 'Rendimiento', items: [
