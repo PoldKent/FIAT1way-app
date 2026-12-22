@@ -123,6 +123,7 @@ const pages = {
       <h1>Fuentes</h1>
       <p class="muted">Todo dato de la app lleva el código de su fuente. Si algo no se pudo confirmar, la app lo dice.</p>
       ${Object.entries(SOURCES).map(([k, s]) => `<div class="card small"><b>${k}</b> · ${s.u ? `<a href="${s.u}" target="_blank" rel="noopener">${esc(s.t)}</a>` : esc(s.t)}</div>`).join('')}
+      <div class="card small"><b>Sobre S13:</b> es el manual del primer Uno europeo (1983–1995), con motores 903, FIRE 999/1108, 1301 y 1372 a carburador o inyección vieja. Tu Uno Way 2020 es otra generación con el motor 1.4 Fire Evo, así que no lo usé para verificar medidas, capacidades, torques ni fusibles: esos datos siguen saliendo de tus manuales M1 y M2. De S13 solo se tomaron consejos generales (bujías, batería, correa, culata), en el Manual de la app.</div>
       <div class="card small">Los manuales M1 y M2 son los que compartiste; en la app se resumen con palabras propias, sin copiar su texto ni sus imágenes.</div>
       <div class="card small">Dibujos, íconos, sonidos de ejemplo y modelos 3D: hechos a mano para esta app. Motor 3D: <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (licencia MIT).</div>`;
   },

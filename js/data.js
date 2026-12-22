@@ -14,6 +14,7 @@ export const SOURCES = {
   S10: { t: 'Opinautos: qué aceite lleva el Uno (tabla por año)', u: 'https://www.opinautos.com/fiat/uno/guias/lubricacion' },
   S11: { t: 'Los Tiempos: cómo acceder al seguro por gasolina desestabilizada (11 feb. 2026)', u: 'https://www.lostiempos.com/actualidad/economia/20260211/conozca-como-acceder-al-seguro-que-se-brindara-gasolina-desestabilizada' },
   M1: { t: 'Manual de uso y mantenimiento Fiat Uno 1.4 / Way 1.4, impreso VII/2012 (el que compartiste)', u: null },
+  S13: { t: 'Manual de taller del Fiat Uno europeo 1983–1995 (avtotema.org, que compartiste). Es otro auto: se usaron solo consejos generales', u: 'https://avtotema.org/es/fiat-uno/' },
   R1: { t: 'Informe sobre tu falla preparado en el chat (dic. 2026): talleres brasileños del motor Fire Evo, foros de dueños y prensa boliviana', u: null },
   M2: { t: 'Manual de uso y mantenimiento Fiat Uno 1.4 / Way 1.4, impreso IV/2011 (el que compartiste)', u: null },
   S12: { t: 'Los Tiempos: YPFB garantiza combustible sin riesgo para motores (6 may. 2026)', u: 'https://www.lostiempos.com/actualidad/economia/20260506/ypfb-garantiza-combustible-riesgo-motores' },
