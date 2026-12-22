@@ -1,11 +1,11 @@
-import { SOURCES, SPECS, VERSION_NOTE, MAINTENANCE, COMMON_FAILURES, FUSES, LIGHTS, FUEL_BOLIVIA } from './data.js?v=202612221456';
-import { ICONS, COLOR_LABEL, CAR_SVG, FUEL_SVG } from './icons.js?v=202612221456';
-import { MANUAL_LIGHTS } from './manual.js?v=202612221456';
-import { mountCluster } from './cluster.js?v=202612221456';
-import { VERSION } from './version.js?v=202612221456';
-import { GUIDES } from './guias.js?v=202612221456';
-import { getCar, carName, isFull, dataBanner, selectorHTML, bindSelector } from './modelo.js?v=202612221456';
-import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay } from './figs.js?v=202612221456';
+import { SOURCES, SPECS, VERSION_NOTE, MAINTENANCE, COMMON_FAILURES, FUSES, LIGHTS, FUEL_BOLIVIA } from './data.js?v=202612221500';
+import { ICONS, COLOR_LABEL, CAR_SVG, FUEL_SVG } from './icons.js?v=202612221500';
+import { MANUAL_LIGHTS } from './manual.js?v=202612221500';
+import { mountCluster } from './cluster.js?v=202612221500';
+import { VERSION } from './version.js?v=202612221500';
+import { GUIDES } from './guias.js?v=202612221500';
+import { getCar, carName, isFull, dataBanner, selectorHTML, bindSelector } from './modelo.js?v=202612221500';
+import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay } from './figs.js?v=202612221500';
 
 const $ = (s, r = document) => r.querySelector(s);
 const view = $('#view');
@@ -37,6 +37,7 @@ const pages = {
     return `
       <h1>Tu auto y sus datos</h1>
       ${selectorHTML()}<p class="small muted">La app tiene datos completos y revisados solo para el Uno Way 2020 con motor 1.4 Evo. Con otro modelo las guías por síntoma sirven igual, pero los números (fusibles, aceite, medidas) pueden cambiar: compáralos con el manual de tu auto.</p>
+      <div class="card"><h3 style="margin-top:0">Dónde está cada pieza</h3><p class="small muted">Toca para ver el auto en 3D y tocar cada pieza.</p><a class="btn small" href="#sim3d?s=auto">🧊 Ver el auto en 3D</a></div>
       <h2 id="datosH">Datos ${full ? 'de tu Uno Way' : 'del Uno Way 2020 (referencia)'}</h2>
       <div class="list">
         <a class="li" href="#manual"><b>📘</b><span>Manual en fácil</span></a>
@@ -46,7 +47,6 @@ const pages = {
         <a class="li" href="#fallas"><b>⚠️</b><span>Fallas comunes</span></a>
         <a class="li" href="#gasolina"><b>⛽</b><span>Gasolina en Bolivia</span></a>
         <a class="li" href="#caso"><b>🧩</b><span>Caso real: Uno Way que no arrancaba</span></a>
-        <a class="li" href="#sim3d?s=auto"><b>🚗</b><span>Dónde está cada pieza (3D)</span></a>
         <a class="li" href="#fuentes"><b>🔗</b><span>Fuentes</span></a>
       </div>
       ${DISCLAIMER}
@@ -61,7 +61,6 @@ const pages = {
         <a class="li" href="#tablero"><b>🚨</b><span>Qué significa cada luz del tablero</span></a>
         <a class="li" href="#camara"><b>📷</b><span>Revisar con la cámara (humo, fugas, correa)</span></a>
         <a class="li" href="#sonido"><b>🎙️</b><span>Grabar y analizar un ruido</span></a>
-        <a class="li" href="#sim3d"><b>🧊</b><span>Simulaciones 3D de fallas</span></a>
         <a class="li" href="#bitacora"><b>📓</b><span>Bitácora de arreglos</span></a>
       </div>`;
   },
@@ -110,8 +109,7 @@ const pages = {
     return `
       <h1>Fallas comunes del motor Fire / Evo</h1>
       <p class="muted">Lo que reportan los talleres brasileños para esta familia de motores.</p>
-      ${COMMON_FAILURES.map((f) => `<div class="card"><h3 style="margin-top:0">${esc(f.t)}</h3><p>${esc(f.sint)}</p>${src(f.s)}</div>`).join('')}
-      <a class="btn" href="#sim3d">🧊 Ver simulaciones 3D</a>`;
+      ${COMMON_FAILURES.map((f) => `<div class="card"><h3 style="margin-top:0">${esc(f.t)}</h3><p>${esc(f.sint)}</p>${src(f.s)}</div>`).join('')}`;
   },
 
   gasolina() {
@@ -190,8 +188,32 @@ function renderLog() {
   };
 }
 
+// ---------- 3D dentro de cada pantalla ----------
+let v3d = null; // { box, link, stop }
+function closeV3d() { if (!v3d) return; try { v3d.stop && v3d.stop(); } catch (e) { console.error(e); } v3d.box.remove(); v3d.link.classList.remove('on'); v3d = null; }
+view.addEventListener('click', async (ev) => {
+  const a = ev.target.closest('a[href^="#sim3d"]'); if (!a) return;
+  ev.preventDefault();
+  if (v3d && v3d.link === a) { closeV3d(); return; }
+  closeV3d();
+  const q = new URLSearchParams(a.getAttribute('href').split('?')[1] || '');
+  const host = a.closest('.row, .list, .step, p, li') || a;
+  const box = document.createElement('div'); box.className = 'v3d';
+  box.innerHTML = '<p class="muted small">Cargando el 3D…</p>';
+  host.after(box); a.classList.add('on');
+  v3d = { box, link: a, stop: null };
+  const mine = v3d;
+  try {
+    const m = await import('./sim3d.js?v=202612221500');
+    if (v3d !== mine) return;
+    mine.stop = m.mount(box, { embed: true, scene: q.get('s') || 'auto', hot: q.get('h') });
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } catch (e) { box.innerHTML = `<p class="small">No se pudo abrir el 3D: ${esc(e.message || e)}</p>`; }
+});
+
 // ---------- Router ----------
 async function route() {
+  closeV3d();
   if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
   const id = (location.hash || '#inicio').slice(1).split('?')[0];
   const GROUP = { falla: 'inicio', noarranca: 'inicio', obd: 'herramientas', tablero: 'herramientas', camara: 'herramientas', sonido: 'herramientas', bitacora: 'herramientas', manual: 'mifiat', ficha: 'mifiat', mantenimiento: 'mifiat', fusibles: 'mifiat', fallas: 'mifiat', gasolina: 'mifiat', caso: 'mifiat', fuentes: 'mifiat' };
@@ -203,14 +225,14 @@ async function route() {
   window.scrollTo(0, 0);
   view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
   try {
-    if (id === 'noarranca' || id === 'falla') { view.innerHTML = '<p class="muted">Cargando…</p>'; const g = id === 'falla' ? new URLSearchParams(location.hash.split('?')[1] || '').get('s') : 'noarranca'; cleanup = (await import('./asistente.js?v=202612221456')).mount(view, g || 'noarranca'); }
+    if (id === 'noarranca' || id === 'falla') { view.innerHTML = '<p class="muted">Cargando…</p>'; const g = id === 'falla' ? new URLSearchParams(location.hash.split('?')[1] || '').get('s') : 'noarranca'; cleanup = (await import('./asistente.js?v=202612221500')).mount(view, g || 'noarranca'); }
     else if (id === 'bitacora') renderLog();
-    else if (id === 'manual') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./manual.js?v=202612221456')).mount(view); if (!isFull()) view.insertAdjacentHTML('afterbegin', dataBanner()); }
-    else if (id === 'caso') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./caso.js?v=202612221456')).mount(view); }
-    else if (id === 'obd') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./obd.js?v=202612221456')).mount(view); }
-    else if (id === 'camara') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./camera.js?v=202612221456')).mount(view); }
-    else if (id === 'sonido') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./sound.js?v=202612221456')).mount(view); }
-    else if (id === 'sim3d') { view.innerHTML = '<p class="muted">Cargando el motor 3D…</p>'; cleanup = (await import('./sim3d.js?v=202612221456')).mount(view); }
+    else if (id === 'manual') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./manual.js?v=202612221500')).mount(view); if (!isFull()) view.insertAdjacentHTML('afterbegin', dataBanner()); }
+    else if (id === 'caso') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./caso.js?v=202612221500')).mount(view); }
+    else if (id === 'obd') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./obd.js?v=202612221500')).mount(view); }
+    else if (id === 'camara') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./camera.js?v=202612221500')).mount(view); }
+    else if (id === 'sonido') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./sound.js?v=202612221500')).mount(view); }
+    else if (id === 'sim3d') { view.innerHTML = '<p class="muted">Cargando el motor 3D…</p>'; cleanup = (await import('./sim3d.js?v=202612221500')).mount(view); }
     else {
       view.innerHTML = (pages[id] || pages.inicio)();
       if (['ficha', 'mantenimiento', 'fusibles', 'fallas'].includes(id) && !isFull()) view.insertAdjacentHTML('afterbegin', dataBanner());
@@ -236,8 +258,8 @@ async function route() {
   document.title = root ? 'Mi Fiat · Diagnóstico' : `${$('#title').textContent} · Mi Fiat`;
   view.focus({ preventScroll: true });
 }
-const ROOTS = ['inicio', 'herramientas', 'mifiat', 'sim3d'];
-const TITLES = { inicio: 'Mi Fiat', herramientas: 'Mi Fiat', mifiat: 'Mi Fiat', sim3d: 'Mi Fiat', ficha: 'Ficha técnica', mantenimiento: 'Mantenimiento', fusibles: 'Fusibles', fallas: 'Fallas comunes', gasolina: 'Gasolina en Bolivia', tablero: 'Luces del tablero', fuentes: 'Fuentes', bitacora: 'Bitácora', camara: 'Cámara', sonido: 'Sonido', caso: 'Lo aprendido', manual: 'Manual', obd: 'Lector OBD2' };
+const ROOTS = ['inicio', 'herramientas', 'mifiat'];
+const TITLES = { inicio: 'Mi Fiat', herramientas: 'Mi Fiat', mifiat: 'Mi Fiat', sim3d: '3D', ficha: 'Ficha técnica', mantenimiento: 'Mantenimiento', fusibles: 'Fusibles', fallas: 'Fallas comunes', gasolina: 'Gasolina en Bolivia', tablero: 'Luces del tablero', fuentes: 'Fuentes', bitacora: 'Bitácora', camara: 'Cámara', sonido: 'Sonido', caso: 'Lo aprendido', manual: 'Manual', obd: 'Lector OBD2' };
 // pila propia para que "volver" nunca saque de la app
 const stack = [location.hash || '#inicio'];
 window.addEventListener('hashchange', () => {

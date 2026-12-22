@@ -3,8 +3,8 @@
 import * as THREE from './vendor/three.module.min.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
-import { mat, glass, steel, plastic, rbox, label, flowParticles } from './sim-helpers.js?v=202612221456';
-import { carMapScene, wheelScene } from './scenes-car.js?v=202612221456';
+import { mat, glass, steel, plastic, rbox, label, flowParticles } from './sim-helpers.js?v=202612221500';
+import { carMapScene, wheelScene } from './scenes-car.js?v=202612221500';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -302,10 +302,18 @@ function floorTex() {
   _floor = new THREE.CanvasTexture(c); _floor.colorSpace = THREE.SRGBColorSpace; return _floor;
 }
 
-export function mount(el) {
-  const params = new URLSearchParams(location.hash.split('?')[1] || '');
-  const initial = params.get('s'), initialHot = params.get('h');
-  el.innerHTML = `
+export function mount(el, opts = {}) {
+  const params = new URLSearchParams(opts.embed ? '' : (location.hash.split('?')[1] || ''));
+  const initial = opts.scene || params.get('s'), initialHot = opts.hot || params.get('h');
+  const embed = !!opts.embed;
+  el.innerHTML = embed ? `
+    <select id="sc" hidden>${Object.entries(SCENES).map(([k, s]) => `<option value="${k}">${s.n}</option>`).join('')}</select>
+    <div class="row" id="cases" style="margin:0 0 .5rem"></div>
+    <div id="filters" hidden></div>
+    <div class="sim-wrap embed" id="wrap"><div class="hud" id="hud"></div><div class="caption" id="cap"></div><button class="fs-btn" id="fs" aria-label="Pantalla completa">⛶</button></div>
+    <div id="info"></div>
+    <div hidden><button id="pause"></button><button id="tour"></button><button id="rec"></button><span id="recInfo"></span></div>
+    <p class="small muted" style="margin:.4rem 0 0">Arrastra para girar y pellizca para acercar. Modelo aproximado.</p>` : `
     <h1>Simulaciones 3D</h1>
     <p class="small muted">Arrastra para girar y pellizca para acercar. Elige un caso para ver la falla.</p>
     <select id="sc">${Object.entries(SCENES).map(([k, s]) => `<option value="${k}">${s.n}</option>`).join('')}</select>
@@ -395,7 +403,9 @@ export function mount(el) {
     const pos = p.clone().add(new THREE.Vector3(...v));
     pos.y = Math.max(pos.y, -0.75); // nunca bajo el piso
     camGoal = { target: p, pos };
-    $('#info').innerHTML = `<div class="card"><h3 style="margin-top:0">${esc(h.n)}</h3><p>${esc(h.d)}</p><a class="btn small" href="${h.link[0]}">${esc(h.link[1])}</a> <button class="btn small" id="resetCam">↺ Ver todo el auto</button><p class="small muted">Ubicación aproximada en un modelo genérico; puede variar en tu 2020.</p></div>`;
+    $('#info').innerHTML = embed
+      ? `<p class="small" style="margin:.5rem 0 0"><b>${esc(h.n)}.</b> ${esc(h.d)} <button class="btn small" id="resetCam">↺ Ver todo el auto</button></p>`
+      : `<div class="card"><h3 style="margin-top:0">${esc(h.n)}</h3><p>${esc(h.d)}</p><a class="btn small" href="${h.link[0]}">${esc(h.link[1])}</a> <button class="btn small" id="resetCam">↺ Ver todo el auto</button><p class="small muted">Ubicación aproximada en un modelo genérico; puede variar en tu 2020.</p></div>`;
     $('#resetCam').onclick = () => { if (sim.clearFocus) sim.clearFocus(); camGoal = { target: new THREE.Vector3(...sim.target), pos: new THREE.Vector3(...sim.camera) }; };
   }
   function resize() {
@@ -489,6 +499,8 @@ export function mount(el) {
   $('#pause').onclick = () => { paused = !paused; $('#pause').textContent = paused ? '▶️ Seguir' : '⏸️ Pausa'; };
   $('#sc').onchange = () => { stopTour(); build($('#sc').value); };
 
+  const fsBtn = $('#fs');
+  if (fsBtn) fsBtn.onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (wrap.requestFullscreen) wrap.requestFullscreen().catch(() => {}); };
   if (initial && SCENES[initial]) $('#sc').value = initial;
   build($('#sc').value, initialHot); resize(); raf = requestAnimationFrame(frame);
 
