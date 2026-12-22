@@ -48,13 +48,13 @@ function gauge(id, label, min, max, unit, zones) {
   let ticks = '';
   for (let i = 0; i <= 10; i++) { const d = a0 + (a1 - a0) * i / 10; const [x0, y0] = pt(d, 37), [x1, y1] = pt(d, i % 5 ? 40 : 34); ticks += `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="#bbb" stroke-width="${i % 5 ? 1 : 2}"/>`; }
   return `<div class="stat" style="text-align:center;min-width:0">
-    <svg viewBox="0 0 120 92" width="100%" style="max-width:170px" data-gauge="${id}" data-min="${min}" data-max="${max}">
+    <svg viewBox="0 0 120 116" width="100%" style="max-width:170px" data-gauge="${id}" data-min="${min}" data-max="${max}">
       <defs><radialGradient id="gf${id}" cx="50%" cy="40%"><stop offset="0" stop-color="#2a2f36"/><stop offset="1" stop-color="#111418"/></radialGradient></defs>
-      <circle cx="60" cy="62" r="55" fill="url(#gf${id})" stroke="#444" stroke-width="2"/>
+      <circle cx="60" cy="62" r="53" fill="url(#gf${id})" stroke="#444" stroke-width="2"/>
       <path d="${arc(a0, a1, R)}" stroke="#333a42" stroke-width="7" fill="none"/>${z}${ticks}
       <g class="needle" style="transform-origin:60px 62px;transition:transform .35s"><line x1="60" y1="62" x2="${(60 + 40).toFixed(1)}" y2="62" stroke="#ff4d3d" stroke-width="2.5" stroke-linecap="round"/></g>
       <circle cx="60" cy="62" r="5" fill="#ddd"/>
-      <text x="60" y="84" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" class="gv">--</text>
+      <text x="60" y="90" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" class="gv">--</text>
     </svg><small>${label} (${unit})</small></div>`;
 }
 
