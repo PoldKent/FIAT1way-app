@@ -5,43 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Mi Fiat · Diagnóstico por síntomas</title>
   <meta name="description" content="Encuentra qué le pasa a tu Fiat por síntoma, paso a paso. Datos completos del Uno Way 2020 1.4 Evo.">
-  <meta name="theme-color" content="#12181f">
+  <meta name="theme-color" content="#0d1217">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mi Fiat">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="css/styles.css?v=202612221451">
+  <link rel="stylesheet" href="css/styles.css?v=202612221455">
 </head>
 <body>
   <header class="top">
-    <button id="menuBtn" class="icon-btn" aria-label="Abrir menú">☰</button>
-    <a href="#inicio" class="brand">Mi Fiat <span>diagnóstico</span></a>
+    <button id="backBtn" class="icon-btn back" aria-label="Volver" hidden>‹</button>
+    <div id="title" class="apptitle">Mi Fiat</div>
+    <button id="installBtn" class="btn small install" hidden>⬇ Instalar</button>
   </header>
-
-  <nav id="drawer" class="drawer" aria-label="Secciones">
-    <div class="dh">Encontrar la falla</div>
-    <a href="#inicio">🏠 ¿Qué le pasa a tu auto?</a>
-    <a href="#falla?s=noarranca">🔑 No arranca</a>
-    <a href="#falla?s=seapaga">⏹️ Se apaga o tironea</a>
-    <a href="#falla?s=luz">🚨 Se prendió una luz</a>
-    <a href="#falla?s=calor">🌡️ Se calienta</a>
-    <a href="#falla?s=ruidos">🔊 Ruidos raros</a>
-    <a href="#falla?s=frenos">🛑 Frenos</a>
-    <a href="#falla?s=electrico">🔋 Batería y luces</a>
-    <a href="#falla?s=humo">💨 Humo u olor</a>
-    <div class="dh">Herramientas</div>
-    <a href="#obd">🔌 Lector OBD2</a>
-    <a href="#tablero">🚨 Luces del tablero</a>
-    <a href="#camara">📷 Cámara</a>
-    <a href="#sonido">🎙️ Sonido</a>
-    <a href="#sim3d">🧊 3D</a>
-    <a href="#bitacora">📓 Bitácora</a>
-    <div class="dh">Mi Fiat</div>
-    <a href="#mifiat">🚗 Elegir modelo y datos</a>
-    <a href="#manual">📘 Manual</a>
-    <a href="#fusibles">⚡ Fusibles</a>
-    <a href="#mantenimiento">🛠️ Mantenimiento</a>
-  </nav>
-  <div id="scrim" class="scrim"></div>
 
   <main id="view" tabindex="-1"></main>
 
@@ -52,6 +31,6 @@
     <a href="#sim3d">🧊<span>3D</span></a>
   </nav>
 
-  <script type="module" src="js/app.js?v=202612221451"></script>
+  <script type="module" src="js/app.js?v=202612221455"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 // Motor de guías paso a paso: cada guía (por síntoma) está en guias.js.
-import { GUIDES } from './guias.js?v=202612221451';
-import { carName, isFull, isDiesel } from './modelo.js?v=202612221451';
+import { GUIDES } from './guias.js?v=202612221455';
+import { carName, isFull, isDiesel } from './modelo.js?v=202612221455';
 
 const enc = encodeURIComponent;
 function realLinks(q) {
@@ -77,7 +77,6 @@ export function mount(el, gid = 'noarranca') {
     const done = path.map(([sid, label], i) => `<li><button class="btn small" data-back="${i}" title="Volver a este paso">↩</button> ${STEPS[sid].t} <b>→ ${label}</b></li>`).join('');
     const total = Math.max(3, Object.keys(STEPS).length > 6 ? 8 : 3), pct = Math.min(100, Math.round((isRes ? total : path.length) / total * 100));
     el.innerHTML = `
-      <p class="small"><a href="#inicio">← Todos los síntomas</a></p>
       <h1>${G.icon} ${G.t}: te guío paso a paso</h1>
       <p class="small muted">Tu Fiat: ${carName()} · <a href="#mifiat">cambiar</a></p>
       <div class="card small">Empieza por lo más barato y fácil. En cada paso te digo qué revisar y cómo, y al final qué hacer.${G.intro ? ' ' + G.intro : ''}</div>
