@@ -85,3 +85,10 @@ summary{cursor:pointer;font-weight:700}
 @media (min-width:900px){.tabs{display:none} main{padding-bottom:2rem}}
 [hidden]{display:none!important}
 input[type=checkbox],input[type=radio]{width:auto;flex:0 0 auto;padding:0;margin:.2rem 0 0;accent-color:var(--accent)}
+.sym{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:.8rem}
+.symb{display:flex;gap:.8rem;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem;color:var(--text);text-decoration:none;min-height:72px}
+.symb:active,.symb:hover{border-color:#e8a33d}
+.symb b{font-size:1.9rem;line-height:1}
+.symb strong{display:block;font-size:1.05rem}
+.symb small{display:block;color:var(--muted);font-size:.82rem;margin-top:.15rem}
+.drawer .dh{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:.8rem 1rem .2rem}
