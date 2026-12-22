@@ -1,6 +1,6 @@
 // Tablero de instrumentos simulado (dibujo propio, genérico): velocímetro, cuentavueltas,
 // pantalla con nivel de gasolina y temperatura, y las luces de aviso.
-import { ICONS } from './icons.js?v=202612221329';
+import { ICONS } from './icons.js?v=202612221332';
 
 const ROW = ['giro', 'motor', 'aceite', 'bateria', 'temp', 'freno', 'abs', 'airbag', 'llave', 'gasolina', 'cinturon', 'puerta', 'alta', 'antiniebla'];
 const COLOR = { motor: '#ffb020', aceite: '#ff3b30', bateria: '#ff3b30', temp: '#ff3b30', freno: '#ff3b30', abs: '#ffb020', airbag: '#ff3b30', llave: '#ffb020', gasolina: '#ffb020', cinturon: '#ff3b30', puerta: '#ff3b30', alta: '#3d8bff', antiniebla: '#36d46b', giro: '#36d46b' };
