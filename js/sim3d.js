@@ -3,8 +3,9 @@
 import * as THREE from './vendor/three.module.min.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
-import { mat, glass, steel, plastic, rbox, label, flowParticles } from './sim-helpers.js?v=202612221350';
-import { carMapScene, wheelScene } from './scenes-car.js?v=202612221350';
+import { mat, glass, steel, plastic, rbox, label, flowParticles } from './sim-helpers.js?v=202612221355';
+import { SPOT_INDEX } from './fotos.js?v=202612221355';
+import { carMapScene, wheelScene } from './scenes-car.js?v=202612221355';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -307,7 +308,7 @@ export function mount(el) {
   const initial = params.get('s'), initialHot = params.get('h');
   el.innerHTML = `
     <h1>Simulaciones 3D</h1>
-    <p class="small muted">Arrastra para girar y pellizca para acercar. Elige un caso para ver la falla.</p>
+    <p class="small muted">Arrastra para girar y pellizca para acercar. Elige un caso para ver la falla. Para ver las piezas reales, abre <a href="#fotos">el motor en fotos</a>.</p>
     <select id="sc">${Object.entries(SCENES).map(([k, s]) => `<option value="${k}">${s.n}</option>`).join('')}</select>
     <div class="row" id="cases" style="margin:.6rem 0"></div>
     <div class="row" id="filters" style="margin:-.2rem 0 .6rem"></div>
@@ -395,7 +396,7 @@ export function mount(el) {
     const pos = p.clone().add(new THREE.Vector3(...v));
     pos.y = Math.max(pos.y, -0.75); // nunca bajo el piso
     camGoal = { target: p, pos };
-    $('#info').innerHTML = `<div class="card"><h3 style="margin-top:0">${esc(h.n)}</h3><p>${esc(h.d)}</p><a class="btn small" href="${h.link[0]}">${esc(h.link[1])}</a> <button class="btn small" id="resetCam">↺ Ver todo el auto</button><p class="small muted">Ubicación aproximada en un modelo genérico; puede variar en tu 2020.</p></div>`;
+    $('#info').innerHTML = `<div class="card"><h3 style="margin-top:0">${esc(h.n)}</h3><p>${esc(h.d)}</p><a class="btn small" href="${h.link[0]}">${esc(h.link[1])}</a> ${SPOT_INDEX[id] ? `<a class="btn small" href="#fotos?m=${id}">📸 Ver en foto real</a> ` : ''}<button class="btn small" id="resetCam">↺ Ver todo el auto</button><p class="small muted">Ubicación aproximada en un modelo genérico; puede variar en tu 2020.</p></div>`;
     $('#resetCam').onclick = () => { if (sim.clearFocus) sim.clearFocus(); camGoal = { target: new THREE.Vector3(...sim.target), pos: new THREE.Vector3(...sim.camera) }; };
   }
   function resize() {

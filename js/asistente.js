@@ -1,6 +1,7 @@
 // Motor de guías paso a paso: cada guía (por síntoma) está en guias.js.
-import { GUIDES } from './guias.js?v=202612221350';
-import { carName, isFull, isDiesel } from './modelo.js?v=202612221350';
+import { SPOT_INDEX } from './fotos.js?v=202612221355';
+import { GUIDES } from './guias.js?v=202612221355';
+import { carName, isFull, isDiesel } from './modelo.js?v=202612221355';
 
 const enc = encodeURIComponent;
 function realLinks(q) {
@@ -20,6 +21,10 @@ function compareBox(cmp) {
     <p style="margin:.3rem 0 .1rem"><b>En qué fijarte:</b></p><ul class="list-plain">${cmp.map((c) => `<li>☐ ${c}</li>`).join('')}</ul></div>`;
 }
 
+function photoLink(h) {
+  const m = /^#sim3d\?s=auto&h=(\w+)/.exec(h);
+  return m && SPOT_INDEX[m[1]] ? `<a class="btn small" href="#fotos?m=${m[1]}">📸 Verlo en foto real</a>` : '';
+}
 export function mount(el, gid = 'noarranca') {
   const G = GUIDES[gid] || GUIDES.noarranca;
   const STEPS = G.steps, RESULTS = G.results, KEY = `uno-guia-${gid}-v1`;
@@ -51,7 +56,7 @@ export function mount(el, gid = 'noarranca') {
       ${s.care ? `<p class="small"><span class="pill warn">Cuidado</span> ${s.care}</p>` : ''}
       ${s.fig ? `<details open><summary><b>Ver dibujos: dónde está y cómo se ve</b></summary>${s.fig()}</details>` : ''}
       ${compareBox(s.cmp)}${realLinks(s.q)}
-      ${s.links ? `<div class="row">${s.links.map(([h, t]) => `<a class="btn small" href="${h}">${t}</a>`).join('')}</div>` : ''}
+      ${s.links ? `<div class="row">${s.links.map(([h, t]) => `<a class="btn small" href="${h}">${t}</a>${photoLink(h)}`).join('')}</div>` : ''}
       <h4 style="margin:.7rem 0 .3rem">¿Qué viste?</h4>
       <div class="answers">${s.a.map(([t], i) => `<button class="btn" data-a="${i}">${t}</button>`).join('')}</div>
     </div>`;

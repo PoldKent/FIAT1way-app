@@ -1,8 +1,8 @@
 // Escenas 3D del auto completo: mapa de piezas y cambio de rueda.
 // Ubicaciones aproximadas y genéricas, para orientarse; confírmalas en tu auto.
 import * as THREE from './vendor/three.module.min.js';
-import { mat, glass, steel, rubber, plastic, rbox, label, marker, flowParticles, wheel, buildCar, scissorJack } from './sim-helpers.js?v=202612221350';
-import { WHEEL_STEPS } from './manual.js?v=202612221350';
+import { mat, glass, steel, rubber, plastic, rbox, label, marker, flowParticles, wheel, buildCar, scissorJack } from './sim-helpers.js?v=202612221355';
+import { WHEEL_STEPS } from './manual.js?v=202612221355';
 
 export const HOTSPOTS = [
   { id: 'bateria', cat: 'electrico', n: 'Batería', p: [1.58, 0.86, -0.56], d: '12 V, 50 Ah (60 Ah con aire acondicionado) según el manual. Revisa que los bornes estén firmes y sin polvo blanco o verde.', link: ['#manual', 'Cuidados de la batería'] },

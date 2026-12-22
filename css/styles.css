@@ -92,3 +92,12 @@ input[type=checkbox],input[type=radio]{width:auto;flex:0 0 auto;padding:0;margin
 .symb strong{display:block;font-size:1.05rem}
 .symb small{display:block;color:var(--muted);font-size:.82rem;margin-top:.15rem}
 .drawer .dh{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:.8rem 1rem .2rem}
+.ph-wrap{position:relative;width:100%;border-radius:10px;overflow:hidden;background:#000;margin:.5rem 0}
+.ph-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph-pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:#e8a33d;color:#111;font-weight:700;font-size:.85rem;cursor:pointer;box-shadow:0 1px 6px #000a;padding:0}
+.ph-pin.on{background:#fff;transform:translate(-50%,-50%) scale(1.25);box-shadow:0 0 0 4px #e8a33d88,0 1px 6px #000a}
+.ph-list{margin:.3rem 0 .5rem 1.2rem;padding:0}
+.ph-list li{margin:.15rem 0}
+.linkish{background:none;border:0;color:var(--text);text-decoration:underline;cursor:pointer;font:inherit;padding:0;text-align:left}
+.linkish.on{color:#e8a33d;font-weight:600}
+.ph-info:empty{display:none}
