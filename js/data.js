@@ -33,7 +33,7 @@ export const SPECS = [
     { k: 'Combustible', v: 'Gasolina', s: ['S1'] },
     { k: 'Inyección', v: 'Electrónica multipunto secuencial, acelerador electrónico (drive by wire)', s: ['S1', 'S3'] },
     { k: 'Gestión del motor', v: 'Magneti Marelli IAW7GF, secuencial indirecta', s: ['M1', 'S3'], nota: 'Según el manual 2012; el módulo de tu 2020 podría ser otro.' },
-    { k: 'Orden de encendido', v: '1-3-4-2', s: ['S3', 'S13'], nota: 'El manual del Uno europeo (S13, otro motor de la misma marca) usa el mismo orden; el cilindro 1 es el del lado de la correa.' },
+    { k: 'Orden de encendido', v: '1-3-4-2', s: ['S3', 'S13'], nota: 'El manual del Uno europeo (S13, otro motor de la misma marca) usa el mismo orden.' },
     { k: 'Encendido', v: 'Bobina estática de chispa perdida: cilindros 1-4 y 2-3 en pareja', s: ['S3'] },
     { k: 'Sensor de rotación', v: 'Rueda fónica de 60-2 dientes', s: ['S3'] },
     { k: 'Al dar arranque', v: 'Todos los inyectores inyectan juntos; por encima de unas 1.200 rpm pasa a secuencial', s: ['S3'] },
