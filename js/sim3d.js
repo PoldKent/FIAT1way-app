@@ -285,6 +285,23 @@ export const SCENES = {
   enfriamiento: { n: '🌡️ Enfriamiento: termostato y ventilador', make: coolingScene },
 };
 
+// Fondo de estudio (degradado) y piso con luz al centro, hechos en un canvas chico.
+let _bg = null, _floor = null;
+function studioBg() {
+  if (_bg) return _bg;
+  const c = document.createElement('canvas'); c.width = 2; c.height = 256; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#1a1f24'); g.addColorStop(0.55, '#3a4249'); g.addColorStop(1, '#22282d');
+  x.fillStyle = g; x.fillRect(0, 0, 2, 256);
+  _bg = new THREE.CanvasTexture(c); _bg.colorSpace = THREE.SRGBColorSpace; return _bg;
+}
+function floorTex() {
+  if (_floor) return _floor;
+  const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d');
+  const g = x.createRadialGradient(256, 256, 20, 256, 256, 256); g.addColorStop(0, '#5a636b'); g.addColorStop(0.45, '#3a4148'); g.addColorStop(1, '#1d2226');
+  x.fillStyle = g; x.fillRect(0, 0, 512, 512);
+  _floor = new THREE.CanvasTexture(c); _floor.colorSpace = THREE.SRGBColorSpace; return _floor;
+}
+
 export function mount(el) {
   const params = new URLSearchParams(location.hash.split('?')[1] || '');
   const initial = params.get('s'), initialHot = params.get('h');
@@ -332,17 +349,21 @@ export function mount(el) {
   function build(key, hot) {
     if (scene) scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => { if (m.map) m.map.dispose(); m.dispose(); }); });
     scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0d1318);
+    const studio = key === 'auto' || key === 'rueda';
+    scene.background = studioBg();
     scene.environment = envTex;
-    scene.fog = new THREE.Fog(0x0d1318, 12, 26);
-    scene.add(new THREE.HemisphereLight(0xdfe9f3, 0x202830, 0.6));
-    const d = new THREE.DirectionalLight(0xffffff, 2.2); d.position.set(4, 8, 5);
+    scene.fog = new THREE.Fog(0x2a3036, 14, 30);
+    scene.add(new THREE.HemisphereLight(0xeaf2fa, 0x2a2f34, 0.55));
+    // luz principal cálida, relleno frío y contraluz, como en un estudio de fotos
+    const d = new THREE.DirectionalLight(0xfff4e6, 2.4); d.position.set(4, 8, 5);
     d.castShadow = true; d.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048);
-    Object.assign(d.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 25 }); d.shadow.bias = -0.0005;
+    Object.assign(d.shadow.camera, { left: -4.5, right: 4.5, top: 4.5, bottom: -4.5, near: 1, far: 22 }); d.shadow.bias = -0.0004; d.shadow.normalBias = 0.02;
     scene.add(d);
-    const ground = new THREE.Mesh(new THREE.CircleGeometry(14, 48), new THREE.MeshStandardMaterial({ color: 0x1a2129, roughness: 0.95, metalness: 0 }));
+    const fill = new THREE.DirectionalLight(0xcfe0ff, 0.7); fill.position.set(-6, 3, -2); scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xffffff, 0.9); rim.position.set(-2, 4, -7); scene.add(rim);
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(16, 64), new THREE.MeshStandardMaterial({ color: 0xffffff, map: floorTex(), roughness: 0.55, metalness: 0.15, envMapIntensity: 0.6 }));
     ground.rotation.x = -Math.PI / 2; ground.position.y = -0.9; ground.receiveShadow = true; scene.add(ground);
-    const grid = new THREE.GridHelper(14, 28, 0x2e3b48, 0x222c36); grid.position.y = -0.895; grid.material.transparent = true; grid.material.opacity = 0.35; scene.add(grid);
+    if (!studio) { const grid = new THREE.GridHelper(14, 28, 0x3a4652, 0x2a333d); grid.position.y = -0.895; grid.material.transparent = true; grid.material.opacity = 0.25; scene.add(grid); }
     sim = SCENES[key].make(scene);
     // el auto se apoya en el suelo de la escena
     if (key === 'auto') scene.children.forEach((o) => { if (o.isGroup) o.position.y = -0.9; });
