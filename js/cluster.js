@@ -99,7 +99,7 @@ export function mountCluster(host) {
     if (scenario === 'llave') { msg('El motor gira pero el inmovilizador no deja arrancar.'); state.rpm = 250; draw(); later(2500, () => { state.rpm = 0; }); return; }
     state.rpm = 250; draw(); msg('Dando arranque…');
     if (scenario === 'tuyo') {
-      later(400, () => { state.rpm = 260; }); later(1200, () => { state.rpm = 230; }); later(2200, () => { state.rpm = 0; msg('El motor gira a velocidad de arranque pero no prende, y la luz de motor sigue encendida. En la guía “No arranca” separas gasolina, chispa y correa dentada.'); });
+      later(400, () => { state.rpm = 260; }); later(1200, () => { state.rpm = 230; }); later(2200, () => { state.rpm = 0; msg('El motor gira a velocidad de arranque pero no prende, y la luz de motor sigue encendida. Si se prendió el aviso de aceite justo al apagarse, es normal: la bomba de aceite se detiene con el motor. En la guía “No arranca” y en “Tu falla: lo aprendido” separas gasolina, chispa y correa dentada.'); });
       return;
     }
     later(900, () => { state.rpm = 1300; ['aceite', 'motor'].forEach((x) => state.on.delete(x)); state.on.delete('freno'); });

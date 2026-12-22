@@ -155,7 +155,7 @@ export function mount(el) {
     const anyR = items.some((i) => i.r);
     $('#obdCodes').innerHTML = (anyR ? '<p><span class="pill bad">Atención</span> Hay códigos que pueden explicar que el motor gire y no arranque. Están primero.</p>' : '') +
       items.map((i) => `<div class="step"><b>${i.code}</b> <span class="pill ${i.kind === 'Guardado' ? 'warn' : ''}">${i.kind}</span> ${i.r ? '<span class="pill bad">Puede impedir el arranque</span>' : ''}<br>${i.d}${i.x ? `<br><span class="muted">${i.x}</span>` : ''}</div>`).join('') +
-      '<p class="muted">“Guardado” prendió la luz de falla. “Pendiente” es algo que el módulo vio pero todavía no confirmó.</p>';
+      '<p class="muted">“Guardado” prendió la luz de falla. “Pendiente” es algo que el módulo vio pero todavía no confirmó. <a href="#caso">🧩 Pruebas paso a paso para tu falla</a></p>';
   }
 
   $('#obdRead').onclick = async () => {

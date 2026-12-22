@@ -3,6 +3,7 @@
 App web (funciona en el navegador del celular y sin conexión) para el **Fiat Uno Way 2020 1.4 Evo**:
 
 - **No arranca: guía paso a paso** para separar gasolina, chispa, correa dentada, batería e inmovilizador.
+- **Tu falla: lo aprendido**: síntomas que mueven barras de causas probables, pruebas de la más barata a la más cara con su resultado guardado, calculadora de la correa dentada, presión de gasolina orientativa y precios de referencia. Lo no confirmado va marcado.
 - **Lector OBD2 por Bluetooth**: con un adaptador ELM327 Bluetooth LE (4.0) y Chrome en Android lee y explica en español los códigos de falla, muestra datos en vivo (rpm, temperatura, voltaje, mezcla) y arma un informe. Incluye modo demostración.
 - **Tu auto en 3D**: modelo propio verde oliva con las proporciones del Uno Way (guardabarros negros, barras de techo, faros traseros altos, interior visible), sin logos, con las piezas ubicadas (batería, fusibles, tanque, filtro, interruptor de corte, etc.) y **cambio de rueda** paso a paso.
 - **Tablero simulado** que muestra qué luces se encienden al dar contacto y arrancar.

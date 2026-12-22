@@ -177,7 +177,7 @@ export function analyzeCrank(x, sr) {
     notes.push(['warn', 'No se distingue el ritmo del arranque. Graba desde cerca del capó, empieza a grabar y luego da arranque 4 a 5 segundos.']);
   } else {
     if (rpm < 150) notes.push(['bad', `Arranque lento (~${rpm} rpm). Probable batería baja, bornes sucios o motor de arranque.`]);
-    else if (rpm > 380 && cv < 0.15) notes.push(['bad', `Arranque rápido y muy parejo (~${rpm} rpm), como si no hubiera compresión. Una correa dentada cortada puede sonar así. Que el taller lo verifique antes de seguir dando arranque.`]);
+    else if (rpm > 380 && cv < 0.15) notes.push(['bad', `Arranque rápido y muy parejo (~${rpm} rpm), como si no hubiera compresión. Una correa dentada cortada puede sonar así. Que el taller lo verifique antes de seguir dando arranque, y no lo remolques en cambio para hacerlo arrancar.`]);
     else notes.push(['ok', `Velocidad de arranque normal (~${rpm} rpm). El problema probablemente no es la batería: revisa gasolina y chispa.`]);
     if (cv > 0.4 && rpm >= 150 && rpm <= 380) notes.push(['warn', 'Compresiones desparejas: un cilindro podría tener poca compresión (válvula trabada o mal sellada).']);
   }

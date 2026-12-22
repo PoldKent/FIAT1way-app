@@ -9,7 +9,7 @@ let cleanup = null;
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const src = (ids) => ids && ids.length
-  ? `<div class="src">Fuente: ${ids.map((i) => SOURCES[i].u ? `<a href="${SOURCES[i].u}" target="_blank" rel="noopener">${i}</a>` : `<span title="${esc(SOURCES[i].t)}">${i} (manual)</span>`).join(', ')}</div>`
+  ? `<div class="src">Fuente: ${ids.map((i) => SOURCES[i].u ? `<a href="${SOURCES[i].u}" target="_blank" rel="noopener">${i}</a>` : `<span title="${esc(SOURCES[i].t)}">${i} (${i[0] === 'M' ? 'manual' : 'informe'})</span>`).join(', ')}</div>`
   : `<div class="src">Sin fuente confiable</div>`;
 
 const DISCLAIMER = `<div class="disclaimer">Esta app es una ayuda para entender y describir la falla. No reemplaza a un mecánico ni a un escáner. Antes de tocar el motor, apágalo, quita la llave y déjalo enfriar.</div>`;
@@ -23,12 +23,13 @@ const pages = {
       <div class="card alert">
         <h3>¿El motor gira pero no arranca?</h3>
         <p>Si el auto se apagó andando y ahora gira sin arrancar, sigue la guía paso a paso. Te ayuda a separar gasolina, chispa, correa dentada e inmovilizador antes de ir al taller.</p>
-        <a class="btn primary" href="#noarranca">Abrir la guía</a> <a class="btn" href="#sim3d?s=auto&h=inercial">🧊 Ver piezas en 3D</a> <a class="btn" href="#obd">🔌 Leer códigos</a>
+        <a class="btn primary" href="#noarranca">Abrir la guía</a> <a class="btn" href="#sim3d?s=auto&h=inercial">🧊 Ver piezas en 3D</a> <a class="btn" href="#obd">🔌 Leer códigos</a> <a class="btn" href="#caso">🧩 Lo aprendido de tu falla</a>
       </div>
       <div class="grid">
         <a class="tile" href="#sim3d?s=auto"><b>🚗</b>Tu auto en 3D: dónde está cada pieza</a>
         <a class="tile" href="#manual"><b>📘</b>Manual del Uno, en fácil</a>
         <a class="tile" href="#sim3d"><b>🧊</b>Simulaciones 3D de fallas</a>
+        <a class="tile" href="#caso"><b>🧩</b>Tu falla: lo aprendido</a>
         <a class="tile" href="#obd"><b>🔌</b>Lector OBD2 por Bluetooth</a>
         <a class="tile" href="#camara"><b>📷</b>Diagnóstico con cámara</a>
         <a class="tile" href="#sonido"><b>🎙️</b>Diagnóstico por sonido</a>
@@ -136,11 +137,11 @@ const TREE = {
   sinbomba: { r: 'La bomba no recibe corriente: interruptor de corte por golpe, fusible, relé o bomba.', d: 'Primero, si tu versión lo trae, revisa el interruptor de corte de gasolina: según el manual está abajo junto al marco de la puerta del pasajero o bajo el tablero cerca de los pedales, y se reactiva con su botón si no huele a gasolina. Luego revisa los fusibles F21 (15A, bomba) y F18 (10A, módulo). Si están bien, el taller prueba el relé y la bomba.', links: [['#sim3d?s=auto&h=inercial', '🧊 Dónde está el interruptor'], ['#fusibles', '⚡ Fusibles'], ['#sonido', '🎙️ Escuchar la bomba']] },
   olor: { q: 'Después de 5 a 10 segundos de dar arranque, ¿huele a gasolina por el escape?', a: [['No huele', 'nogas'], ['Sí huele', 'chispa']] },
   nogas: { q: 'La bomba suena pero no llega gasolina. ¿El auto se apagó de golpe mientras andaba?', a: [['Sí, se apagó andando', 'apagoandando'], ['No, simplemente no arrancó', 'combustible']] },
-  apagoandando: { r: 'Hay dos sospechosos principales: falta de gasolina (filtro, bomba, inyectores) o la correa dentada cortada.', d: 'Si la correa se corta, el motor se apaga andando y después gira (a veces más liviano o con sonido parejo) pero no arranca. El taller lo verifica mirando si el árbol de levas gira al dar arranque; con la herramienta de cámara “¿Se mueve?” puedes apuntar a la pieza mientras otra persona da arranque. No sigas dando arranque muchas veces hasta descartarlo. También revisa el fusible F22 (20A): alimenta inyectores y bobina juntos; si se quema, no hay ni gasolina ni chispa.', links: [['#sim3d?s=motor', '🧊 Simulación: correa cortada'], ['#camara', '📷 Detector de movimiento'], ['#fusibles', '⚡ Fusible F22'], ['#sim3d?s=auto&h=correa', '🧊 Dónde está la correa'], ['#obd', '🔌 Leer códigos por Bluetooth']] },
-  combustible: { r: 'Falta presión de gasolina: filtro tapado, bomba débil, malla del tanque tapada o inyectores con gomas.', d: 'La bomba puede sonar y aun así no dar presión. Lo seguro es medir la presión con manómetro en el riel y compararla con el valor del manual. Revisa también F22 (inyectores y bobina). Con la gasolina de 2025–2026, el filtro es el primer sospechoso.', links: [['#sim3d?s=combustible', '🧊 Simulación: combustible'], ['#sim3d?s=auto&h=filtrogas', '🧊 Dónde está el filtro'], ['#gasolina', '⛽ Gasolina en Bolivia']] },
+  apagoandando: { r: 'Hay dos sospechosos principales: falta de gasolina (filtro, bomba, inyectores) o la correa dentada cortada.', d: 'Si la correa se corta, el motor se apaga andando y después gira (a veces más liviano o con sonido parejo) pero no arranca. El taller lo verifica mirando si el árbol de levas gira al dar arranque; con la herramienta de cámara “¿Se mueve?” puedes apuntar a la pieza mientras otra persona da arranque. No sigas dando arranque muchas veces ni lo remolques en cambio para hacerlo arrancar hasta descartarlo: si la correa está cortada, girar el motor puede doblar válvulas. Si el consumo instantáneo del tablero subía mientras giraba, la computadora ve el giro y manda pulsos a los inyectores; entonces el sensor de rotación y la computadora probablemente están bien y lo que falta es gasolina con presión o chispa. También revisa el fusible F22 (20A): alimenta inyectores y bobina juntos; si se quema, no hay ni gasolina ni chispa.', links: [['#sim3d?s=motor', '🧊 Simulación: correa cortada'], ['#camara', '📷 Detector de movimiento'], ['#fusibles', '⚡ Fusible F22'], ['#sim3d?s=auto&h=correa', '🧊 Dónde está la correa'], ['#obd', '🔌 Leer códigos por Bluetooth'], ['#caso', '🧩 Lo aprendido de tu falla']] },
+  combustible: { r: 'Falta presión de gasolina: filtro tapado, bomba débil, malla del tanque tapada o inyectores con gomas.', d: 'La bomba puede sonar y aun así no dar presión. Lo seguro es medir la presión con manómetro en la manguera del riel: como guía, unos 3,5–4,2 bar (medido en otro auto con el mismo motor, no es el dato oficial); cerca de cero es falla segura. Otra prueba de taller: un poco de spray de arranque en la entrada de aire; si explota unos segundos y se apaga, falta gasolina. Hay dos filtros: el colador dentro del tanque y el filtro en la línea. Revisa también F22 (inyectores y bobina). Con la gasolina de 2025–2026, el filtro es el primer sospechoso.', links: [['#sim3d?s=combustible', '🧊 Simulación: combustible'], ['#sim3d?s=auto&h=filtrogas', '🧊 Dónde está el filtro'], ['#gasolina', '⛽ Gasolina en Bolivia'], ['#caso', '🧩 Pruebas paso a paso']] },
   chispa: { q: 'Huele a gasolina, así que llega combustible. ¿La luz de la llave queda encendida o parpadea en el tablero?', a: [['Sí, parpadea o queda encendida', 'inmo'], ['No', 'sinchispa']] },
   inmo: { r: 'El inmovilizador no reconoce la llave.', d: 'Prueba con la llave de repuesto. Si arranca, el chip de la llave principal falló.', links: [['#tablero', '🚨 Luces del tablero']] },
-  sinchispa: { r: 'Probable falta de chispa o motor ahogado.', d: 'Revisa F22 (bobina e inyectores). Puede ser la bobina, el sensor de rotación (sin su señal no arranca, S3) o bujías mojadas. No pises el acelerador a fondo dando arranque varias veces. Si se apagó andando, descarta también la correa dentada.', links: [['#sim3d?s=motor', '🧊 Simulación: motor 4 tiempos'], ['#fusibles', '⚡ Fusibles']] },
+  sinchispa: { r: 'Probable falta de chispa o motor ahogado.', d: 'Revisa F22 (bobina e inyectores). Puede ser la bobina (una pieza con cables para los 4 cilindros; a veces vuelve a arrancar tras enfriarse 10–15 minutos), su conector, el relé principal, el sensor de rotación (sin su señal no arranca, S3) o bujías mojadas. Si tiene alarma no original, también puede cortar la bobina. No pises el acelerador a fondo dando arranque varias veces. Si se apagó andando, descarta también la correa dentada.', links: [['#sim3d?s=motor', '🧊 Simulación: motor 4 tiempos'], ['#fusibles', '⚡ Fusibles'], ['#caso', '🧩 Pruebas paso a paso']] },
 };
 
 function renderTree(node = 'start', path = []) {
@@ -154,7 +155,7 @@ function renderTree(node = 'start', path = []) {
   }
   view.innerHTML = `
     <h1>No arranca: guía paso a paso</h1>
-    <div class="card small">Si en el tablero se encendió la luz roja de aceite antes de que se apagara, no sigas dando arranque: revisa el nivel con la varilla primero.</div>
+    <div class="card small">Si la luz roja de aceite se encendió <b>mientras andaba, antes</b> de que se apagara, no sigas dando arranque: revisa el nivel con la varilla primero. Si apareció <b>justo cuando se apagó</b>, es normal: la bomba de aceite deja de girar con el motor. Mientras no descartes la correa dentada, no lo remolques en cambio para hacerlo arrancar.</div>
     ${crumbs ? `<details><summary>Tus respuestas</summary><ol class="list-plain small">${crumbs}</ol></details>` : ''}
     ${body}
     <div class="row">${path.length ? '<button class="btn small" id="restart">↺ Empezar de nuevo</button>' : ''}</div>
@@ -213,6 +214,7 @@ async function route() {
     if (id === 'noarranca') renderTree();
     else if (id === 'bitacora') renderLog();
     else if (id === 'manual') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./manual.js')).mount(view); }
+    else if (id === 'caso') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./caso.js')).mount(view); }
     else if (id === 'obd') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./obd.js')).mount(view); }
     else if (id === 'camara') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./camera.js')).mount(view); }
     else if (id === 'sonido') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./sound.js')).mount(view); }

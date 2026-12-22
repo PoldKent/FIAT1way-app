@@ -14,6 +14,7 @@ export const SOURCES = {
   S10: { t: 'Opinautos: qué aceite lleva el Uno (tabla por año)', u: 'https://www.opinautos.com/fiat/uno/guias/lubricacion' },
   S11: { t: 'Los Tiempos: cómo acceder al seguro por gasolina desestabilizada (11 feb. 2026)', u: 'https://www.lostiempos.com/actualidad/economia/20260211/conozca-como-acceder-al-seguro-que-se-brindara-gasolina-desestabilizada' },
   M1: { t: 'Manual de uso y mantenimiento Fiat Uno 1.4 / Way 1.4, impreso VII/2012 (el que compartiste)', u: null },
+  R1: { t: 'Informe sobre tu falla preparado en el chat (dic. 2026): talleres brasileños del motor Fire Evo, foros de dueños y prensa boliviana', u: null },
   M2: { t: 'Manual de uso y mantenimiento Fiat Uno 1.4 / Way 1.4, impreso IV/2011 (el que compartiste)', u: null },
   S12: { t: 'Los Tiempos: YPFB garantiza combustible sin riesgo para motores (6 may. 2026)', u: 'https://www.lostiempos.com/actualidad/economia/20260506/ypfb-garantiza-combustible-riesgo-motores' },
 };
@@ -97,6 +98,9 @@ export const COMMON_FAILURES = [
   { t: 'Bomba de agua', sint: 'Se daña si no se cambia el refrigerante', s: ['S3'] },
   { t: 'Válvula trabada (motor Evo)', sint: 'Falta de holgura por pastillas de reglaje muy finas', s: ['S4'] },
   { t: 'Batería débil', sint: 'Si baja de 10 V al dar arranque, el módulo puede fallar', s: ['S3'] },
+  { t: 'Bomba que suena pero no empuja', sint: 'Con el colador del tanque tapado por goma o la turbina gastada, la bomba zumba y no da presión: gira y no arranca, sin olor a gasolina', s: ['R1', 'S7'] },
+  { t: 'Relé principal', sint: 'Un relé malo explicó casos de “gira y no arranca” en foros de dueños; es barato de revisar', s: ['R1'] },
+  { t: 'Correa dentada sin cambiar', sint: 'Pasados unos 60.000 km o 5 años puede cortarse: se apaga de golpe y gira más liviano. No lo remolques para arrancarlo', s: ['R1', 'S5'] },
 ];
 
 // Fusibles según el manual 2010 (Opinautos). Pueden cambiar en tu 2020.
