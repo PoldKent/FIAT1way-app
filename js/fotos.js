@@ -1,5 +1,5 @@
 // Fotos reales de un Uno Way 2020 1.4 Evo con las piezas marcadas encima.
-import { isFull } from './modelo.js?v=202612221355';
+import { isFull } from './modelo.js?v=202612221356';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 

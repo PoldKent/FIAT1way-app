@@ -101,3 +101,4 @@ input[type=checkbox],input[type=radio]{width:auto;flex:0 0 auto;padding:0;margin
 .linkish{background:none;border:0;color:var(--text);text-decoration:underline;cursor:pointer;font:inherit;padding:0;text-align:left}
 .linkish.on{color:#e8a33d;font-weight:600}
 .ph-info:empty{display:none}
+.ph{scroll-margin-top:70px}
