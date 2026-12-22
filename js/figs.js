@@ -60,8 +60,8 @@ export function fuseBoxMap() {
 export function engineBay(highlight = 'aceite') {
   const hi = (k) => (k === highlight ? '#ff4d3d' : 'none');
   const lab = (k, x, y, t, anchor = 'middle') => `<text x="${x}" y="${y}" font-size="10" fill="${k === highlight ? '#ffb3aa' : '#cfd6dc'}" font-weight="${k === highlight ? 700 : 400}" text-anchor="${anchor}">${t}</text>`;
-  return `<svg viewBox="0 0 340 230" width="100%" style="max-width:460px;display:block;margin:.4rem auto" role="img" aria-label="Vano del motor visto desde adelante">
-    <rect x="0" y="0" width="340" height="230" rx="10" fill="#15181b"/>
+  return `<svg viewBox="0 0 370 230" width="100%" style="max-width:480px;display:block;margin:.4rem auto" role="img" aria-label="Vano del motor visto desde adelante">
+    <rect x="0" y="0" width="370" height="230" rx="10" fill="#15181b"/>
     <rect x="10" y="8" width="320" height="30" rx="6" fill="#26292d"/><text x="170" y="27" font-size="9" fill="#888" text-anchor="middle">parabrisas y limpiaparabrisas (atrás)</text>
     <!-- refrigerante: atrás a la izquierda de la foto -->
     <rect x="34" y="52" width="40" height="46" rx="8" fill="#e8dcc0"/><circle cx="54" cy="56" r="11" fill="#f2c21b"/>
@@ -71,7 +71,7 @@ export function engineBay(highlight = 'aceite') {
     <path d="M100 70 Q100 52 120 52 L230 52 Q248 52 248 70 L248 150 L104 150 Z" fill="#3a3e43"/>
     <rect x="140" y="66" width="96" height="40" rx="10" fill="#45494e"/><circle cx="170" cy="118" r="14" fill="#2d3135"/>
     <rect x="112" y="150" width="128" height="22" fill="#2a2d31"/>${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<rect x="${118 + i * 15}" y="152" width="8" height="18" fill="#1a1c1f"/>`).join('')}
-    ${lab('filtro', 176, 100, 'Tapa del motor (filtro de aire adentro)')}
+    ${lab('filtro', 176, 92, 'Tapa del motor')}${lab('filtro', 176, 104, '(filtro de aire adentro)')}
     <!-- tapa de aceite: naranja, a la izquierda, adelante de la tapa grande -->
     <circle cx="104" cy="160" r="9" fill="#e89a2b"/><circle cx="104" cy="160" r="15" fill="none" stroke="${hi('aceite')}" stroke-width="3"/>
     ${lab('aceite', 70, 186, 'Tapa del aceite')}
@@ -79,11 +79,11 @@ export function engineBay(highlight = 'aceite') {
     <rect x="80" y="128" width="6" height="18" rx="2" fill="#f2c21b"/>${lab('varilla', 60, 140, 'Varilla', 'end')}
     <!-- batería y caja de fusibles: derecha -->
     <rect x="262" y="104" width="62" height="58" rx="4" fill="#2a2d31"/><text x="293" y="150" font-size="8" fill="#888" text-anchor="middle">batería</text>
-    <path d="M258 82 L322 82 L322 108 L258 108 Z" fill="#3a3e43"/><text x="290" y="98" font-size="8" fill="#bbb" text-anchor="middle">fusibles</text>
+    <path d="M258 82 L322 82 L322 108 L258 108 Z" fill="#3a3e43"/><text x="290" y="93" font-size="8" fill="#ddd" text-anchor="middle">Caja de</text><text x="290" y="103" font-size="8" fill="#ddd" text-anchor="middle">fusibles</text>
     <rect x="254" y="78" width="72" height="34" rx="5" fill="none" stroke="${hi('fusibles')}" stroke-width="3"/>
-    ${lab('fusibles', 290, 72, 'Caja de fusibles')}${lab('bateria', 293, 176, 'Batería')}
+    ${lab('bateria', 293, 176, 'Batería')}
     <!-- frenos: atrás derecha -->
-    <circle cx="262" cy="58" r="9" fill="#e8dcc0"/><circle cx="262" cy="58" r="5" fill="#f2c21b"/>${lab('frenos', 296, 62, 'Líquido de frenos', 'start')}
+    <circle cx="262" cy="58" r="9" fill="#e8dcc0"/><circle cx="262" cy="58" r="5" fill="#f2c21b"/>${lab('frenos', 276, 56, 'Líquido', 'start')}${lab('frenos', 276, 67, 'de frenos', 'start')}
     <!-- agua del limpiaparabrisas -->
     <circle cx="232" cy="190" r="10" fill="#3b8fd9"/>${lab('lavador', 232, 214, 'Agua del limpiaparabrisas')}
     <rect x="10" y="200" width="150" height="20" rx="4" fill="#26292d"/><text x="85" y="214" font-size="9" fill="#888" text-anchor="middle">frente del auto (tú estás acá)</text>
@@ -93,18 +93,18 @@ export function engineBay(highlight = 'aceite') {
 // Correa dentada: sana, gastada, cortada.
 export function beltStates() {
   const teeth = (x0, y, n, missing = []) => Array.from({ length: n }, (_, i) => (missing.includes(i) ? '' : `<rect x="${x0 + i * 12}" y="${y}" width="7" height="8" rx="1.5" fill="#1a1a1a"/>`)).join('');
-  return `<svg viewBox="0 0 330 210" width="100%" style="max-width:440px;display:block;margin:.4rem auto" role="img" aria-label="Correa dentada sana, gastada y cortada">
+  return `<svg viewBox="0 0 380 210" width="100%" style="max-width:460px;display:block;margin:.4rem auto" role="img" aria-label="Correa dentada sana, gastada y cortada">
     <g font-size="11" fill="#e8edf2">
-      <rect x="20" y="20" width="200" height="16" rx="3" fill="#2b2b2b"/>${teeth(24, 36, 16)}
-      <text x="232" y="34">Sana</text><text x="232" y="48" font-size="9" fill="#9aa">negra, lisa, dientes parejos</text>
-      <rect x="20" y="84" width="200" height="16" rx="3" fill="#333"/>${teeth(24, 100, 16, [5, 11])}
-      ${[40, 70, 100, 130, 160, 190].map((x) => `<path d="M${x} 84 l3 8 l-2 8" stroke="#888" stroke-width="1" fill="none"/>`).join('')}
-      <path d="M20 86 l200 0" stroke="#666" stroke-width="1" stroke-dasharray="2 3"/>
-      <text x="232" y="96">Gastada</text><text x="232" y="110" font-size="9" fill="#9aa">grietas, bordes con hilachas,</text><text x="232" y="122" font-size="9" fill="#9aa">dientes que faltan: cambiarla</text>
+      <rect x="20" y="20" width="175" height="16" rx="3" fill="#2b2b2b"/>${teeth(24, 36, 14)}
+      <text x="208" y="34">Sana</text><text x="208" y="48" font-size="9" fill="#9aa">negra, lisa, dientes parejos</text>
+      <rect x="20" y="84" width="175" height="16" rx="3" fill="#333"/>${teeth(24, 100, 14, [5, 11])}
+      ${[40, 70, 100, 130, 160].map((x) => `<path d="M${x} 84 l3 8 l-2 8" stroke="#888" stroke-width="1" fill="none"/>`).join('')}
+      <path d="M20 86 l175 0" stroke="#666" stroke-width="1" stroke-dasharray="2 3"/>
+      <text x="208" y="96">Gastada</text><text x="208" y="110" font-size="9" fill="#9aa">grietas, bordes con hilachas,</text><text x="208" y="122" font-size="9" fill="#9aa">dientes que faltan: cambiarla</text>
       <path d="M20 148 L102 148 L108 156 L102 164 L20 164 Z" fill="#2b2b2b"/>${teeth(24, 164, 6)}
-      <path d="M140 150 L134 158 L140 164 L220 164 L220 148 Z" fill="#2b2b2b"/>${teeth(146, 164, 6)}
+      <path d="M140 150 L134 158 L140 164 L195 164 L195 148 Z" fill="#2b2b2b"/>${teeth(146, 164, 6)}
       ${[0, 1, 2, 3].map((i) => `<path d="M${106 + i * 2} ${150 + i * 4} l6 2" stroke="#999" stroke-width="1"/>`).join('')}
-      <text x="232" y="158">Cortada</text><text x="232" y="172" font-size="9" fill="#9aa">el motor gira pero no arranca;</text><text x="232" y="184" font-size="9" fill="#9aa">no dar más arranques</text>
+      <text x="208" y="158">Cortada</text><text x="208" y="172" font-size="9" fill="#9aa">el motor gira pero no arranca;</text><text x="208" y="184" font-size="9" fill="#9aa">no dar más arranques</text>
     </g></svg>`;
 }
 
