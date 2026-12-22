@@ -84,3 +84,4 @@ summary{cursor:pointer;font-weight:700}
 .list-plain{padding-left:1.1rem} .list-plain li{margin:.3rem 0}
 @media (min-width:900px){.tabs{display:none} main{padding-bottom:2rem}}
 [hidden]{display:none!important}
+input[type=checkbox],input[type=radio]{width:auto;flex:0 0 auto;padding:0;margin:.2rem 0 0;accent-color:var(--accent)}

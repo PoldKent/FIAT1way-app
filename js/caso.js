@@ -167,7 +167,7 @@ export function mount(el) {
     const notes = SYMPTOMS.filter((s) => st.sym.has(s.id) && s.note).map((s) => `<div class="step small">💡 ${s.note}</div>`);
     $('#symNotes').innerHTML = notes.join('');
   }
-  $('#symList').innerHTML = SYMPTOMS.map((s) => `<label class="small" style="display:flex;gap:.5rem;align-items:flex-start;margin:.3rem 0"><input type="checkbox" data-sym="${s.id}" ${st.sym.has(s.id) ? 'checked' : ''}> <span>${s.t}</span></label>`).join('');
+  $('#symList').innerHTML = SYMPTOMS.map((s) => `<label class="small" style="display:flex;gap:.5rem;align-items:flex-start;margin:.3rem 0"><input type="checkbox" data-sym="${s.id}" ${st.sym.has(s.id) ? 'checked' : ''}> <span style="text-align:left;color:var(--text)">${s.t}</span></label>`).join('');
   el.querySelectorAll('[data-sym]').forEach((c) => c.onchange = () => { c.checked ? st.sym.add(c.dataset.sym) : st.sym.delete(c.dataset.sym); save(); renderBars(); });
 
   function renderTests() {
