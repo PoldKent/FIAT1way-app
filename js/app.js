@@ -2,6 +2,7 @@ import { SOURCES, SPECS, VERSION_NOTE, MAINTENANCE, COMMON_FAILURES, FUSES, LIGH
 import { ICONS, COLOR_LABEL, CAR_SVG, FUEL_SVG } from './icons.js';
 import { MANUAL_LIGHTS } from './manual.js';
 import { mountCluster } from './cluster.js';
+import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay } from './figs.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const view = $('#view');
@@ -67,6 +68,7 @@ const pages = {
     return `
       <h1>Fusibles</h1>
       <div class="card small"><b>Dónde está:</b> en el compartimiento del motor, en una caja negra montada encima de la batería (lado del conductor). El número de cada fusible está dibujado en el lado de adentro de la tapa. Hay además un fusible de 50 A del desempañador fuera de la caja, junto al borne positivo de la batería. La misma tabla aparece en los manuales 2010, 2011 y 2012; en tu 2020 compara con la tapa antes de sacar un fusible. Las filas resaltadas importan cuando el motor no arranca.</div>
+      <div class="card"><h3>Dónde está y cómo revisarlos</h3>${engineBay('fusibles')}${fuseBoxMap()}<p class="small">Esquema aproximado: guíate siempre por el número dibujado en la tapa. Para un auto que gira y no arranca, mira primero <b>F21</b> (azul, 15 A, bomba), <b>F22</b> (amarillo, 20 A, inyectores y bobina) y <b>F18</b> (rojo, 10 A, módulo del motor).</p>${fuseGoodBad()}${fuseColors()}<a class="btn small" href="#noarranca">🔑 Guía paso a paso</a></div>
       <div class="card">
         <table><thead><tr><th>N°</th><th>Tipo</th><th>Qué alimenta</th></tr></thead><tbody>
         ${FUSES.map(([n, a, f, k]) => `<tr class="${k ? 'key' : ''}"><td><b>${n}</b></td><td>${a}</td><td>${esc(f)}</td></tr>`).join('')}
@@ -129,42 +131,6 @@ const pages = {
   },
 };
 
-// ---------- Guía "no arranca" ----------
-const TREE = {
-  start: { q: '¿El motor gira cuando das arranque?', a: [['Sí, gira normal', 'bomba'], ['Gira lento o casi nada', 'lento'], ['Solo hace clic o nada', 'clic']] },
-  lento: { r: 'Probable batería descargada, bornes sulfatados o motor de arranque débil.', d: 'Mide el arranque con la herramienta de sonido (modo “Arranque”): si da menos de unas 150 rpm, es eléctrico. Revisa bornes con la cámara. Con menos de 10 V al dar arranque el módulo puede fallar (S3).', links: [['#sonido', '🎙️ Medir el arranque'], ['#sim3d?s=arranque', '🧊 Simulación: arranque']] },
-  clic: { r: 'Batería muy baja, borne suelto o motor de arranque / relé.', d: 'Revisa que los bornes estén firmes y sin polvo blanco o verde. Si las luces del tablero se apagan al dar arranque, es la batería.', links: [['#camara', '📷 Mirar los bornes'], ['#sim3d?s=arranque', '🧊 Simulación: arranque'], ['#sim3d?s=auto&h=bateria', '🧊 Dónde está la batería']] },
-  bomba: { q: 'Al dar contacto (sin arrancar), ¿se escucha un zumbido de 2 a 3 segundos atrás?', a: [['Sí, se escucha', 'olor'], ['No se escucha', 'sinbomba']] },
-  sinbomba: { r: 'La bomba no recibe corriente: interruptor de corte por golpe, fusible, relé o bomba.', d: 'Primero, si tu versión lo trae, revisa el interruptor de corte de gasolina: según el manual está abajo junto al marco de la puerta del pasajero o bajo el tablero cerca de los pedales, y se reactiva con su botón si no huele a gasolina. Luego revisa los fusibles F21 (15A, bomba) y F18 (10A, módulo). Si están bien, el taller prueba el relé y la bomba.', links: [['#sim3d?s=auto&h=inercial', '🧊 Dónde está el interruptor'], ['#fusibles', '⚡ Fusibles'], ['#sonido', '🎙️ Escuchar la bomba']] },
-  olor: { q: 'Después de 5 a 10 segundos de dar arranque, ¿huele a gasolina por el escape?', a: [['No huele', 'nogas'], ['Sí huele', 'chispa']] },
-  nogas: { q: 'La bomba suena pero no llega gasolina. ¿El auto se apagó de golpe mientras andaba?', a: [['Sí, se apagó andando', 'apagoandando'], ['No, simplemente no arrancó', 'combustible']] },
-  apagoandando: { r: 'Hay dos sospechosos principales: falta de gasolina (filtro, bomba, inyectores) o la correa dentada cortada.', d: 'Si la correa se corta, el motor se apaga andando y después gira (a veces más liviano o con sonido parejo) pero no arranca. El taller lo verifica mirando si el árbol de levas gira al dar arranque; con la herramienta de cámara “¿Se mueve?” puedes apuntar a la pieza mientras otra persona da arranque. No sigas dando arranque muchas veces ni lo remolques en cambio para hacerlo arrancar hasta descartarlo: si la correa está cortada, girar el motor puede doblar válvulas. Si el consumo instantáneo del tablero subía mientras giraba, la computadora ve el giro y manda pulsos a los inyectores; entonces el sensor de rotación y la computadora probablemente están bien y lo que falta es gasolina con presión o chispa. También revisa el fusible F22 (20A): alimenta inyectores y bobina juntos; si se quema, no hay ni gasolina ni chispa.', links: [['#sim3d?s=motor', '🧊 Simulación: correa cortada'], ['#camara', '📷 Detector de movimiento'], ['#fusibles', '⚡ Fusible F22'], ['#sim3d?s=auto&h=correa', '🧊 Dónde está la correa'], ['#obd', '🔌 Leer códigos por Bluetooth'], ['#caso', '🧩 Lo aprendido de tu falla']] },
-  combustible: { r: 'Falta presión de gasolina: filtro tapado, bomba débil, malla del tanque tapada o inyectores con gomas.', d: 'La bomba puede sonar y aun así no dar presión. Lo seguro es medir la presión con manómetro en la manguera del riel: como guía, unos 3,5–4,2 bar (medido en otro auto con el mismo motor, no es el dato oficial); cerca de cero es falla segura. Otra prueba de taller: un poco de spray de arranque en la entrada de aire; si explota unos segundos y se apaga, falta gasolina. Hay dos filtros: el colador dentro del tanque y el filtro en la línea. Revisa también F22 (inyectores y bobina). Con la gasolina de 2025–2026, el filtro es el primer sospechoso.', links: [['#sim3d?s=combustible', '🧊 Simulación: combustible'], ['#sim3d?s=auto&h=filtrogas', '🧊 Dónde está el filtro'], ['#gasolina', '⛽ Gasolina en Bolivia'], ['#caso', '🧩 Pruebas paso a paso']] },
-  chispa: { q: 'Huele a gasolina, así que llega combustible. ¿La luz de la llave queda encendida o parpadea en el tablero?', a: [['Sí, parpadea o queda encendida', 'inmo'], ['No', 'sinchispa']] },
-  inmo: { r: 'El inmovilizador no reconoce la llave.', d: 'Prueba con la llave de repuesto. Si arranca, el chip de la llave principal falló.', links: [['#tablero', '🚨 Luces del tablero']] },
-  sinchispa: { r: 'Probable falta de chispa o motor ahogado.', d: 'Revisa F22 (bobina e inyectores). Puede ser la bobina (una pieza con cables para los 4 cilindros; a veces vuelve a arrancar tras enfriarse 10–15 minutos), su conector, el relé principal, el sensor de rotación (sin su señal no arranca, S3) o bujías mojadas. Si tiene alarma no original, también puede cortar la bobina. No pises el acelerador a fondo dando arranque varias veces. Si se apagó andando, descarta también la correa dentada.', links: [['#sim3d?s=motor', '🧊 Simulación: motor 4 tiempos'], ['#fusibles', '⚡ Fusibles'], ['#caso', '🧩 Pruebas paso a paso']] },
-};
-
-function renderTree(node = 'start', path = []) {
-  const n = TREE[node];
-  const crumbs = path.map((p) => `<li>${esc(p)}</li>`).join('');
-  let body;
-  if (n.q) {
-    body = `<div class="card step"><h2 style="margin-top:0">${esc(n.q)}</h2><div class="answers">${n.a.map(([t, to]) => `<button class="btn" data-to="${to}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>`;
-  } else {
-    body = `<div class="card step"><span class="pill warn">Resultado</span><h2>${esc(n.r)}</h2><p>${esc(n.d)}</p><div class="row">${n.links.map(([h, t]) => `<a class="btn small" href="${h}">${t}</a>`).join('')}</div></div>`;
-  }
-  view.innerHTML = `
-    <h1>No arranca: guía paso a paso</h1>
-    <div class="card small">Si la luz roja de aceite se encendió <b>mientras andaba, antes</b> de que se apagara, no sigas dando arranque: revisa el nivel con la varilla primero. Si apareció <b>justo cuando se apagó</b>, es normal: la bomba de aceite deja de girar con el motor. Mientras no descartes la correa dentada, no lo remolques en cambio para hacerlo arrancar.</div>
-    ${crumbs ? `<details><summary>Tus respuestas</summary><ol class="list-plain small">${crumbs}</ol></details>` : ''}
-    ${body}
-    <div class="row">${path.length ? '<button class="btn small" id="restart">↺ Empezar de nuevo</button>' : ''}</div>
-    ${DISCLAIMER}`;
-  view.querySelectorAll('[data-to]').forEach((b) => b.onclick = () => renderTree(b.dataset.to, [...path, `${n.q} → ${b.dataset.t}`]));
-  const r = $('#restart'); if (r) r.onclick = () => renderTree();
-}
-
 // ---------- Bitácora ----------
 const LOG_KEY = 'uno-bitacora-v1';
 const loadLog = () => { try { return JSON.parse(localStorage.getItem(LOG_KEY)) || []; } catch { return []; } };
@@ -212,7 +178,7 @@ async function route() {
   closeDrawer();
   window.scrollTo(0, 0);
   try {
-    if (id === 'noarranca') renderTree();
+    if (id === 'noarranca') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./asistente.js')).mount(view); }
     else if (id === 'bitacora') renderLog();
     else if (id === 'manual') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./manual.js')).mount(view); }
     else if (id === 'caso') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./caso.js')).mount(view); }
