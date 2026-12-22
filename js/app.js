@@ -1,9 +1,9 @@
-import { SOURCES, SPECS, VERSION_NOTE, MAINTENANCE, COMMON_FAILURES, FUSES, LIGHTS, FUEL_BOLIVIA } from './data.js?v=202612220458';
-import { ICONS, COLOR_LABEL, CAR_SVG, FUEL_SVG } from './icons.js?v=202612220458';
-import { MANUAL_LIGHTS } from './manual.js?v=202612220458';
-import { mountCluster } from './cluster.js?v=202612220458';
-import { VERSION } from './version.js?v=202612220458';
-import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay } from './figs.js?v=202612220458';
+import { SOURCES, SPECS, VERSION_NOTE, MAINTENANCE, COMMON_FAILURES, FUSES, LIGHTS, FUEL_BOLIVIA } from './data.js?v=202612220502';
+import { ICONS, COLOR_LABEL, CAR_SVG, FUEL_SVG } from './icons.js?v=202612220502';
+import { MANUAL_LIGHTS } from './manual.js?v=202612220502';
+import { mountCluster } from './cluster.js?v=202612220502';
+import { VERSION } from './version.js?v=202612220502';
+import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay } from './figs.js?v=202612220502';
 
 const $ = (s, r = document) => r.querySelector(s);
 const view = $('#view');
@@ -180,14 +180,14 @@ async function route() {
   closeDrawer();
   window.scrollTo(0, 0);
   try {
-    if (id === 'noarranca') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./asistente.js?v=202612220458')).mount(view); }
+    if (id === 'noarranca') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./asistente.js?v=202612220502')).mount(view); }
     else if (id === 'bitacora') renderLog();
-    else if (id === 'manual') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./manual.js?v=202612220458')).mount(view); }
-    else if (id === 'caso') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./caso.js?v=202612220458')).mount(view); }
-    else if (id === 'obd') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./obd.js?v=202612220458')).mount(view); }
-    else if (id === 'camara') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./camera.js?v=202612220458')).mount(view); }
-    else if (id === 'sonido') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./sound.js?v=202612220458')).mount(view); }
-    else if (id === 'sim3d') { view.innerHTML = '<p class="muted">Cargando el motor 3D…</p>'; cleanup = (await import('./sim3d.js?v=202612220458')).mount(view); }
+    else if (id === 'manual') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./manual.js?v=202612220502')).mount(view); }
+    else if (id === 'caso') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./caso.js?v=202612220502')).mount(view); }
+    else if (id === 'obd') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./obd.js?v=202612220502')).mount(view); }
+    else if (id === 'camara') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./camera.js?v=202612220502')).mount(view); }
+    else if (id === 'sonido') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./sound.js?v=202612220502')).mount(view); }
+    else if (id === 'sim3d') { view.innerHTML = '<p class="muted">Cargando el motor 3D…</p>'; cleanup = (await import('./sim3d.js?v=202612220502')).mount(view); }
     else view.innerHTML = (pages[id] || pages.inicio)();
   } catch (e) {
     console.error(e);

@@ -3,8 +3,8 @@
 import * as THREE from './vendor/three.module.min.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
-import { mat, glass, steel, plastic, rbox, label, flowParticles } from './sim-helpers.js?v=202612220458';
-import { carMapScene, wheelScene } from './scenes-car.js?v=202612220458';
+import { mat, glass, steel, plastic, rbox, label, flowParticles } from './sim-helpers.js?v=202612220502';
+import { carMapScene, wheelScene } from './scenes-car.js?v=202612220502';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -392,9 +392,12 @@ export function mount(el) {
     el.querySelectorAll('[data-c]').forEach((b) => b.classList.toggle('on', b.dataset.c === cur));
     $('#cap').textContent = sim.caption();
     const p = new THREE.Vector3(...h.p).add(new THREE.Vector3(0, -0.9, 0));
-    camGoal = { target: p, pos: p.clone().add(new THREE.Vector3(1.4, 0.9, h.p[2] >= 0 ? 1.5 : -1.5)) };
+    const v = (sim.view && sim.view(id)) || [1.4, 0.9, h.p[2] >= 0 ? 1.5 : -1.5];
+    const pos = p.clone().add(new THREE.Vector3(...v));
+    pos.y = Math.max(pos.y, -0.75); // nunca bajo el piso
+    camGoal = { target: p, pos };
     $('#info').innerHTML = `<div class="card"><h3 style="margin-top:0">${esc(h.n)}</h3><p>${esc(h.d)}</p><a class="btn small" href="${h.link[0]}">${esc(h.link[1])}</a> <button class="btn small" id="resetCam">↺ Ver todo el auto</button><p class="small muted">Ubicación aproximada en un modelo genérico; puede variar en tu 2020.</p></div>`;
-    $('#resetCam').onclick = () => { camGoal = { target: new THREE.Vector3(...sim.target), pos: new THREE.Vector3(...sim.camera) }; };
+    $('#resetCam').onclick = () => { if (sim.clearFocus) sim.clearFocus(); camGoal = { target: new THREE.Vector3(...sim.target), pos: new THREE.Vector3(...sim.camera) }; };
   }
   function resize() {
     const w = wrap.clientWidth, h = wrap.clientHeight;
