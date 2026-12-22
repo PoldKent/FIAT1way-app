@@ -3,8 +3,8 @@
 import * as THREE from './vendor/three.module.min.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
-import { mat, glass, steel, plastic, rbox, label, flowParticles } from './sim-helpers.js';
-import { carMapScene, wheelScene } from './scenes-car.js';
+import { mat, glass, steel, plastic, rbox, label, flowParticles } from './sim-helpers.js?v=202612220458';
+import { carMapScene, wheelScene } from './scenes-car.js?v=202612220458';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -307,7 +307,8 @@ export function mount(el) {
   const initial = params.get('s'), initialHot = params.get('h');
   el.innerHTML = `
     <h1>Simulaciones 3D</h1>
-    <p class="small muted">Arrastra para girar, pellizca para acercar. Elige un caso para ver la falla. Los modelos son genéricos y hechos para esta app; el auto es un hatchback compacto verde oliva con detalles de aventura, sin marcas ni emblemas.</p>
+    <p class="small muted">Arrastra para girar, pellizca para acercar. Elige un caso para ver la falla. Los modelos son genéricos y hechos para esta app; el auto es un modelo propio verde oliva con las proporciones del Uno Way, sin marcas ni emblemas.</p>
+    <p class="small"><span class="pill ok">3D versión 2</span> Pintura metalizada con brillo, fondo de estudio gris con piso iluminado, sombra suave bajo el auto, neumáticos con tacos y discos de freno visibles detrás de las llantas.</p>
     <select id="sc">${Object.entries(SCENES).map(([k, s]) => `<option value="${k}">${s.n}</option>`).join('')}</select>
     <div class="row" id="cases" style="margin:.6rem 0"></div>
     <div class="row" id="filters" style="margin:-.2rem 0 .6rem"></div>

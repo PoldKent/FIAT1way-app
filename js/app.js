@@ -1,8 +1,9 @@
-import { SOURCES, SPECS, VERSION_NOTE, MAINTENANCE, COMMON_FAILURES, FUSES, LIGHTS, FUEL_BOLIVIA } from './data.js';
-import { ICONS, COLOR_LABEL, CAR_SVG, FUEL_SVG } from './icons.js';
-import { MANUAL_LIGHTS } from './manual.js';
-import { mountCluster } from './cluster.js';
-import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay } from './figs.js';
+import { SOURCES, SPECS, VERSION_NOTE, MAINTENANCE, COMMON_FAILURES, FUSES, LIGHTS, FUEL_BOLIVIA } from './data.js?v=202612220458';
+import { ICONS, COLOR_LABEL, CAR_SVG, FUEL_SVG } from './icons.js?v=202612220458';
+import { MANUAL_LIGHTS } from './manual.js?v=202612220458';
+import { mountCluster } from './cluster.js?v=202612220458';
+import { VERSION } from './version.js?v=202612220458';
+import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay } from './figs.js?v=202612220458';
 
 const $ = (s, r = document) => r.querySelector(s);
 const view = $('#view');
@@ -42,6 +43,7 @@ const pages = {
         <a class="tile" href="#gasolina"><b>⛽</b>Gasolina en Bolivia</a>
         <a class="tile" href="#bitacora"><b>📓</b>Bitácora</a>
       </div>
+      <p class="muted small" style="text-align:center">Versión de la app: ${VERSION}</p>
       <p class="small muted">Funciona sin conexión después de abrirla una vez. En Chrome para Android puedes usar “Agregar a pantalla principal”.</p>
       ${DISCLAIMER}`;
   },
@@ -178,14 +180,14 @@ async function route() {
   closeDrawer();
   window.scrollTo(0, 0);
   try {
-    if (id === 'noarranca') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./asistente.js')).mount(view); }
+    if (id === 'noarranca') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./asistente.js?v=202612220458')).mount(view); }
     else if (id === 'bitacora') renderLog();
-    else if (id === 'manual') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./manual.js')).mount(view); }
-    else if (id === 'caso') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./caso.js')).mount(view); }
-    else if (id === 'obd') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./obd.js')).mount(view); }
-    else if (id === 'camara') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./camera.js')).mount(view); }
-    else if (id === 'sonido') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./sound.js')).mount(view); }
-    else if (id === 'sim3d') { view.innerHTML = '<p class="muted">Cargando el motor 3D…</p>'; cleanup = (await import('./sim3d.js')).mount(view); }
+    else if (id === 'manual') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./manual.js?v=202612220458')).mount(view); }
+    else if (id === 'caso') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./caso.js?v=202612220458')).mount(view); }
+    else if (id === 'obd') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./obd.js?v=202612220458')).mount(view); }
+    else if (id === 'camara') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./camera.js?v=202612220458')).mount(view); }
+    else if (id === 'sonido') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./sound.js?v=202612220458')).mount(view); }
+    else if (id === 'sim3d') { view.innerHTML = '<p class="muted">Cargando el motor 3D…</p>'; cleanup = (await import('./sim3d.js?v=202612220458')).mount(view); }
     else view.innerHTML = (pages[id] || pages.inicio)();
   } catch (e) {
     console.error(e);
@@ -211,4 +213,9 @@ $('#scrim').onclick = closeDrawer;
 window.addEventListener('hashchange', route);
 route();
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
+  // cuando llega una versión nueva, recarga una sola vez para mostrarla
+  let reloaded = false; const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
+}

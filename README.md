@@ -21,3 +21,6 @@ Es una ayuda: no reemplaza al mecánico ni a un escáner.
 - Datos: ver la sección **Fuentes** dentro de la app.
 - Dibujos, íconos, sonidos de ejemplo y modelos 3D: hechos para esta app.
 - [three.js](https://threejs.org) © three.js authors, licencia MIT (`js/vendor/THREE-LICENSE.txt`).
+
+## Publicar una versión nueva
+Antes de cada commit: `python3 tools/stamp.py` (pone la versión en los imports para que los celulares no se queden con archivos viejos).

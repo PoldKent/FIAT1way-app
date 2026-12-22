@@ -2,7 +2,7 @@
 // Cada paso dice qué revisar, cómo hacerlo, qué necesitas y con qué cuidado; cada camino termina en una solución.
 // Orden: de lo más barato y fácil a lo más caro. Escrito con palabras propias (manuales M1/M2, informe del caso R1).
 
-import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay, beltStates, camView } from './figs.js';
+import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay, beltStates, camView } from './figs.js?v=202612220458';
 
 const FUSE_FIG = () => `<h4 style="margin:.6rem 0 .2rem">Dónde está la caja</h4>${engineBay('fusibles')}<h4 style="margin:.6rem 0 .2rem">Qué fusibles mirar</h4>${fuseBoxMap()}<p class="small">La tapa de la caja tiene dibujado el número de cada lugar: guíate por eso, porque el esquema es aproximado. <b>F21</b> es azul de 15 A (bomba de gasolina). <b>F22</b> es amarillo de 20 A (inyectores y bobina). <b>F18</b> es rojo de 10 A (módulo del motor).</p><h4 style="margin:.6rem 0 .2rem">Cómo saber si está quemado</h4>${fuseGoodBad()}<p class="small">El color dice los amperios. Si cambias uno, pon otro del mismo color.</p>${fuseColors()}<p class="small muted">Otra forma, sin sacarlos: cada fusible tiene dos puntitos de metal arriba. Con una lámpara de prueba y el contacto dado, si prende en los dos puntitos el fusible está bien.</p>`;
 
