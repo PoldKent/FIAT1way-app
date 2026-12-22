@@ -1,11 +1,11 @@
-import { SOURCES, SPECS, VERSION_NOTE, MAINTENANCE, COMMON_FAILURES, FUSES, LIGHTS, FUEL_BOLIVIA } from './data.js?v=202612221356';
-import { ICONS, COLOR_LABEL, CAR_SVG, FUEL_SVG } from './icons.js?v=202612221356';
-import { MANUAL_LIGHTS } from './manual.js?v=202612221356';
-import { mountCluster } from './cluster.js?v=202612221356';
-import { VERSION } from './version.js?v=202612221356';
-import { GUIDES } from './guias.js?v=202612221356';
-import { getCar, carName, isFull, dataBanner, selectorHTML, bindSelector } from './modelo.js?v=202612221356';
-import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay } from './figs.js?v=202612221356';
+import { SOURCES, SPECS, VERSION_NOTE, MAINTENANCE, COMMON_FAILURES, FUSES, LIGHTS, FUEL_BOLIVIA } from './data.js?v=202612221451';
+import { ICONS, COLOR_LABEL, CAR_SVG, FUEL_SVG } from './icons.js?v=202612221451';
+import { MANUAL_LIGHTS } from './manual.js?v=202612221451';
+import { mountCluster } from './cluster.js?v=202612221451';
+import { VERSION } from './version.js?v=202612221451';
+import { GUIDES } from './guias.js?v=202612221451';
+import { getCar, carName, isFull, dataBanner, selectorHTML, bindSelector } from './modelo.js?v=202612221451';
+import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay } from './figs.js?v=202612221451';
 
 const $ = (s, r = document) => r.querySelector(s);
 const view = $('#view');
@@ -29,7 +29,7 @@ const pages = {
       <div class="card small row" style="justify-content:space-between;align-items:center"><span>Tu auto: <b>${esc(carName(car))}</b></span><a class="btn small" href="#mifiat">Cambiar</a></div>
       ${cont.length ? `<div class="card"><b>Seguir donde quedaste:</b> ${cont.map(([g, G]) => `<a class="btn small" href="#falla?s=${g}">${G.icon} ${esc(G.t)}</a>`).join(' ')}</div>` : ''}
       <div class="sym">${Object.entries(GUIDES).map(([g, G]) => `<a class="symb" href="#falla?s=${g}"><b>${G.icon}</b><span><strong>${esc(G.t)}</strong><small>${esc(G.sub || '')}</small></span></a>`).join('')}</div>
-      <div class="row" style="margin-top:1rem"><a class="btn" href="#herramientas">🧰 Herramientas de diagnóstico</a><a class="btn" href="#fotos">📸 El motor en fotos reales</a><a class="btn" href="#mifiat">🚗 Datos y manual de mi Fiat</a></div>
+      <div class="row" style="margin-top:1rem"><a class="btn" href="#herramientas">🧰 Herramientas de diagnóstico</a><a class="btn" href="#mifiat">🚗 Datos y manual de mi Fiat</a></div>
       <p class="muted small" style="text-align:center">Versión de la app: ${VERSION}</p>
       ${DISCLAIMER}`;
   },
@@ -47,7 +47,6 @@ const pages = {
         <a class="tile" href="#fallas"><b>⚠️</b>Fallas comunes</a>
         <a class="tile" href="#gasolina"><b>⛽</b>Gasolina en Bolivia</a>
         <a class="tile" href="#caso"><b>🧩</b>Caso real: Uno Way que no arrancaba</a>
-        <a class="tile" href="#fotos"><b>📸</b>Tu motor en fotos reales</a>
         <a class="tile" href="#sim3d?s=auto"><b>🚗</b>Dónde está cada pieza (3D)</a>
         <a class="tile" href="#fuentes"><b>🔗</b>Fuentes</a>
       </div>`;
@@ -194,21 +193,20 @@ function renderLog() {
 async function route() {
   if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
   const id = (location.hash || '#inicio').slice(1).split('?')[0];
-  const GROUP = { falla: 'inicio', noarranca: 'inicio', obd: 'herramientas', tablero: 'herramientas', camara: 'herramientas', sonido: 'herramientas', bitacora: 'herramientas', manual: 'mifiat', ficha: 'mifiat', mantenimiento: 'mifiat', fusibles: 'mifiat', fallas: 'mifiat', gasolina: 'mifiat', caso: 'mifiat', fuentes: 'mifiat', fotos: 'mifiat' };
+  const GROUP = { falla: 'inicio', noarranca: 'inicio', obd: 'herramientas', tablero: 'herramientas', camara: 'herramientas', sonido: 'herramientas', bitacora: 'herramientas', manual: 'mifiat', ficha: 'mifiat', mantenimiento: 'mifiat', fusibles: 'mifiat', fallas: 'mifiat', gasolina: 'mifiat', caso: 'mifiat', fuentes: 'mifiat' };
   document.querySelectorAll('.drawer a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === (location.hash || '#inicio')));
   document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + (GROUP[id] || id)));
   closeDrawer();
   window.scrollTo(0, 0);
   try {
-    if (id === 'noarranca' || id === 'falla') { view.innerHTML = '<p class="muted">Cargando…</p>'; const g = id === 'falla' ? new URLSearchParams(location.hash.split('?')[1] || '').get('s') : 'noarranca'; cleanup = (await import('./asistente.js?v=202612221356')).mount(view, g || 'noarranca'); }
+    if (id === 'noarranca' || id === 'falla') { view.innerHTML = '<p class="muted">Cargando…</p>'; const g = id === 'falla' ? new URLSearchParams(location.hash.split('?')[1] || '').get('s') : 'noarranca'; cleanup = (await import('./asistente.js?v=202612221451')).mount(view, g || 'noarranca'); }
     else if (id === 'bitacora') renderLog();
-    else if (id === 'fotos') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./fotos.js?v=202612221356')).mount(view); }
-    else if (id === 'manual') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./manual.js?v=202612221356')).mount(view); if (!isFull()) view.insertAdjacentHTML('afterbegin', dataBanner()); }
-    else if (id === 'caso') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./caso.js?v=202612221356')).mount(view); }
-    else if (id === 'obd') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./obd.js?v=202612221356')).mount(view); }
-    else if (id === 'camara') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./camera.js?v=202612221356')).mount(view); }
-    else if (id === 'sonido') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./sound.js?v=202612221356')).mount(view); }
-    else if (id === 'sim3d') { view.innerHTML = '<p class="muted">Cargando el motor 3D…</p>'; cleanup = (await import('./sim3d.js?v=202612221356')).mount(view); }
+    else if (id === 'manual') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./manual.js?v=202612221451')).mount(view); if (!isFull()) view.insertAdjacentHTML('afterbegin', dataBanner()); }
+    else if (id === 'caso') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./caso.js?v=202612221451')).mount(view); }
+    else if (id === 'obd') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./obd.js?v=202612221451')).mount(view); }
+    else if (id === 'camara') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./camera.js?v=202612221451')).mount(view); }
+    else if (id === 'sonido') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./sound.js?v=202612221451')).mount(view); }
+    else if (id === 'sim3d') { view.innerHTML = '<p class="muted">Cargando el motor 3D…</p>'; cleanup = (await import('./sim3d.js?v=202612221451')).mount(view); }
     else {
       view.innerHTML = (pages[id] || pages.inicio)();
       if (['ficha', 'mantenimiento', 'fusibles', 'fallas'].includes(id) && !isFull()) view.insertAdjacentHTML('afterbegin', dataBanner());
