@@ -65,7 +65,7 @@ const pages = {
   fusibles() {
     return `
       <h1>Fusibles</h1>
-      <div class="card small"><b>Dónde está:</b> en el compartimiento del motor, al lado de la batería. El número de cada fusible está dibujado en el lado de adentro de la tapa. Hay además un fusible de 50 A del desempañador fuera de la caja, junto al borne positivo de la batería. La misma tabla aparece en los manuales 2010, 2011 y 2012; en tu 2020 compara con la tapa antes de sacar un fusible. Las filas resaltadas importan cuando el motor no arranca.</div>
+      <div class="card small"><b>Dónde está:</b> en el compartimiento del motor, en una caja negra montada encima de la batería (lado del conductor). El número de cada fusible está dibujado en el lado de adentro de la tapa. Hay además un fusible de 50 A del desempañador fuera de la caja, junto al borne positivo de la batería. La misma tabla aparece en los manuales 2010, 2011 y 2012; en tu 2020 compara con la tapa antes de sacar un fusible. Las filas resaltadas importan cuando el motor no arranca.</div>
       <div class="card">
         <table><thead><tr><th>N°</th><th>Tipo</th><th>Qué alimenta</th></tr></thead><tbody>
         ${FUSES.map(([n, a, f, k]) => `<tr class="${k ? 'key' : ''}"><td><b>${n}</b></td><td>${a}</td><td>${esc(f)}</td></tr>`).join('')}

@@ -5,14 +5,14 @@ import { mat, glass, steel, rubber, plastic, rbox, label, marker, flowParticles,
 import { WHEEL_STEPS } from './manual.js';
 
 export const HOTSPOTS = [
-  { id: 'bateria', cat: 'electrico', n: 'Batería', p: [1.38, 0.92, -0.42], d: '12 V, 50 Ah (60 Ah con aire acondicionado) según el manual. Revisa que los bornes estén firmes y sin polvo blanco o verde.', link: ['#manual', 'Cuidados de la batería'] },
-  { id: 'fusibles', cat: 'electrico', n: 'Caja de fusibles', p: [1.38, 0.95, -0.12], d: 'En el compartimiento del motor, al lado de la batería. Los números están dibujados dentro de la tapa. F21 es la bomba de gasolina y F22 los inyectores y la bobina.', link: ['#fusibles', 'Tabla de fusibles'] },
-  { id: 'aceite', cat: 'motor', n: 'Varilla y tapa del aceite', p: [1.2, 0.98, 0.12], d: '2,70 L con filtro. Mide con el auto en plano, 10 minutos después de apagarlo: entre MIN y MAX hay cerca de 1 litro.', link: ['#manual', 'Cómo medir el aceite'] },
-  { id: 'refrigerante', cat: 'motor', n: 'Depósito del refrigerante', p: [1.5, 0.95, 0.5], d: 'Se mide con el motor frío. Mitad refrigerante orgánico rojo y mitad agua. No lo abras en caliente.', link: ['#manual', 'Refrigerante y otros líquidos'] },
-  { id: 'frenos', cat: 'motor', n: 'Líquido de frenos', p: [1.05, 0.98, -0.5], d: 'DOT 4. Si la luz de freno se enciende andando, falta líquido: detente.', link: ['#tablero', 'Luces del tablero'] },
-  { id: 'filtroaire', cat: 'motor', n: 'Filtro de aire', p: [1.45, 1.0, 0.18], d: 'Cartucho de papel. Cambio cada 10.000 km; antes con polvo o tierra.', link: ['#mantenimiento', 'Mantenimiento'] },
+  { id: 'bateria', cat: 'electrico', n: 'Batería', p: [1.58, 0.86, -0.56], d: '12 V, 50 Ah (60 Ah con aire acondicionado) según el manual. Revisa que los bornes estén firmes y sin polvo blanco o verde.', link: ['#manual', 'Cuidados de la batería'] },
+  { id: 'fusibles', cat: 'electrico', n: 'Caja de fusibles', p: [1.44, 1.04, -0.42], d: 'En el compartimiento del motor, montada encima de la batería (lado del conductor). Los números están dibujados dentro de la tapa. F21 es la bomba de gasolina y F22 los inyectores y la bobina.', link: ['#fusibles', 'Tabla de fusibles'] },
+  { id: 'aceite', cat: 'motor', n: 'Varilla y tapa del aceite', p: [1.52, 1.0, 0.36], d: '2,70 L con filtro. Mide con el auto en plano, 10 minutos después de apagarlo: entre MIN y MAX hay cerca de 1 litro.', link: ['#manual', 'Cómo medir el aceite'] },
+  { id: 'refrigerante', cat: 'motor', n: 'Depósito del refrigerante', p: [1.05, 1.06, 0.52], d: 'Se mide con el motor frío. Mitad refrigerante orgánico rojo y mitad agua. No lo abras en caliente.', link: ['#manual', 'Refrigerante y otros líquidos'] },
+  { id: 'frenos', cat: 'motor', n: 'Líquido de frenos', p: [1.02, 1.03, -0.5], d: 'DOT 4. Si la luz de freno se enciende andando, falta líquido: detente.', link: ['#tablero', 'Luces del tablero'] },
+  { id: 'filtroaire', cat: 'motor', n: 'Filtro de aire', p: [1.28, 1.04, 0.0], d: 'Va dentro de la tapa negra grande que cubre el motor. Cartucho de papel. Cambio cada 10.000 km; antes con polvo o tierra.', link: ['#mantenimiento', 'Mantenimiento'] },
   { id: 'correa', cat: 'motor', n: 'Correa dentada (distribución)', p: [1.3, 0.62, 0.62], d: 'Si se corta, el motor se apaga andando y luego gira pero no arranca. Cambio cerca de cada 60.000 km o 5 años (aproximado).', link: ['#sim3d?s=motor', 'Simulación: correa cortada'] },
-  { id: 'bujias', cat: 'motor', n: 'Bujías y bobina', p: [1.25, 0.86, 0.0], d: 'NGK ZKR8B10 o Bosch YR6LEU según el manual. Bobina de chispa perdida: cilindros 1-4 y 2-3 en pareja.', link: ['#sim3d?s=motor', 'Simulación: motor 4 tiempos'] },
+  { id: 'bujias', cat: 'motor', n: 'Bujías y bobina', p: [1.18, 0.9, 0.2], d: 'NGK ZKR8B10 o Bosch YR6LEU según el manual. Bobina de chispa perdida: cilindros 1-4 y 2-3 en pareja.', link: ['#sim3d?s=motor', 'Simulación: motor 4 tiempos'] },
   { id: 'inyectores', cat: 'combustible', n: 'Riel e inyectores', p: [1.12, 0.82, -0.05], d: 'Con gasolina con gomas se tapan y el chorro sale deformado o gotea.', link: ['#sim3d?s=combustible', 'Simulación: inyectores'] },
   { id: 'tanque', cat: 'combustible', n: 'Tanque y bomba de gasolina', p: [-0.95, 0.32, 0.0], d: 'Tanque de 48 L bajo el asiento trasero, con la bomba eléctrica y su malla adentro. Al dar contacto, la bomba zumba unos segundos.', link: ['#sim3d?s=combustible', 'Simulación: bomba'] },
   { id: 'filtrogas', cat: 'combustible', n: 'Filtro de gasolina', p: [-0.45, 0.2, 0.42], d: 'Bajo el piso, en la línea que va del tanque al motor. Con la gasolina de 2025–2026 en Bolivia es el primer sospechoso si la bomba suena y no arranca.', link: ['#sim3d?s=combustible', 'Simulación: filtro tapado'] },
@@ -34,12 +34,16 @@ export function carMapScene(scene) {
   const engine = rbox(0.5, 0.42, 0.62, 0.05, mat(0x8a939c, { metalness: 0.7, roughness: 0.4 })); engine.position.set(1.22, 0.6, 0.08); inner.add(engine);
   const head = rbox(0.42, 0.1, 0.58, 0.03, mat(0x2a2e33)); head.position.set(1.22, 0.86, 0.08); inner.add(head);
   const gearbox = rbox(0.4, 0.3, 0.36, 0.06, mat(0x9aa2aa, { metalness: 0.6 })); gearbox.position.set(1.22, 0.5, -0.38); inner.add(gearbox);
-  const battery = rbox(0.24, 0.2, 0.17, 0.02, plastic(0x2b2f33)); battery.position.set(1.38, 0.8, -0.42); inner.add(battery);
-  [[-0.05, 0xc0392b], [0.05, 0x222222]].forEach(([dz, c]) => { const t = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.03, 10), mat(c)); t.position.set(1.42, 0.915, -0.42 + dz); inner.add(t); });
-  const fuse = rbox(0.16, 0.08, 0.2, 0.02, plastic(0x111316)); fuse.position.set(1.38, 0.86, -0.12); inner.add(fuse);
-  const airbox = rbox(0.3, 0.12, 0.26, 0.04, plastic(0x23272b)); airbox.position.set(1.45, 0.94, 0.2); inner.add(airbox);
-  const coolant = rbox(0.12, 0.12, 0.1, 0.03, glass(0xff9a9a, 0.7)); coolant.position.set(1.5, 0.88, 0.52); inner.add(coolant);
-  const brakeRes = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.08, 14), glass(0xfff3b0, 0.7)); brakeRes.position.set(1.05, 0.92, -0.5); inner.add(brakeRes);
+  const battery = rbox(0.24, 0.19, 0.17, 0.02, plastic(0x2b2f33)); battery.position.set(1.5, 0.8, -0.45); inner.add(battery);
+  [[-0.05, 0xc0392b], [0.05, 0x222222]].forEach(([dz, c]) => { const t = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.03, 10), mat(c)); t.position.set(1.58, 0.905, -0.45 + dz); inner.add(t); });
+  const fuse = rbox(0.2, 0.1, 0.16, 0.02, plastic(0x111316)); fuse.position.set(1.46, 0.945, -0.45); inner.add(fuse);
+  const airbox = rbox(0.42, 0.1, 0.5, 0.05, plastic(0x23272b)); airbox.position.set(1.28, 0.96, 0.06); // tapa del motor con el filtro de aire inner.add(airbox);
+  const coolant = rbox(0.1, 0.16, 0.1, 0.03, mat(0xf2efe6, { roughness: 0.6, metalness: 0 })); coolant.position.set(1.05, 0.92, 0.52);
+  const ccap = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.03, 14), mat(0xf2c21b)); ccap.position.set(1.05, 1.015, 0.52); inner.add(ccap); inner.add(coolant);
+  const brakeRes = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.08, 14), glass(0xfff3b0, 0.7)); brakeRes.position.set(1.02, 0.92, -0.5);
+  const bcap = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.025, 14), mat(0xf2c21b)); bcap.position.set(1.02, 0.97, -0.5); inner.add(bcap);
+  const washer = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.03, 14), mat(0x2f8fd6)); washer.position.set(1.62, 0.93, -0.18); inner.add(washer);
+  const dip = new THREE.Mesh(new THREE.TorusGeometry(0.02, 0.008, 6, 12), mat(0xf2c21b)); dip.position.set(1.52, 0.95, 0.34); inner.add(dip); inner.add(brakeRes);
   const beltCover = rbox(0.36, 0.38, 0.05, 0.03, plastic(0x16191c)); beltCover.position.set(1.25, 0.65, 0.42); inner.add(beltCover);
   const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.5, 8).rotateX(Math.PI / 2), steel()); rail.position.set(1.08, 0.8, 0.08); inner.add(rail);
   const tank = rbox(0.6, 0.2, 0.9, 0.06, plastic(0x1b1e21)); tank.position.set(-0.95, 0.24, 0); inner.add(tank);
@@ -51,9 +55,6 @@ export function carMapScene(scene) {
   const inertial = rbox(0.06, 0.06, 0.04, 0.01, mat(0xe8483f)); inertial.position.set(0.48, 0.32, 0.68); inner.add(inertial);
   const inertial2 = rbox(0.06, 0.06, 0.04, 0.01, mat(0xe8483f, { transparent: true, opacity: 0.6 })); inertial2.position.set(0.78, 0.45, -0.35); inner.add(inertial2);
   const spare = wheel(); spare.rotation.x = Math.PI / 2; spare.scale.setScalar(0.9); spare.position.set(-1.6, 0.42, 0); inner.add(spare);
-  const seats = [[0.1, -0.38], [0.1, 0.38], [-0.9, 0]].map(([x, z], i) => { const s = rbox(0.45, 0.45, i < 2 ? 0.45 : 1.2, 0.06, mat(0x2a2f36, { roughness: 0.9, metalness: 0 })); s.position.set(x, 0.62, z); inner.add(s); return s; });
-  const dash = rbox(0.3, 0.25, 1.4, 0.05, plastic(0x1a1d21)); dash.position.set(0.78, 0.85, 0); inner.add(dash);
-  const steer = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.02, 8, 24), plastic(0x111)); steer.rotation.y = Math.PI / 2; steer.rotation.x = 0.4; steer.position.set(0.58, 0.95, -0.38); inner.add(steer);
 
   // marcadores
   const markers = [];
@@ -63,14 +64,14 @@ export function carMapScene(scene) {
   });
 
   const CASES = {
-    exterior: { n: 'Exterior', cap: 'Un hatchback genérico del tamaño del Uno Way (3,8 m). Toca “Ver por dentro” o un número para saber dónde está cada pieza.' },
+    exterior: { n: 'Exterior', cap: 'Un modelo propio con las proporciones de tu Uno Way verde oliva (3,8 m), sin logos. Toca “Ver por dentro” o un número para saber dónde está cada pieza.' },
     dentro: { n: 'Ver por dentro', cap: 'La carrocería se vuelve transparente para mostrar motor, batería, fusibles, tanque y la línea de gasolina. Las ubicaciones son aproximadas: confírmalas en tu auto.' },
     combustible: { n: 'Recorrido de la gasolina', cap: 'La gasolina sale del tanque bajo el asiento trasero, pasa por el filtro bajo el piso y llega al riel de inyectores en el motor. El interruptor de corte (si lo tiene) corta la bomba tras un golpe.' },
   };
   let c = 'exterior', filter = 'todo';
   const setVisual = () => {
     const see = c !== 'exterior';
-    U.bodyMat.transparent = see; U.bodyMat.opacity = see ? 0.18 : 1; U.bodyMat.depthWrite = !see;
+    U.shell.forEach((m, i) => { m.transparent = see; m.opacity = see ? (i ? 0.25 : 0.18) : 1; m.depthWrite = !see; m.needsUpdate = true; });
     U.glassMat.opacity = see ? 0.15 : 0.75;
     inner.visible = see;
     flow.mesh.visible = c === 'combustible';
