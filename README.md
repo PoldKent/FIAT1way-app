@@ -7,6 +7,7 @@ App web (funciona en el navegador del celular y sin conexión) para el **Fiat Un
 - **Diagnóstico con cámara**: linterna y zoom, analizador de color (aceite, humo, bujía, refrigerante, luces del tablero) y detector de movimiento para ver si una polea o el árbol de levas gira.
 - **Diagnóstico por sonido**: espectro en vivo, ralentí estimado, velocidad de arranque, zumbido de la bomba, tic de válvulas, golpes y chirridos, con sonidos de ejemplo sintetizados.
 - Ficha técnica, mantenimiento, fusibles, luces del tablero, fallas comunes y la crisis de la gasolina en Bolivia 2025–2026, cada dato con su fuente.
+- **Manual del Uno, en fácil**: resumen interactivo (buscador, plan de mantenimiento por km, presión de neumáticos, pasos para cambiar una rueda) de los manuales de uso 2011–2012 del Uno 1.4, con lo que podría no aplicar al 2020 marcado.
 - Bitácora de mantenimiento guardada en el celular.
 
 Es una ayuda: no reemplaza al mecánico ni a un escáner.

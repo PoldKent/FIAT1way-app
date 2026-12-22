@@ -13,6 +13,8 @@ export const SOURCES = {
   S9: { t: 'Oficina Brasil: control electrónico del sistema de combustible y diagnóstico', u: 'https://oficinabrasil.com.br/noticia/consultor-ob/controle-eletronico-do-sistema-de-combustivel-funcionamento-componentes-e-diagnostico' },
   S10: { t: 'Opinautos: qué aceite lleva el Uno (tabla por año)', u: 'https://www.opinautos.com/fiat/uno/guias/lubricacion' },
   S11: { t: 'Los Tiempos: cómo acceder al seguro por gasolina desestabilizada (11 feb. 2026)', u: 'https://www.lostiempos.com/actualidad/economia/20260211/conozca-como-acceder-al-seguro-que-se-brindara-gasolina-desestabilizada' },
+  M1: { t: 'Manual de uso y mantenimiento Fiat Uno 1.4 / Way 1.4, impreso VII/2012 (el que compartiste)', u: null },
+  M2: { t: 'Manual de uso y mantenimiento Fiat Uno 1.4 / Way 1.4, impreso IV/2011 (el que compartiste)', u: null },
   S12: { t: 'Los Tiempos: YPFB garantiza combustible sin riesgo para motores (6 may. 2026)', u: 'https://www.lostiempos.com/actualidad/economia/20260506/ypfb-garantiza-combustible-riesgo-motores' },
 };
 
@@ -20,12 +22,15 @@ export const SOURCES = {
 export const SPECS = [
   { g: 'Motor', items: [
     { k: 'Motor', v: 'Fire Evo 1.4 de 8 válvulas, 4 cilindros en línea, un árbol de levas a la cabeza con variador de fase', s: ['S2', 'S4'] },
-    { k: 'Cilindrada', v: '1.368 cc', s: ['S2'], nota: 'Autocosmos (S1) dice 1.386 cc; lo más probable es un error de tipeo. Confírmalo en tu título o en la placa del motor.' },
-    { k: 'Potencia', v: '85 a 86 cv (a 5.500–5.750 rpm)', s: ['S1', 'S2'], nota: 'Uruguay 2015: 85 cv a 5.500 rpm. Colombia 2020: 86 hp a 5.750 rpm.' },
-    { k: 'Torque', v: '122 N·m a 3.500 rpm', s: ['S1', 'S2'] },
+    { k: 'Código del motor', v: '327A0B8 para Bolivia (327A055 en otros mercados)', s: ['M1', 'M2'], nota: 'Dato de los manuales 2011–2012. Está grabado en el bloque, lado derecho: ahí lo confirmas en tu 2020.' },
+    { k: 'Cilindrada', v: '1.368 cc (72 × 84 mm)', s: ['M1', 'S2'], nota: 'Autocosmos (S1) dice 1.386 cc; es un error de tipeo según el manual.' },
+    { k: 'Potencia', v: '80 cv a 6.250 rpm (versión para Bolivia según el manual)', s: ['M1', 'S1'], nota: 'El manual 2012 da 80 cv para Perú, Bolivia, Ecuador y Colombia (compresión 10,7:1). La ficha colombiana del 2020 dice 86 hp a 5.750 rpm: puede haber cambiado entre años.' },
+    { k: 'Torque', v: '115 N·m a 4.000 rpm (versión para Bolivia)', s: ['M1', 'S1'], nota: 'La ficha colombiana 2020 dice 122 N·m a 3.500 rpm.' },
+    { k: 'Ralentí', v: '815 ± 50 rpm', s: ['M1'] },
+    { k: 'Bujías', v: 'NGK ZKR8B10 o Bosch YR6LEU', s: ['M1'], nota: 'Del manual 2012; confirma en tu 2020.' },
     { k: 'Combustible', v: 'Gasolina', s: ['S1'] },
     { k: 'Inyección', v: 'Electrónica multipunto secuencial, acelerador electrónico (drive by wire)', s: ['S1', 'S3'] },
-    { k: 'Gestión del motor', v: 'Familia Magneti Marelli IAW (en los motores Fire)', s: ['S3'], nota: 'El artículo habla de la familia Fire en general; el módulo exacto de tu 2020 no está confirmado.' },
+    { k: 'Gestión del motor', v: 'Magneti Marelli IAW7GF, secuencial indirecta', s: ['M1', 'S3'], nota: 'Según el manual 2012; el módulo de tu 2020 podría ser otro.' },
     { k: 'Orden de encendido', v: '1-3-4-2', s: ['S3'] },
     { k: 'Encendido', v: 'Bobina estática de chispa perdida: cilindros 1-4 y 2-3 en pareja', s: ['S3'] },
     { k: 'Sensor de rotación', v: 'Rueda fónica de 60-2 dientes', s: ['S3'] },
@@ -44,35 +49,40 @@ export const SPECS = [
     { k: 'Largo / ancho / alto', v: '3.820 / 1.656 / 1.555 mm', s: ['S1'], nota: 'Autoblog (S2) da 3.810 mm de largo (versión anterior).' },
     { k: 'Distancia entre ejes', v: '2.376 mm', s: ['S1', 'S2'] },
     { k: 'Altura libre al piso', v: '190 mm', s: ['S1', 'S2'] },
-    { k: 'Peso', v: '1.004 kg', s: ['S1', 'S2'] },
+    { k: 'Peso', v: '940 kg en orden de marcha (manual); 1.004 kg (fichas)', s: ['M1', 'S1'], nota: 'Las fichas de Colombia y Uruguay dan 1.004 kg.' },
     { k: 'Carga útil', v: '400 kg', s: ['S1'] },
-    { k: 'Baúl', v: '290 L (690 L con asientos abatidos)', s: ['S1'] },
-    { k: 'Aceite de motor', v: 'Unos 3 litros (familia Fire)', s: ['S3'], nota: 'Dato para la familia Fire en general. Verifica siempre con la varilla: entre MIN y MAX.' },
-    { k: 'Tipo de aceite', v: '15W-40 figura para Unos 2011–2014', s: ['S10'], nota: 'No se encontró la especificación oficial para el 2020. Revisa el manual o la tapa del aceite.' },
-    { k: 'Refrigerante', v: 'No confirmado', s: [], nota: 'No se encontró capacidad ni tipo de refrigerante en fuentes confiables. Usa el que indique el manual o el depósito.' },
+    { k: 'Baúl', v: '280 a 290 L (689 a 690 L con asientos abatidos)', s: ['M1', 'S1'] },
+    { k: 'Aceite de motor', v: '2,70 L con filtro', s: ['M1', 'M2'], nota: 'Manuales 2011–2012. Verifica siempre con la varilla: entre MIN y MAX hay cerca de 1 litro.' },
+    { k: 'Tipo de aceite', v: 'Semisintético SAE 15W-40, API SM, norma Fiat 9.55535-G2', s: ['M1', 'S10'], nota: 'Del manual 2012; confirma en el taller para tu 2020.' },
+    { k: 'Refrigerante', v: '5,2 L (5,3 L con A/C), mitad refrigerante orgánico rojo y mitad agua', s: ['M1'], nota: 'No mezclar con refrigerante verde. Dato del manual 2012.' },
+    { k: 'Batería / alternador', v: '50 Ah (60 Ah con A/C) / 90 A (110 A con A/C)', s: ['M1'] },
+    { k: 'Gasolina', v: 'Sin plomo de 95 octanos o más', s: ['M1'] },
     { k: 'Presión de gasolina', v: 'No confirmada', s: ['S9'], nota: 'No se encontró el valor oficial. Pide al taller que la compare con el manual de servicio. En un caso publicado de una Strada, menos de 1,5 bar era muy bajo.' },
-    { k: 'Presión de neumáticos', v: 'No confirmada', s: [], nota: 'Mírala en la etiqueta del marco de la puerta o de la tapa del tanque.' },
+    { k: 'Presión de neumáticos', v: '28 psi (1,9 bar) media carga; 32 psi (2,2 bar) carga completa y repuesto', s: ['M1', 'M2'], nota: 'En frío. Compara con la etiqueta de tu puerta.' },
   ]},
   { g: 'Rendimiento', items: [
-    { k: 'Velocidad máxima', v: '165 a 170 km/h', s: ['S1', 'S2'] },
+    { k: 'Velocidad máxima', v: '163 km/h (Way versión Bolivia, manual); 165 a 170 en fichas', s: ['M1', 'S1', 'S2'] },
     { k: '0 a 100 km/h', v: '11,1 a 11,8 s', s: ['S1', 'S2'] },
     { k: 'Consumo medido en prueba', v: '8 L/100 km ciudad, 5,4 ruta, 7,2 mixto', s: ['S2'], nota: 'Medición de la revista en Uruguay, no dato oficial.' },
     { k: 'Fabricación', v: 'Planta de Betim, Minas Gerais, Brasil', s: ['S2'] },
   ]},
 ];
 
-export const VERSION_NOTE = 'En Brasil el Uno 2020 se vendía con motores Firefly 1.0 y 1.3. El Uno Way 1.4 Evo a gasolina siguió en mercados de exportación como Colombia (ficha 2020) y Uruguay. No encontré una ficha oficial boliviana; los datos vienen de esas fichas y de talleres brasileños.';
+export const VERSION_NOTE = 'Los manuales del Uno 2011–2012 que compartiste traen datos específicos para Bolivia, que se usan aquí con la marca M1/M2. En Brasil el Uno 2020 se vendía con motores Firefly 1.0 y 1.3. El Uno Way 1.4 Evo a gasolina siguió en mercados de exportación como Colombia (ficha 2020) y Uruguay. No encontré una ficha oficial boliviana; los datos vienen de esas fichas y de talleres brasileños.';
 
 export const MAINTENANCE = [
-  { item: 'Aceite y filtro de aceite', cada: 'Máximo 5.000 km según talleres', s: ['S3'], nota: 'Es recomendación de taller. Tu manual puede dar otro intervalo.' },
-  { item: 'Regulación de válvulas', cada: 'Preventiva cada 30.000 km', s: ['S3'], nota: 'Las pastillas de reglaje son muy finas en el Evo; una válvula sin holgura puede quedar trabada (S4).' },
-  { item: 'Correa dentada (distribución)', cada: 'No confirmado para 1.4. Referencia del 1.0 Evo: 50.000–60.000 km', s: ['S5'], nota: 'Si se corta, el motor se apaga y luego gira pero no arranca. Pregunta en el taller cuándo se cambió por última vez.' },
+  { item: 'Aceite y filtro de aceite', cada: 'Cada 10.000 km o 12 meses; la mitad con uso severo', s: ['M1'], nota: 'Talleres brasileños recomiendan no pasar de 5.000 km (S3). El plan del manual es para Argentina.' },
+  { item: 'Filtro de aire', cada: 'Cada 10.000 km; antes con polvo o tierra', s: ['M1'] },
+  { item: 'Filtro de gasolina', cada: 'Cerca de cada 40.000 km (aproximado)', s: ['M1'], nota: 'Revísalo antes si el motor se ahoga. Con la gasolina de 2025–2026 en Bolivia conviene revisarlo ya.' },
+  { item: 'Bujías', cada: 'Cerca de cada 40.000 km (aproximado)', s: ['M1'] },
+  { item: 'Correa dentada (distribución)', cada: 'Cambio cerca de cada 60.000 km (aproximado), o 5 años; 3 años con uso severo', s: ['M1', 'S5'], nota: 'Si se corta, el motor se apaga y luego gira pero no arranca. Pregunta cuándo se cambió por última vez.' },
+  { item: 'Líquido de frenos', cada: 'Cada 2 años', s: ['M1'] },
+  { item: 'Refrigerante', cada: 'Cada 2 años', s: ['M1'], nota: 'No cambiarlo puede dañar la bomba de agua (S3).' },
+  { item: 'Filtro antipolen (A/C)', cada: 'Cada 20.000 km o 12 meses', s: ['M1'] },
+  { item: 'Juego de botadores / válvulas', cada: 'Revisión cada 20.000 km', s: ['M1', 'S3', 'S4'], nota: 'El manual dice que el motor usa botadores hidráulicos; los talleres mencionan pastillas de reglaje finas en el Evo.' },
   { item: 'Catalizador', cada: 'Revisar desde 70.000 km (la eficiencia cae desde 50.000 km)', s: ['S3'] },
-  { item: 'Refrigerante (agua + aditivo)', cada: 'Cambiar con regularidad; sin intervalo confirmado', s: ['S3'], nota: 'No cambiarlo puede dañar la bomba de agua.' },
-  { item: 'Filtro de polen (A/C)', cada: 'Cada 6 meses según uso', s: ['S3'] },
   { item: 'Embrague', cada: 'Suele cambiarse cerca de 70.000 km según un taller', s: ['S4'] },
   { item: 'Reset de autoadaptación', cada: 'Después de cada mantenimiento del motor, con escáner', s: ['S3'] },
-  { item: 'Filtro de gasolina', cada: 'Sin intervalo confirmado', s: [], nota: 'Con la gasolina de 2025–2026 en Bolivia conviene revisarlo antes de lo normal.' },
 ];
 
 export const COMMON_FAILURES = [

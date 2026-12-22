@@ -152,7 +152,7 @@ export function analyzeIdle(x, sr) {
   else {
     if (rpm < 600) notes.push(['warn', `Ralentí bajo (~${rpm} rpm). Compáralo con el cuentavueltas.`]);
     else if (rpm > 1200) notes.push(['warn', `Ralentí alto (~${rpm} rpm). Si el motor está caliente, puede ser una entrada de aire o el modo de emergencia (cerca de 1.300–1.400 rpm, sensor MAP).`]);
-    else notes.push(['ok', `Ralentí estimado ~${rpm} rpm.`]);
+    else notes.push(['ok', `Ralentí estimado ~${rpm} rpm (el manual indica 815 ± 50 rpm).`]);
     if (cycle > 0.15 || cv > 0.45) notes.push(['bad', 'Golpes de explosión muy desparejos: posible falla de un cilindro (bujía, bobina, inyector). Si la luz de falla parpadea, maneja suave.']);
     else if (cv > 0.3) notes.push(['warn', 'Algo de irregularidad entre explosiones. Graba de nuevo con el motor caliente para comparar.']);
     else notes.push(['ok', 'Explosiones bastante parejas.']);
