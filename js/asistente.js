@@ -1,6 +1,6 @@
 // Motor de guías paso a paso: cada guía (por síntoma) está en guias.js.
-import { GUIDES } from './guias.js?v=202612230409';
-import { carName, isFull, isDiesel } from './modelo.js?v=202612230409';
+import { GUIDES } from './guias.js?v=202612230421';
+import { carName, isFull, isDiesel } from './modelo.js?v=202612230421';
 
 const enc = encodeURIComponent;
 function realLinks(q) {

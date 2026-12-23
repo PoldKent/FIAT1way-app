@@ -1,6 +1,6 @@
 // Correa dentada (distribución) del Fire Evo 1.4: dónde está, cuándo cambiarla y videos del cambio.
-import { beltStates } from './figs.js?v=202612230409';
-import { isFull, carName } from './modelo.js?v=202612230409';
+import { beltStates } from './figs.js?v=202612230421';
+import { isFull, carName } from './modelo.js?v=202612230421';
 
 const KEY = 'uno-correa-v1';
 const enc = encodeURIComponent;
@@ -38,7 +38,7 @@ export function mount(el) {
 
     <h2>Dónde está</h2>
     <div class="card">
-      <p style="margin-top:0">En el costado del motor del lado del pasajero, detrás de una tapa de plástico negro. Desde arriba no se ve: para mirarla hay que sacar esa tapa, y eso es trabajo de taller.</p>
+      <p style="margin-top:0">En el costado del motor del lado del pasajero (a tu izquierda si estás parado frente al auto), detrás de una tapa de plástico negro. Desde arriba no se ve: para mirarla hay que sacar esa tapa, y eso lo hace el mecánico.</p>
       <div class="row"><a class="btn small" href="#sim3d?s=auto&h=correa">🧊 Verla en el auto 3D</a><a class="btn small" href="#sim3d?s=motor">🧊 Qué pasa si se corta</a></div>
     </div>
 
@@ -53,19 +53,30 @@ export function mount(el) {
       <div id="cOut" style="margin-top:.6rem"></div>
     </div>
 
-    <h2>Cómo saber si está gastada</h2>
+    <h2>Cómo revisarla paso a paso</h2>
     <div class="card">
-      <p style="margin-top:0">Con la tapa de plástico afuera, el mecánico mira esto:</p>
+      <p style="margin-top:0" class="small">Siempre <b>con el motor quieto y sin dar arranque</b>. La pill dice quién hace cada paso.</p>
+      <ol class="small csteps">
+        <li><span class="pill ok">Tú</span> Auto en plano, freno de mano puesto, llave afuera y motor frío.</li>
+        <li><span class="pill ok">Tú</span> Abre el capó. Parado frente al auto, la correa está <b>a tu izquierda</b>: el costado del motor del lado del pasajero, pegado a la carrocería. Ahí verás una tapa de plástico negro alta y angosta.</li>
+        <li><span class="pill">Mecánico</span> Quita esa tapa plástica de la distribución: va sujeta con tornillos o trabas. <span class="pill warn">a confirmar</span> En el 1.4 Evo puede ser necesario soltar antes alguna manguera o el depósito de al lado, y a veces solo se ve la parte de arriba de la correa sin desarmar más.</li>
+        <li><span class="pill">Mecánico</span> Con una linterna, mira la correa por fuera y por los dientes. Abajo tienes qué significa cada cosa.</li>
+        <li><span class="pill">Mecánico</span> Si hay dudas de que haya saltado un diente, compara las marcas de puesta a punto del engranaje del árbol de levas y del cigüeñal. <span class="pill warn">a confirmar</span> En el 1.4 Evo (con variador de fase) se usan herramientas para trabar el motor, y el motor se gira a mano con una llave, nunca con el arranque.</li>
+        <li><span class="pill">Mecánico</span> Vuelve a poner la tapa antes de mover el auto.</li>
+      </ol>
       ${beltStates()}
+      <h3>Qué significa lo que se ve</h3>
       <ul class="small">
-        <li>Grietas en la parte de atrás o entre los dientes.</li>
-        <li>Dientes gastados, redondeados o que faltan.</li>
-        <li>Bordes deshilachados o la superficie brillante y dura.</li>
-        <li>Aceite o refrigerante encima: hay una fuga que arreglar antes de poner la nueva.</li>
-        <li>Tensor que suena o tiene juego.</li>
+        <li><b>No hay correa, o hay pedazos:</b> se cortó. No se gira más el motor; se cambia el kit y se mide la compresión.</li>
+        <li><b>Floja o fuera de los engranajes:</b> saltó o se soltó. No se gira; se revisa el tensor y la puesta a punto.</li>
+        <li><b>Le faltan dientes o están rotos:</b> está por cortarse. Se cambia antes de volver a arrancar.</li>
+        <li><b>Grietas, bordes deshilachados o superficie brillante y dura:</b> está gastada. Se cambia pronto.</li>
+        <li><b>Aceite o refrigerante encima:</b> hay una fuga. Se arregla la fuga y se cambia la correa.</li>
+        <li><b>Tensor que suena o tiene juego:</b> se cambia junto con la correa.</li>
+        <li><b>Entera, tensa y con los dientes parejos:</b> la correa no es lo que impide arrancar. Si nunca se cambió, igual conviene cambiarla; para buscar la falla sigue la guía “No arranca” en la parte de gasolina y chispa.</li>
       </ul>
-      <p class="small"><b>Para saber si ya se cortó</b>, lo seguro es que el mecánico quite la tapa plástica y la mire con el motor quieto. La prueba casera por la tapa del aceite pide dar arranque: úsala solo si la correa está dentro del plazo.</p>
-      <a class="btn small" href="#falla?s=noarranca&p=correa">🔑 Ver ese paso en la guía “No arranca”</a>
+      <p class="small muted">La prueba casera por la tapa del aceite pide dar arranque: úsala solo si la correa está dentro del plazo.</p>
+      <a class="btn small" href="#falla?s=noarranca&p=correa">🔑 Seguir con la guía “No arranca”</a>
     </div>
 
     <h2>El cambio</h2>

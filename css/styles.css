@@ -119,3 +119,4 @@ a.btn{text-decoration:none}
 .fs-btn{position:absolute;right:8px;top:8px;z-index:3;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#0d1217cc;color:var(--text);font-size:1.1rem;cursor:pointer}
 a.btn.on{background:var(--blue);border-color:var(--blue)}
 .sim-wrap.embed .hud{right:3.2rem}
+.csteps li{margin:.35rem 0}
