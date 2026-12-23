@@ -84,19 +84,8 @@ export function mount(el) {
 
     <div class="card">
       <h3>Correa dentada</h3>
-      <p>El cambio recomendado es cerca de <b>60.000 km o 5 años</b>, lo que llegue primero (un taller brasileño sugiere desde 50.000 km). Si nunca se cambió, es un sospechoso serio.</p>
-      <div class="grid" style="grid-template-columns:1fr 1fr;gap:.5rem">
-        <label class="small">Kilómetros desde el último cambio (o totales)<input id="beltKm" type="number" inputmode="numeric" min="0" step="1000" value="${st.km}" style="width:100%"></label>
-        <label class="small">Año del último cambio (o del auto)<input id="beltYear" type="number" inputmode="numeric" min="2015" max="2030" value="${st.year}" style="width:100%"></label>
-      </div>
-      <div id="beltOut" style="margin-top:.5rem"></div>
-      <ul class="small">
-        <li><b>¿Dobla válvulas si se corta?</b> Las fuentes no coinciden <span class="pill warn">sin confirmar</span>. Por precaución, trátalo como si doblara y no lo hagas girar más.</li>
-        <li><b>Señales:</b> se apaga de golpe sin ruido fuerte, gira más liviano y no vuelve a arrancar.</li>
-        <li><b>En el 1.4 Evo el cambio es más delicado</b> que en el Fire viejo: tiene variador de fase y el sensor de fase está en otro lugar, así que el taller necesita herramientas para trabar el volante y el árbol de levas. El tensor se cambia junto con la correa.</li>
-        <li><b>Costo de referencia en Brasil (2026):</b> kit R$ 200–350 más R$ 150–300 de mano de obra; reparar la culata después de una correa cortada, R$ 2.500–5.000. No hay precios bolivianos publicados.</li>
-      </ul>
-      <a class="btn small" href="#sim3d?s=motor">🧊 Simulación: correa cortada</a> <a class="btn small" href="#sim3d?s=auto&h=correa">🧊 Dónde está</a>
+      <p>Si nunca se cambió, es un sospechoso serio: el plazo es cerca de 60.000 km o 5 años. <b>¿Dobla válvulas si se corta?</b> Las fuentes no coinciden <span class="pill warn">sin confirmar</span>; por precaución, no lo hagas girar más.</p>
+      <a class="btn small" href="#correa">🔧 Dónde está, cuándo cambiarla y videos</a>
     </div>
 
     <div class="card">
@@ -185,21 +174,8 @@ export function mount(el) {
   }
   $('#resetCase').onclick = () => { st.tests = {}; st.sym = new Set(MINE); save(); el.querySelectorAll('[data-sym]').forEach((c) => { c.checked = st.sym.has(c.dataset.sym); }); renderTests(); renderBars(); };
 
-  function renderBelt() {
-    const km = +$('#beltKm').value || 0, yr = +$('#beltYear').value || 0;
-    st.km = $('#beltKm').value; st.year = $('#beltYear').value; save();
-    if (!km && !yr) { $('#beltOut').innerHTML = '<p class="muted small">Escribe los kilómetros o el año para ver cuánto falta.</p>'; return; }
-    const now = new Date().getFullYear() + new Date().getMonth() / 12;
-    const pk = km / 60000, py = yr ? (now - yr) / 5 : 0, p = Math.max(pk, py);
-    const cls = p >= 1 ? 'bad' : p >= 0.8 ? 'warn' : 'ok';
-    const col = { bad: '#e8483f', warn: '#f2b84b', ok: '#3fbf7f' }[cls];
-    const why = pk >= py ? `${km.toLocaleString('es-BO')} de 60.000 km` : `${(now - yr).toFixed(1)} de 5 años`;
-    $('#beltOut').innerHTML = `<div style="height:14px;background:#0c0f12;border-radius:7px;overflow:hidden"><div style="height:100%;width:${Math.min(100, p * 100).toFixed(0)}%;background:${col}"></div></div>
-      <p class="small"><span class="pill ${cls}">${p >= 1 ? 'Pasado del cambio' : p >= 0.8 ? 'Cerca del cambio' : 'Dentro del plazo'}</span> ${why}. ${p >= 1 ? 'Es un sospechoso serio: revísala antes de seguir dando arranque.' : ''}</p>`;
-  }
-  $('#beltKm').oninput = renderBelt; $('#beltYear').oninput = renderBelt;
 
-  renderBars(); renderTests(); renderBelt();
+  renderBars(); renderTests();
   return () => {};
 }
 

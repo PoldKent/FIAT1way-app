@@ -1,6 +1,6 @@
 // Guías por síntoma para cualquier Fiat a nafta. Cada guía: pasos (pregunta, cómo verificar, respuestas) y soluciones.
 // Orden de lo más barato y fácil a lo más caro. Escrito con palabras propias (manuales M1/M2, informe R1, conocimiento general de mecánica).
-import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay, beltStates, camView } from './figs.js?v=202612221500';
+import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay, beltStates, camView } from './figs.js?v=202612230407';
 const FUSE_FIG = () => `<h4 style="margin:.6rem 0 .2rem">Dónde está la caja</h4>${engineBay('fusibles')}<h4 style="margin:.6rem 0 .2rem">Qué fusibles mirar</h4>${fuseBoxMap()}<p class="small">La tapa de la caja tiene dibujado el número de cada lugar: guíate por eso, porque el esquema es aproximado. En el Uno Way 1.4 Evo: <b>F21</b> es azul de 15 A (bomba de gasolina), <b>F22</b> es amarillo de 20 A (inyectores y bobina) y <b>F18</b> es rojo de 10 A (módulo del motor). En otros Fiat los números cambian: busca en la tapa el dibujo de la bomba, la bobina o “injection”.</p><h4 style="margin:.6rem 0 .2rem">Cómo saber si está quemado</h4>${fuseGoodBad()}<p class="small">El color dice los amperios. Si cambias uno, pon otro del mismo color.</p>${fuseColors()}<p class="small muted">Otra forma, sin sacarlos: cada fusible tiene dos puntitos de metal arriba. Con una lámpara de prueba y el contacto dado, si prende en los dos puntitos el fusible está bien.</p>`;
 
 const NA_STEPS = {
@@ -56,7 +56,7 @@ const NA_STEPS = {
     need: 'Linterna y otra persona', time: '10 minutos', care: 'No metas los dedos ni nada por el agujero. Vuelve a cerrar la tapa.',
     fig: () => `<h4 style="margin:.6rem 0 .2rem">Dónde está la tapa del aceite</h4>${engineBay('aceite')}<p class="small">Busca la tapa con el dibujo de una aceitera. Suele ser una tapa redonda de color, a un costado de la tapa grande del motor.</p><h4 style="margin:.6rem 0 .2rem">Qué vas a ver por el agujero</h4>${camView()}<p class="small">Adentro hay piezas de metal con forma de huevo (levas) y unas palancas encima (balancines). Si la correa está bien, se mueven mientras el motor gira. Si no se mueve nada, la correa se cortó.</p><h4 style="margin:.6rem 0 .2rem">Cómo es la correa</h4>${beltStates()}<p class="small">Es una correa de goma negra con dientes, que une el cigüeñal con el árbol de levas. Está en el costado derecho del motor (lado del pasajero), tapada por una cubierta de plástico negro, así que no se ve sin desarmar. Por eso se revisa mirando las levas.</p>`,
     a: [['Se mueve', 'fus22'], ['No se mueve nada', 'R_correa'], ['No pude ver', 'correa2']],
-    links: [['#camara', '📷 Detector de movimiento'], ['#sim3d?s=motor', '🧊 Simulación: correa cortada']],
+    links: [['#camara', '📷 Detector de movimiento'], ['#sim3d?s=motor', '🧊 Simulación: correa cortada'], ['#correa', '🔧 Todo sobre la correa']],
   },
   correa2: {
     q: { img: '', vid: 'som de motor girando sem compressão correia rompida' },
@@ -139,7 +139,7 @@ const NA_RESULTS = {
     why: 'Sin correa, las válvulas no se mueven y el motor no puede arrancar. Las fuentes no coinciden en si este motor dobla válvulas; por precaución, trátalo como si sí.',
     do: ['No des más arranques y no lo remolques en cambio para hacerlo arrancar.', 'Llévalo al taller en grúa, o remolcado en punto muerto.', 'Que cambien el kit completo: correa y tensor. En el 1.4 Evo hacen falta herramientas para trabar el volante y el árbol de levas.', 'Después, que midan la compresión de los 4 cilindros para saber si hay válvulas dobladas.'],
     cost: 'Referencia en Brasil (2026): kit R$ 200–350 más R$ 150–300 de mano de obra; reparar la culata, R$ 2.500–5.000. No hay precios bolivianos publicados.',
-    links: [['#sim3d?s=motor', '🧊 Simulación: correa cortada'], ['#sim3d?s=auto&h=correa', '🧊 Dónde está la correa']],
+    links: [['#sim3d?s=auto&h=correa', '🧊 Dónde está la correa'], ['#correa', '🔧 Cambio y videos']],
   },
   R_chispa: {
     q: { img: 'bobina de ignição Fiat Uno Evo 1.4', vid: 'bobina de ignição Fiat Uno Evo 1.4' },

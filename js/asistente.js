@@ -1,6 +1,6 @@
 // Motor de guías paso a paso: cada guía (por síntoma) está en guias.js.
-import { GUIDES } from './guias.js?v=202612221500';
-import { carName, isFull, isDiesel } from './modelo.js?v=202612221500';
+import { GUIDES } from './guias.js?v=202612230407';
+import { carName, isFull, isDiesel } from './modelo.js?v=202612230407';
 
 const enc = encodeURIComponent;
 function realLinks(q) {
@@ -20,14 +20,17 @@ function compareBox(cmp) {
     <p style="margin:.3rem 0 .1rem"><b>En qué fijarte:</b></p><ul class="list-plain">${cmp.map((c) => `<li>☐ ${c}</li>`).join('')}</ul></div>`;
 }
 
-export function mount(el, gid = 'noarranca') {
+export function mount(el, gid = 'noarranca', startAt = null) {
   const G = GUIDES[gid] || GUIDES.noarranca;
   const STEPS = G.steps, RESULTS = G.results, KEY = `uno-guia-${gid}-v1`;
   const full = isFull(), diesel = isDiesel();
   let path = []; // [[stepId, answerLabel, nextId]]
   try { path = JSON.parse(localStorage.getItem(KEY) || (gid === 'noarranca' ? localStorage.getItem('uno-asistente-v1') : 'null')) || []; } catch { path = []; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(path)); } catch { /* sin almacenamiento */ } };
-  const current = () => (path.length ? path[path.length - 1][2] : 'inicio');
+  // empezar directo en un paso (por ejemplo, la prueba de la correa)
+  let start = 'inicio';
+  if (startAt && STEPS[startAt]) { start = startAt; path = []; }
+  const current = () => (path.length ? path[path.length - 1][2] : start);
 
   function loadMyCase() {
     path = [];
@@ -82,7 +85,7 @@ export function mount(el, gid = 'noarranca') {
       <div class="card small">Empieza por lo más barato y fácil. En cada paso te digo qué revisar y cómo, y al final qué hacer.${G.intro ? ' ' + G.intro : ''}</div>
       <div class="row">
         ${G.example ? `<button class="btn ${path.length ? '' : 'primary'}" id="myCase">▶️ ${G.example.n}</button>` : ''}
-        ${path.length ? '<button class="btn small" id="restart">↺ Empezar de cero</button>' : ''}
+        ${path.length || start !== 'inicio' ? '<button class="btn small" id="restart">↺ Empezar de cero</button>' : ''}
       </div>
       <div style="height:8px;background:#0c0f12;border-radius:4px;overflow:hidden;margin:.5rem 0"><div style="height:100%;width:${pct}%;background:${isRes ? '#3fbf7f' : '#4b9dff'}"></div></div>
       ${done ? `<details ${path.length <= 4 ? 'open' : ''}><summary>Lo que ya revisaste (${path.length})</summary><ol class="list-plain small">${done}</ol></details>` : ''}
@@ -99,7 +102,7 @@ export function mount(el, gid = 'noarranca') {
       out.innerHTML = `<img src="${URL.createObjectURL(f)}" alt="Tu foto" style="width:100%;max-width:460px;border-radius:10px;display:block">`;
     });
     el.querySelectorAll('[data-back]').forEach((b) => b.onclick = () => { path = path.slice(0, +b.dataset.back); save(); render(true); });
-    const r = el.querySelector('#restart'); if (r) r.onclick = () => { path = []; save(); render(true); };
+    const r = el.querySelector('#restart'); if (r) r.onclick = () => { path = []; start = 'inicio'; save(); render(true); };
     const mc = el.querySelector('#myCase'); if (mc) mc.onclick = () => loadMyCase();
     if (scroll) { const c = el.querySelector('#cur'); if (c && c.scrollIntoView) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   }
