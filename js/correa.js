@@ -1,6 +1,6 @@
 // Correa dentada (distribución) del Fire Evo 1.4: dónde está, cuándo cambiarla y videos del cambio.
-import { beltStates } from './figs.js?v=202612230425';
-import { isFull, carName } from './modelo.js?v=202612230425';
+import { beltStates } from './figs.js?v=202612230428';
+import { isFull, carName } from './modelo.js?v=202612230428';
 
 const KEY = 'uno-correa-v1';
 const enc = encodeURIComponent;
