@@ -38,7 +38,7 @@ const TESTS = [
   { id: 't8', who: 'Taller', t: 'Medir presión de gasolina con manómetro en la manguera que llega al riel', d: 'Valor orientativo 3,5–4,2 bar (medido en otro auto con el mismo motor, no es el dato oficial de tu versión). Cerca de cero al dar contacto es falla segura.', ok: 'Presión normal', bad: 'Baja o nula', eff: { ok: { gas: -9 }, bad: { gas: 12 } }, gauge: true },
   { id: 't9', who: 'Taller', t: 'Bajar la bomba, mirar el colador y si hay goma en el tanque; cambiar el filtro de gasolina', d: 'Si hay goma: limpiar el tanque y cambiar bomba y filtro.', ok: 'Limpio', bad: 'Con goma', eff: { bad: { gas: 4 } }, link: ['#sim3d?s=combustible', '🧊 Simulación del combustible'] },
   { id: 't10', who: 'Taller', t: 'Limpiar o cambiar inyectores (ultrasonido)', d: 'Hace falta si la goma llegó hasta los inyectores.', ok: 'No hizo falta', bad: 'Estaban sucios', eff: {} },
-  { id: 't11', who: 'Taller', t: 'Medir la compresión de los 4 cilindros', d: 'Solo si la correa se cortó: dice si hay válvulas dobladas.', ok: 'Pareja', bad: 'Baja en algún cilindro', eff: {} },
+  { id: 't11', who: 'Taller', t: 'Con el motor a punto: mirar los pistones con una camarita y hacer prueba de fugas', d: 'Dice si hay válvulas dobladas antes de abrir el motor o aceptar un precio de culata.', ok: 'Pareja', bad: 'Baja en algún cilindro', eff: {} },
 ];
 
 const KEY = 'uno-caso-v1';
@@ -84,7 +84,7 @@ export function mount(el) {
 
     <div class="card">
       <h3>Correa dentada</h3>
-      <p>Si nunca se cambió, es un sospechoso serio: el plazo es cerca de 60.000 km o 5 años. <b>¿Dobla válvulas si se corta?</b> Las fuentes no coinciden <span class="pill warn">sin confirmar</span>; por precaución, no lo hagas girar más.</p>
+      <p>Si nunca se cambió, es un sospechoso serio: el plazo es cerca de 60.000 km o 5 años. <b>¿Dobla válvulas si se corta?</b> Puede doblarlas <span class="pill warn">sin confirmar</span>: las fuentes se contradicen y no hay dato de Fiat. Por precaución, no lo hagas girar más.</p>
       <a class="btn small" href="#correa">🔧 Dónde está, cuándo cambiarla y videos</a>
     </div>
 

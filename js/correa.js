@@ -1,6 +1,6 @@
 // Correa dentada (distribución) del Fire Evo 1.4: dónde está, cuándo cambiarla y videos del cambio.
-import { beltStates } from './figs.js?v=202612230428';
-import { isFull, carName } from './modelo.js?v=202612230428';
+import { beltStates } from './figs.js?v=202612230444';
+import { isFull, carName } from './modelo.js?v=202612230444';
 
 const KEY = 'uno-correa-v1';
 const enc = encodeURIComponent;
@@ -61,7 +61,7 @@ export function mount(el) {
         <li><span class="pill ok">Tú</span> Abre el capó. Parado frente al auto, la correa está <b>a tu izquierda</b>: el costado del motor del lado del pasajero, pegado a la carrocería. Ahí verás una tapa de plástico negro alta y angosta.</li>
         <li><span class="pill">Mecánico</span> Quita esa tapa plástica de la distribución: va sujeta con tornillos o trabas. <span class="pill warn">a confirmar</span> En el 1.4 Evo puede ser necesario soltar antes alguna manguera o el depósito de al lado, y a veces solo se ve la parte de arriba de la correa sin desarmar más.</li>
         <li><span class="pill">Mecánico</span> Con una linterna, mira la correa por fuera y por los dientes. Abajo tienes qué significa cada cosa.</li>
-        <li><span class="pill">Mecánico</span> Si hay dudas de que haya saltado un diente, compara las marcas de puesta a punto del engranaje del árbol de levas y del cigüeñal. <span class="pill warn">a confirmar</span> En el 1.4 Evo (con variador de fase) se usan herramientas para trabar el motor, y el motor se gira a mano con una llave, nunca con el arranque.</li>
+        <li><span class="pill">Mecánico</span> <b>Aunque la correa se vea sana</b>, comprueba el punto del motor con las trabas y revisa el engranaje del cigüeñal: su dientecito de traba se rompe seguido en los motores Fire y deja el motor fuera de punto con la correa entera. En el 1.4 Evo (con variador de fase) el motor se traba con herramientas y se gira a mano con una llave, nunca con el arranque.</li>
         <li><span class="pill">Mecánico</span> Vuelve a poner la tapa antes de mover el auto.</li>
       </ol>
       ${beltStates()}
@@ -73,7 +73,7 @@ export function mount(el) {
         <li><b>Grietas, bordes deshilachados o superficie brillante y dura:</b> está gastada. Se cambia pronto.</li>
         <li><b>Aceite o refrigerante encima:</b> hay una fuga. Se arregla la fuga y se cambia la correa.</li>
         <li><b>Tensor que suena o tiene juego:</b> se cambia junto con la correa.</li>
-        <li><b>Entera, tensa y con los dientes parejos:</b> la correa no es lo que impide arrancar. Si nunca se cambió, igual conviene cambiarla; para buscar la falla sigue la guía “No arranca” en la parte de gasolina y chispa.</li>
+        <li><b>Entera, tensa y con los dientes parejos:</b> no está cortada, pero eso no descarta que el motor esté fuera de punto. Primero el punto y el engranaje del cigüeñal; si están bien, la falla es otra (sigue la guía “No arranca” con la gasolina y la chispa). Si nunca se cambió, igual conviene cambiarla.</li>
       </ul>
       <p class="small muted">La prueba casera por la tapa del aceite pide dar arranque: úsala solo si la correa está dentro del plazo.</p>
       <a class="btn small" href="#falla?s=noarranca&p=correa">🔑 Seguir con la guía “No arranca”</a>
@@ -84,7 +84,7 @@ export function mount(el) {
       <ul class="small" style="margin-top:0">
         <li>Pide el <b>kit completo</b>: correa y tensor. Pregunta si conviene cambiar también la bomba de agua.</li>
         <li>En el 1.4 Evo hay que trabar el motor con herramientas especiales (tiene variador de fase). Mejor en un taller que conozca el motor Fire Evo.</li>
-        <li>Si se cortó andando, que midan la compresión antes de poner la correa nueva, por si se dañaron válvulas.</li>
+        <li><b>¿Dobló válvulas?</b> Puede doblar válvulas, pero no está confirmado para el 1.4 Fire Evo: las fuentes se contradicen y no hay dato de Fiat. Antes de abrir el motor o aceptar un precio de culata: con el motor ya a punto, que mire los pistones con una camarita por los agujeros de las bujías y haga una prueba de fugas en cada cilindro. Si el aire no se escapa, basta el kit de correa.</li>
         <li><b>Referencia de Brasil (2026):</b> kit R$ 200–350 más R$ 150–300 de mano de obra. No hay precios bolivianos publicados.</li>
       </ul>
       <p class="small"><b>Videos del cambio</b> (se abren en YouTube; hay más en portugués de Brasil):</p>
