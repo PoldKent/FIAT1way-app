@@ -1,5 +1,5 @@
 // Guarda la app para usarla sin conexión.
-const CACHE = 'uno-way-202612230453';
+const CACHE = 'uno-way-202612230455';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css',
   'js/app.js', 'js/data.js', 'js/icons.js', 'js/camera.js', 'js/sound.js', 'js/sound-dsp.js', 'js/sim3d.js', 'js/manual.js', 'js/sim-helpers.js', 'js/scenes-car.js', 'js/cluster.js', 'js/obd-core.js', 'js/obd.js', 'js/caso.js', 'js/asistente.js', 'js/figs.js', 'js/version.js', 'js/guias.js', 'js/modelo.js', 'js/correa.js', 'js/correas.js', 'js/buscar.js',

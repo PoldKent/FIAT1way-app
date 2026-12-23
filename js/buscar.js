@@ -1,7 +1,7 @@
 // Buscador del inicio: palabras de todos los días → guía o pantalla que corresponde.
-import { GUIDES } from './guias.js?v=202612230453';
-import { LIGHTS } from './data.js?v=202612230453';
-import { TOPIC_INDEX } from './manual.js?v=202612230453';
+import { GUIDES } from './guias.js?v=202612230455';
+import { LIGHTS } from './data.js?v=202612230455';
+import { TOPIC_INDEX } from './manual.js?v=202612230455';
 
 export const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9ñ ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -74,7 +74,7 @@ function tokScore(w, toks) {
   for (const t of toks) {
     if (t === w) return 3;
     if (w.length >= 3 && t.startsWith(w)) best = Math.max(best, 2.2);
-    else if (w.length >= 4 && (lev(w, t) <= (w.length >= 7 ? 2 : 1))) best = Math.max(best, 1.6);
+    else if (w.length >= 4 && t[0] === w[0] && (lev(w, t) <= (w.length >= 7 ? 2 : 1))) best = Math.max(best, 1.6); // misma primera letra, para no confundir rueda con queda
   }
   return best;
 }

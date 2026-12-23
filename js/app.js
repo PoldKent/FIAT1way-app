@@ -1,12 +1,12 @@
-import { SOURCES, SPECS, VERSION_NOTE, MAINTENANCE, COMMON_FAILURES, FUSES, LIGHTS, FUEL_BOLIVIA } from './data.js?v=202612230453';
-import { ICONS, COLOR_LABEL, CAR_SVG, FUEL_SVG } from './icons.js?v=202612230453';
-import { MANUAL_LIGHTS } from './manual.js?v=202612230453';
-import { mountCluster } from './cluster.js?v=202612230453';
-import { VERSION } from './version.js?v=202612230453';
-import { bindSearch } from './buscar.js?v=202612230453';
-import { GUIDES } from './guias.js?v=202612230453';
-import { getCar, carName, isFull, dataBanner, selectorHTML, bindSelector } from './modelo.js?v=202612230453';
-import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay } from './figs.js?v=202612230453';
+import { SOURCES, SPECS, VERSION_NOTE, MAINTENANCE, COMMON_FAILURES, FUSES, LIGHTS, FUEL_BOLIVIA } from './data.js?v=202612230455';
+import { ICONS, COLOR_LABEL, CAR_SVG, FUEL_SVG } from './icons.js?v=202612230455';
+import { MANUAL_LIGHTS } from './manual.js?v=202612230455';
+import { mountCluster } from './cluster.js?v=202612230455';
+import { VERSION } from './version.js?v=202612230455';
+import { bindSearch } from './buscar.js?v=202612230455';
+import { GUIDES } from './guias.js?v=202612230455';
+import { getCar, carName, isFull, dataBanner, selectorHTML, bindSelector } from './modelo.js?v=202612230455';
+import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay } from './figs.js?v=202612230455';
 
 const $ = (s, r = document) => r.querySelector(s);
 const view = $('#view');
@@ -209,7 +209,7 @@ view.addEventListener('click', async (ev) => {
   v3d = { box, link: a, stop: null };
   const mine = v3d;
   try {
-    const m = await import('./sim3d.js?v=202612230453');
+    const m = await import('./sim3d.js?v=202612230455');
     if (v3d !== mine) return;
     mine.stop = m.mount(box, { embed: true, scene: q.get('s') || 'auto', hot: q.get('h') });
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -230,16 +230,16 @@ async function route() {
   window.scrollTo(0, 0);
   view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
   try {
-    if (id === 'noarranca' || id === 'falla') { view.innerHTML = '<p class="muted">Cargando…</p>'; const g = id === 'falla' ? new URLSearchParams(location.hash.split('?')[1] || '').get('s') : 'noarranca'; const qs = new URLSearchParams(location.hash.split('?')[1] || ''); cleanup = (await import('./asistente.js?v=202612230453')).mount(view, g || 'noarranca', qs.get('p')); }
+    if (id === 'noarranca' || id === 'falla') { view.innerHTML = '<p class="muted">Cargando…</p>'; const g = id === 'falla' ? new URLSearchParams(location.hash.split('?')[1] || '').get('s') : 'noarranca'; const qs = new URLSearchParams(location.hash.split('?')[1] || ''); cleanup = (await import('./asistente.js?v=202612230455')).mount(view, g || 'noarranca', qs.get('p')); }
     else if (id === 'bitacora') renderLog();
-    else if (id === 'correa') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./correa.js?v=202612230453')).mount(view); }
-    else if (id === 'correas') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./correas.js?v=202612230453')).mount(view); }
-    else if (id === 'manual') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./manual.js?v=202612230453')).mount(view); if (!isFull()) view.insertAdjacentHTML('afterbegin', dataBanner()); }
-    else if (id === 'caso') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./caso.js?v=202612230453')).mount(view); }
-    else if (id === 'obd') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./obd.js?v=202612230453')).mount(view); }
-    else if (id === 'camara') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./camera.js?v=202612230453')).mount(view); }
-    else if (id === 'sonido') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./sound.js?v=202612230453')).mount(view); }
-    else if (id === 'sim3d') { view.innerHTML = '<p class="muted">Cargando el motor 3D…</p>'; cleanup = (await import('./sim3d.js?v=202612230453')).mount(view); }
+    else if (id === 'correa') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./correa.js?v=202612230455')).mount(view); }
+    else if (id === 'correas') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./correas.js?v=202612230455')).mount(view); }
+    else if (id === 'manual') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./manual.js?v=202612230455')).mount(view); if (!isFull()) view.insertAdjacentHTML('afterbegin', dataBanner()); }
+    else if (id === 'caso') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./caso.js?v=202612230455')).mount(view); }
+    else if (id === 'obd') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./obd.js?v=202612230455')).mount(view); }
+    else if (id === 'camara') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./camera.js?v=202612230455')).mount(view); }
+    else if (id === 'sonido') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./sound.js?v=202612230455')).mount(view); }
+    else if (id === 'sim3d') { view.innerHTML = '<p class="muted">Cargando el motor 3D…</p>'; cleanup = (await import('./sim3d.js?v=202612230455')).mount(view); }
     else {
       view.innerHTML = (pages[id] || pages.inicio)();
       if (['ficha', 'mantenimiento', 'fusibles', 'fallas'].includes(id) && !isFull()) view.insertAdjacentHTML('afterbegin', dataBanner());

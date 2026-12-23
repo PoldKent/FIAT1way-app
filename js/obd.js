@@ -1,5 +1,5 @@
 // Lector OBD2 por Bluetooth (Web Bluetooth + adaptador ELM327 Bluetooth LE) con modo demostración.
-import { ELM, PIDS, describeDTC, mockTransport } from './obd-core.js?v=202612230453';
+import { ELM, PIDS, describeDTC, mockTransport } from './obd-core.js?v=202612230455';
 
 // Servicios que usan los adaptadores ELM327 Bluetooth LE más comunes.
 const SERVICES = [0xfff0, 0xffe0, 0x18f0, 'e7810a71-73ae-499d-8c15-faa9aef0c3f2', '0000fff0-0000-1000-8000-00805f9b34fb'];
