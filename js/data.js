@@ -14,6 +14,7 @@ export const SOURCES = {
   S10: { t: 'Opinautos: qué aceite lleva el Uno (tabla por año)', u: 'https://www.opinautos.com/fiat/uno/guias/lubricacion' },
   S11: { t: 'Los Tiempos: cómo acceder al seguro por gasolina desestabilizada (11 feb. 2026)', u: 'https://www.lostiempos.com/actualidad/economia/20260211/conozca-como-acceder-al-seguro-que-se-brindara-gasolina-desestabilizada' },
   M1: { t: 'Manual de uso y mantenimiento Fiat Uno 1.4 / Way 1.4, impreso VII/2012 (el que compartiste)', u: null },
+  S14: { t: 'Oficina Brasil: Fire Evo fuera de sincronismo, engranaje del cigüeñal corrido', u: 'https://oficinabrasil.com.br/noticia/consultor-ob/motor-fiat-fire-evo-com-apenas-16-000-km-sem-desempenho-provocado-por-falha-no-sincronismo' },
   S13: { t: 'Manual de taller del Fiat Uno europeo 1983–1995 (avtotema.org, que compartiste). Es otro auto: se usaron solo consejos generales', u: 'https://avtotema.org/es/fiat-uno/' },
   R1: { t: 'Informe sobre tu falla preparado en el chat (dic. 2026): talleres brasileños del motor Fire Evo, foros de dueños y prensa boliviana', u: null },
   M2: { t: 'Manual de uso y mantenimiento Fiat Uno 1.4 / Way 1.4, impreso IV/2011 (el que compartiste)', u: null },
@@ -102,6 +103,7 @@ export const COMMON_FAILURES = [
   { t: 'Bomba que suena pero no empuja', sint: 'Con el colador del tanque tapado por goma o la turbina gastada, la bomba zumba y no da presión: gira y no arranca, sin olor a gasolina', s: ['R1', 'S7'] },
   { t: 'Relé principal', sint: 'Un relé malo explicó casos de “gira y no arranca” en foros de dueños; es barato de revisar', s: ['R1'] },
   { t: 'Correa dentada sin cambiar', sint: 'Pasados unos 60.000 km o 5 años puede cortarse: se apaga de golpe y gira más liviano. No lo remolques para arrancarlo', s: ['R1', 'S5'] },
+  { t: 'Engranaje del cigüeñal con la traba rota', sint: 'El dientecito que traba el engranaje de la correa se rompe y el motor queda fuera de punto aunque la correa esté entera: pierde fuerza o no arranca', s: ['S14'] },
 ];
 
 // Fusibles según el manual 2010 (Opinautos). Pueden cambiar en tu 2020.
