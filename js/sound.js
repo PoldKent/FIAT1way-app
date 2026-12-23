@@ -1,4 +1,4 @@
-import { analyzeIdle, analyzeCrank, analyzePump, analyzeNoise, synth, EXAMPLES } from './sound-dsp.js?v=202612230408';
+import { analyzeIdle, analyzeCrank, analyzePump, analyzeNoise, synth, EXAMPLES } from './sound-dsp.js?v=202612230409';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
