@@ -1,6 +1,6 @@
 // Guías por síntoma para cualquier Fiat a nafta. Cada guía: pasos (pregunta, cómo verificar, respuestas) y soluciones.
 // Orden de lo más barato y fácil a lo más caro. Escrito con palabras propias (manuales M1/M2, informe R1, conocimiento general de mecánica).
-import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay, beltStates, camView } from './figs.js?v=202612230421';
+import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay, beltStates, camView } from './figs.js?v=202612230425';
 const FUSE_FIG = () => `<h4 style="margin:.6rem 0 .2rem">Dónde está la caja</h4>${engineBay('fusibles')}<h4 style="margin:.6rem 0 .2rem">Qué fusibles mirar</h4>${fuseBoxMap()}<p class="small">La tapa de la caja tiene dibujado el número de cada lugar: guíate por eso, porque el esquema es aproximado. En el Uno Way 1.4 Evo: <b>F21</b> es azul de 15 A (bomba de gasolina), <b>F22</b> es amarillo de 20 A (inyectores y bobina) y <b>F18</b> es rojo de 10 A (módulo del motor). En otros Fiat los números cambian: busca en la tapa el dibujo de la bomba, la bobina o “injection”.</p><h4 style="margin:.6rem 0 .2rem">Cómo saber si está quemado</h4>${fuseGoodBad()}<p class="small">El color dice los amperios. Si cambias uno, pon otro del mismo color.</p>${fuseColors()}<p class="small muted">Otra forma, sin sacarlos: cada fusible tiene dos puntitos de metal arriba. Con una lámpara de prueba y el contacto dado, si prende en los dos puntitos el fusible está bien.</p>`;
 
 const NA_STEPS = {
@@ -396,14 +396,13 @@ const RU_STEPS = {
     t: '¿Cuándo se escucha el ruido?',
     how: ['Puedes grabarlo con la herramienta de sonido para mostrarlo en el taller.'],
     need: 'Nada', time: '2 minutos',
-    a: [['Chirrido al arrancar en frío o al girar el volante', 'R_correa_acc'], ['Al frenar', 'R_pastillas'], ['Golpes en baches o lomos', 'R_suspension'], ['Clac-clac al girar con el volante a fondo', 'R_homocinetica'], ['Golpeteo del motor que sube con las revoluciones', 'R_motor_ruido']],
+    a: [['Chirrido al arrancar en frío o al girar el volante', 'R_correa_acc'], ['Al frenar', 'R_pastillas'], ['Golpes o ruido en una rueda', 'G_ruedas'], ['Clac-clac al girar con el volante a fondo', 'R_homocinetica'], ['Golpeteo del motor que sube con las revoluciones', 'R_motor_ruido']],
     links: [['#sonido', '🎙️ Grabar el ruido']],
   },
 };
 const RU_RESULTS = {
-  R_correa_acc: { t: 'Correa de accesorios floja o gastada', lvl: 'Barato', why: 'La correa que mueve el alternador y la dirección patina y chirría.', do: ['Que revisen su tensión y desgaste.', 'Si tiene grietas, se cambia.'], cost: 'Una correa de accesorios es barata.', q: { img: 'correia do alternador gasta', vid: 'barulho correia do alternador chiando' }, links: [['#sonido', '🎙️ Analizar el sonido']] },
+  R_correa_acc: { t: 'Correa de accesorios floja o gastada', lvl: 'Barato', why: 'La correa que mueve el alternador y la dirección patina y chirría.', do: ['Que revisen su tensión y desgaste.', 'Si tiene grietas, se cambia.'], cost: 'Una correa de accesorios es barata.', q: { img: 'correia do alternador gasta', vid: 'barulho correia do alternador chiando' }, links: [['#sonido', '🎙️ Analizar el sonido']] , links: [['#correas', '🛞 Correas del motor']] },
   R_pastillas: { t: 'Pastillas de freno gastadas', lvl: 'Revisar pronto', why: 'Muchas pastillas traen un testigo que chilla cuando quedan finas.', do: ['Que midan las pastillas y los discos.', 'No esperes al ruido metálico: ahí ya rayan el disco.'], cost: 'Las pastillas son baratas; los discos cuestan más.', links: [] },
-  R_suspension: { t: 'Suspensión: bieletas, bujes o amortiguadores', lvl: 'Revisar', why: 'Los golpes en baches suelen venir de piezas de goma gastadas o amortiguadores vencidos.', do: ['Que revisen bieletas, bujes, rótulas y amortiguadores.'], cost: 'Las bieletas suelen ser baratas.', q: { img: 'bieleta suspensão dianteira Fiat', vid: 'barulho suspensão dianteira buraco Fiat' }, links: [] },
   R_homocinetica: { t: 'Junta homocinética', lvl: 'Revisar pronto', why: 'Un clac-clac al girar con el volante a fondo suele ser la junta homocinética, muchas veces por una goma protectora rota.', do: ['Mira si la goma (fuelle) de la rueda delantera está rota y con grasa salpicada.', 'Que cambien la junta o el fuelle.'], cost: 'El fuelle es barato si se cambia a tiempo.', links: [] },
   R_motor_ruido: { t: 'Ruido interno del motor', lvl: 'Taller ya', bad: true, why: 'Un golpeteo que sigue las revoluciones puede ser falta de aceite, válvulas o algo interno.', do: ['Mide el aceite ahora.', 'No exijas el motor hasta que lo revisen.', 'Graba el sonido para mostrarlo.'], cost: 'Depende de la causa.', links: [['#manual', '📘 Cómo medir el aceite'], ['#sonido', '🎙️ Grabar']] },
 };
@@ -463,6 +462,73 @@ const HU_RESULTS = {
   R_rica: { t: 'Mezcla rica: sobra gasolina', lvl: 'Revisar', why: 'Humo negro es gasolina sin quemar: filtro de aire sucio, inyector que gotea o un sensor que informa mal.', do: ['Revisa el filtro de aire.', 'Lee los códigos (P0172 es mezcla rica).', 'Que revisen inyectores.'], cost: 'El filtro de aire es barato.', links: [['#obd', '🔌 Lector OBD2']] },
 };
 
+// ---------------- Ruidos en las ruedas ----------------
+const RW_SAFE = 'Si sospechas de una rótula o de la dirección, no uses el auto hasta que lo revise un mecánico. Una rótula que se suelta puede dejar la rueda sin control.';
+const RW_STEPS = {
+  inicio: {
+    t: '¿Cuándo suena la rueda?',
+    why: 'El momento en que suena dice mucho de qué pieza es. Graba el ruido para mostrárselo al mecánico, pero el micrófono solo orienta: nunca confirma que una rueda esté bien.',
+    how: ['Piensa en cuándo aparece: al pasar baches, al girar, al frenar o según la velocidad.', 'Para grabar: con el auto quieto, o que grabe otra persona mientras tú manejas despacio en un lugar seguro. Nunca grabes mientras manejas.'],
+    need: 'Nada', time: '2 minutos',
+    a: [['En baches, lomos o calles de piedra', 'baches'], ['Al girar el volante', 'girar'], ['Zumbido que crece con la velocidad', 'velocidad'], ['Al frenar', 'G_frenos']],
+    links: [['#sonido', '🎙️ Grabar el ruido']],
+  },
+  baches: {
+    t: 'En los baches, ¿cómo suena?',
+    stop: RW_SAFE,
+    how: ['Con el auto quieto, motor apagado y freno de mano, que otra persona mueva el volante de lado a lado, rápido y corto.', 'Tú escucha agachado cerca de cada rueda delantera. Puedes grabar con el celular apoyado en el piso, cerca de la rueda.', 'También puedes empujar con fuerza el auto hacia abajo en cada esquina y soltar.'],
+    need: 'Otra persona', time: '10 minutos', care: 'No metas las manos entre la rueda y la carrocería mientras otra persona mueve el volante.',
+    a: [['“Toc toc” metálico en una rueda de adelante', 'R_rotula'], ['Crujido o chillido de goma', 'R_bujes'], ['Golpe seco y el auto rebota varias veces', 'R_amortiguador']],
+    links: [['#sim3d?s=auto&h=frenos', '🧊 Ver la rueda en 3D'], ['#sonido', '🎙️ Grabar el ruido']],
+  },
+  girar: {
+    t: 'Al girar, ¿cómo y dónde suena?',
+    how: ['Primero con el auto quieto y el motor encendido: gira el volante de un lado al otro.', 'Después, solo si no suena nada quieto, en un lugar amplio y despacio: da una vuelta cerrada con el volante a fondo, a cada lado. Que grabe otra persona.'],
+    need: 'Lugar amplio y otra persona', time: '10 minutos',
+    a: [['Chillido al girar el volante a fondo, con el auto quieto', 'R_correa_dir'], ['Toc o crujido al mover el volante quieto', 'R_rotula'], ['Clac-clac al girar andando, con el volante a fondo', 'R_homocinetica2']],
+  },
+  velocidad: {
+    t: 'El zumbido, ¿cambia al doblar?',
+    how: ['En una calle tranquila, a velocidad constante, que la otra persona escuche si el zumbido sube o baja al doblar a la izquierda y a la derecha.', 'Si sube al doblar hacia un lado, suele ser el rodamiento de la rueda del lado contrario.'],
+    need: 'Otra persona', time: '10 minutos',
+    a: [['Sí, sube o baja al doblar', 'R_rodamiento'], ['No cambia; vibra el volante a cierta velocidad', 'R_balanceo'], ['No cambia y no vibra', 'R_neumaticos']],
+  },
+};
+const RW_RESULTS = {
+  R_rotula: { t: 'Rótula o terminal de dirección flojo', lvl: 'No uses el auto', bad: true, stop: RW_SAFE,
+    why: 'Un “toc toc” metálico en una rueda de adelante, en baches o al mover el volante, es la señal típica de una rótula o un terminal de dirección con juego.',
+    do: ['No uses el auto. Si tienes que moverlo, que sea despacio y solo hasta el taller más cerca, o en grúa.', 'Que el mecánico levante el auto y mueva la rueda con las manos para ver el juego de rótulas y terminales.', 'Si cambian una rótula o un terminal, después hace falta alinear.'],
+    cost: 'Pide cotización de la pieza y de la alineación.', links: [['#sonido', '🎙️ Grabar el ruido para el mecánico']] },
+  R_bujes: { t: 'Bujes o bieletas de la suspensión', lvl: 'Revisar pronto',
+    why: 'Los crujidos y chillidos de goma en baches suelen venir de bujes o bieletas gastados.',
+    do: ['Que el mecánico revise bujes, bieletas y también rótulas, porque el sonido no alcanza para descartarlas.', 'Mientras tanto, maneja con calma en calles malas.'],
+    cost: 'Las bieletas y los bujes suelen ser de los arreglos de suspensión más baratos.' },
+  R_amortiguador: { t: 'Amortiguadores gastados', lvl: 'Revisar pronto',
+    why: 'Si el auto rebota varias veces después de un bache, los amortiguadores ya no frenan el movimiento.',
+    do: ['Que el mecánico revise amortiguadores, sus topes y bases.', 'Se cambian de a pares (los dos de adelante o los dos de atrás).'],
+    cost: 'Pide cotización por el par.' },
+  R_correa_dir: { t: 'Correa de la dirección floja o gastada', lvl: 'Barato',
+    why: 'Un chillido al girar el volante a fondo suele ser la correa de la bomba de dirección que patina.',
+    do: ['Que revisen la tensión y el estado de la correa de la dirección.', 'Si el volante se pone duro de golpe, la correa se soltó o se cortó: maneja despacio hasta el taller.'],
+    cost: 'Una correa de accesorios cuesta poco.', links: [['#correas', '🛞 Correas del motor']] },
+  R_homocinetica2: { t: 'Junta homocinética', lvl: 'Revisar pronto',
+    why: 'Un clac-clac al girar con el volante a fondo suele ser la junta homocinética, muchas veces porque se rompió la goma que la protege.',
+    do: ['Mira detrás de la rueda delantera si la goma con forma de acordeón está rota o tiene grasa alrededor.', 'Que la revisen pronto: si se rompe del todo, el auto deja de avanzar.'],
+    cost: 'Si solo está rota la goma y se cambia a tiempo, es mucho más barato que la junta.' },
+  R_rodamiento: { t: 'Rodamiento de rueda', lvl: 'Revisar pronto',
+    why: 'Un zumbido que crece con la velocidad y cambia al doblar suele ser un rodamiento de rueda gastado.',
+    do: ['Que el mecánico levante el auto, gire cada rueda con la mano y busque ruido o juego.', 'Si el zumbido es fuerte o la rueda se calienta mucho, no hagas viajes largos hasta cambiarlo.'],
+    cost: 'Pide cotización del rodamiento y la mano de obra.' },
+  R_balanceo: { t: 'Balanceo o neumático deformado', lvl: 'Barato',
+    why: 'Si el volante vibra solo a cierta velocidad, lo más común es que las ruedas necesiten balanceo, o que un neumático tenga un bulto.',
+    do: ['Mira si algún neumático tiene un bulto o desgaste raro.', 'Pide balanceo y revisión de alineación.'],
+    cost: 'El balanceo es barato.' },
+  R_neumaticos: { t: 'Ruido de los neumáticos', lvl: 'Revisar',
+    why: 'Algunos neumáticos gastados de forma despareja zumban al rodar, sin que haya una pieza rota.',
+    do: ['Mira el desgaste de cada neumático y la presión.', 'Si el ruido sigue o aparece otro, que el mecánico revise rodamientos y suspensión: el sonido solo no alcanza para descartarlos.'],
+    cost: 'Revisar presión y desgaste no cuesta nada.' },
+};
+
 export const GUIDES = {
   noarranca: { t: 'No arranca', icon: '🔑', sub: 'Gira y no arranca, o no gira', steps: NA_STEPS, results: NA_RESULTS, example: MY_CASE_NA(),
     intro: 'Mientras no descartes la correa dentada, <b>no lo remolques en cambio para hacerlo arrancar</b>. Si la luz roja de aceite se prendió mientras andaba, antes de apagarse, no des arranque y revisa el nivel. Si se prendió justo al apagarse, es normal.' },
@@ -470,6 +536,7 @@ export const GUIDES = {
   luz: { t: 'Luz encendida', icon: '🚨', sub: 'Motor, aceite, batería, freno', steps: LU_STEPS, results: LU_RESULTS },
   calor: { t: 'Se calienta', icon: '🌡️', sub: 'Temperatura alta', steps: CA_STEPS, results: CA_RESULTS, intro: 'Si la aguja o las barras llegan al rojo, detente, apaga el motor y deja que se enfríe. <b>No abras el depósito en caliente.</b>' },
   ruidos: { t: 'Ruidos', icon: '🔊', sub: 'Chirridos, golpes, clac-clac', steps: RU_STEPS, results: RU_RESULTS },
+  ruedas: { t: 'Ruido en una rueda', icon: '🛞', sub: 'Toc-toc, crujidos, zumbido', steps: RW_STEPS, results: RW_RESULTS, intro: 'El micrófono orienta, pero no confirma: <b>nunca des una rueda por buena solo por cómo suena</b>. Graba con el auto quieto o que grabe otra persona; nunca quien maneja.' },
   frenos: { t: 'Frenos', icon: '🛑', sub: 'Pedal, ruidos, vibración', steps: FR_STEPS, results: FR_RESULTS },
   electrico: { t: 'Eléctrico', icon: '🔋', sub: 'Batería, luces, fusibles', steps: EL_STEPS, results: EL_RESULTS },
   humo: { t: 'Humo', icon: '💨', sub: 'Blanco, azul o negro', steps: HU_STEPS, results: HU_RESULTS },

@@ -1,6 +1,6 @@
 // Correa dentada (distribución) del Fire Evo 1.4: dónde está, cuándo cambiarla y videos del cambio.
-import { beltStates } from './figs.js?v=202612230421';
-import { isFull, carName } from './modelo.js?v=202612230421';
+import { beltStates } from './figs.js?v=202612230425';
+import { isFull, carName } from './modelo.js?v=202612230425';
 
 const KEY = 'uno-correa-v1';
 const enc = encodeURIComponent;
@@ -33,7 +33,7 @@ export function mount(el) {
     <div class="card">
       <p style="margin-top:0">Es la correa que sincroniza el motor por dentro. <b>Casi nunca avisa antes de cortarse</b>: el auto se apaga de golpe y después gira pero no arranca. Por eso se cambia por kilómetros o por años, aunque se vea bien.</p>
       ${twoBelts()}
-      <p class="small">Las correas finas que se ven adelante del motor son las de accesorios. Que estén nuevas no dice nada de la dentada.</p>
+      <p class="small">Las correas finas que se ven adelante del motor son las de accesorios. Que estén nuevas no dice nada de la dentada. <a href="#correas">Ver las 3 correas</a></p>
     </div>
 
     <h2>Dónde está</h2>

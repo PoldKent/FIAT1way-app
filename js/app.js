@@ -1,11 +1,11 @@
-import { SOURCES, SPECS, VERSION_NOTE, MAINTENANCE, COMMON_FAILURES, FUSES, LIGHTS, FUEL_BOLIVIA } from './data.js?v=202612230421';
-import { ICONS, COLOR_LABEL, CAR_SVG, FUEL_SVG } from './icons.js?v=202612230421';
-import { MANUAL_LIGHTS } from './manual.js?v=202612230421';
-import { mountCluster } from './cluster.js?v=202612230421';
-import { VERSION } from './version.js?v=202612230421';
-import { GUIDES } from './guias.js?v=202612230421';
-import { getCar, carName, isFull, dataBanner, selectorHTML, bindSelector } from './modelo.js?v=202612230421';
-import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay } from './figs.js?v=202612230421';
+import { SOURCES, SPECS, VERSION_NOTE, MAINTENANCE, COMMON_FAILURES, FUSES, LIGHTS, FUEL_BOLIVIA } from './data.js?v=202612230425';
+import { ICONS, COLOR_LABEL, CAR_SVG, FUEL_SVG } from './icons.js?v=202612230425';
+import { MANUAL_LIGHTS } from './manual.js?v=202612230425';
+import { mountCluster } from './cluster.js?v=202612230425';
+import { VERSION } from './version.js?v=202612230425';
+import { GUIDES } from './guias.js?v=202612230425';
+import { getCar, carName, isFull, dataBanner, selectorHTML, bindSelector } from './modelo.js?v=202612230425';
+import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay } from './figs.js?v=202612230425';
 
 const $ = (s, r = document) => r.querySelector(s);
 const view = $('#view');
@@ -42,6 +42,7 @@ const pages = {
       <h2 id="datosH">Datos ${full ? 'de tu Uno Way' : 'del Uno Way 2020 (referencia)'}</h2>
       <div class="list">
         <a class="li" href="#correa"><b>🔧</b><span>Correa dentada: dónde está y cuándo cambiarla</span></a>
+        <a class="li" href="#correas"><b>🛞</b><span>Las 3 correas: cuál toca cambiar</span></a>
         <a class="li" href="#manual"><b>📘</b><span>Manual en fácil</span></a>
         <a class="li" href="#ficha"><b>📋</b><span>Ficha técnica</span></a>
         <a class="li" href="#mantenimiento"><b>🛠️</b><span>Mantenimiento</span></a>
@@ -82,7 +83,7 @@ const pages = {
       <h1>Mantenimiento</h1>
       <p class="muted">Intervalos del manual del Uno 2011–2012 (su plan es el de Argentina) y de talleres. Para ver qué toca en cada kilometraje, usa el plan interactivo del <a href="#manual">Manual</a>. Confirma con tu taller para tu 2020.</p>
       ${MAINTENANCE.map((m) => `<div class="card"><h3 style="margin-top:0">${esc(m.item)}</h3><p><b>${esc(m.cada)}</b></p>${m.nota ? `<div class="note">${esc(m.nota)}</div>` : ''}${src(m.s)}</div>`).join('')}
-      <a class="btn" href="#correa">🔧 Correa dentada: ¿te toca cambiarla?</a> <a class="btn" href="#bitacora">📓 Anotar un mantenimiento</a>`;
+      <a class="btn" href="#correa">🔧 Correa dentada: ¿te toca cambiarla?</a> <a class="btn" href="#correas">🛞 Las 3 correas</a> <a class="btn" href="#bitacora">📓 Anotar un mantenimiento</a>`;
   },
 
   fusibles() {
@@ -206,7 +207,7 @@ view.addEventListener('click', async (ev) => {
   v3d = { box, link: a, stop: null };
   const mine = v3d;
   try {
-    const m = await import('./sim3d.js?v=202612230421');
+    const m = await import('./sim3d.js?v=202612230425');
     if (v3d !== mine) return;
     mine.stop = m.mount(box, { embed: true, scene: q.get('s') || 'auto', hot: q.get('h') });
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -218,7 +219,7 @@ async function route() {
   closeV3d();
   if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
   const id = (location.hash || '#inicio').slice(1).split('?')[0];
-  const GROUP = { falla: 'inicio', noarranca: 'inicio', obd: 'herramientas', tablero: 'herramientas', camara: 'herramientas', sonido: 'herramientas', bitacora: 'herramientas', manual: 'mifiat', ficha: 'mifiat', mantenimiento: 'mifiat', fusibles: 'mifiat', fallas: 'mifiat', gasolina: 'mifiat', caso: 'mifiat', fuentes: 'mifiat', correa: 'mifiat' };
+  const GROUP = { falla: 'inicio', noarranca: 'inicio', obd: 'herramientas', tablero: 'herramientas', camara: 'herramientas', sonido: 'herramientas', bitacora: 'herramientas', manual: 'mifiat', ficha: 'mifiat', mantenimiento: 'mifiat', fusibles: 'mifiat', fallas: 'mifiat', gasolina: 'mifiat', caso: 'mifiat', fuentes: 'mifiat', correa: 'mifiat', correas: 'mifiat' };
   document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + (GROUP[id] || id)));
   const root = ROOTS.includes(id);
   document.body.classList.toggle('root', root);
@@ -227,15 +228,16 @@ async function route() {
   window.scrollTo(0, 0);
   view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
   try {
-    if (id === 'noarranca' || id === 'falla') { view.innerHTML = '<p class="muted">Cargando…</p>'; const g = id === 'falla' ? new URLSearchParams(location.hash.split('?')[1] || '').get('s') : 'noarranca'; const qs = new URLSearchParams(location.hash.split('?')[1] || ''); cleanup = (await import('./asistente.js?v=202612230421')).mount(view, g || 'noarranca', qs.get('p')); }
+    if (id === 'noarranca' || id === 'falla') { view.innerHTML = '<p class="muted">Cargando…</p>'; const g = id === 'falla' ? new URLSearchParams(location.hash.split('?')[1] || '').get('s') : 'noarranca'; const qs = new URLSearchParams(location.hash.split('?')[1] || ''); cleanup = (await import('./asistente.js?v=202612230425')).mount(view, g || 'noarranca', qs.get('p')); }
     else if (id === 'bitacora') renderLog();
-    else if (id === 'correa') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./correa.js?v=202612230421')).mount(view); }
-    else if (id === 'manual') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./manual.js?v=202612230421')).mount(view); if (!isFull()) view.insertAdjacentHTML('afterbegin', dataBanner()); }
-    else if (id === 'caso') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./caso.js?v=202612230421')).mount(view); }
-    else if (id === 'obd') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./obd.js?v=202612230421')).mount(view); }
-    else if (id === 'camara') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./camera.js?v=202612230421')).mount(view); }
-    else if (id === 'sonido') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./sound.js?v=202612230421')).mount(view); }
-    else if (id === 'sim3d') { view.innerHTML = '<p class="muted">Cargando el motor 3D…</p>'; cleanup = (await import('./sim3d.js?v=202612230421')).mount(view); }
+    else if (id === 'correa') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./correa.js?v=202612230425')).mount(view); }
+    else if (id === 'correas') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./correas.js?v=202612230425')).mount(view); }
+    else if (id === 'manual') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./manual.js?v=202612230425')).mount(view); if (!isFull()) view.insertAdjacentHTML('afterbegin', dataBanner()); }
+    else if (id === 'caso') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./caso.js?v=202612230425')).mount(view); }
+    else if (id === 'obd') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./obd.js?v=202612230425')).mount(view); }
+    else if (id === 'camara') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./camera.js?v=202612230425')).mount(view); }
+    else if (id === 'sonido') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./sound.js?v=202612230425')).mount(view); }
+    else if (id === 'sim3d') { view.innerHTML = '<p class="muted">Cargando el motor 3D…</p>'; cleanup = (await import('./sim3d.js?v=202612230425')).mount(view); }
     else {
       view.innerHTML = (pages[id] || pages.inicio)();
       if (['ficha', 'mantenimiento', 'fusibles', 'fallas'].includes(id) && !isFull()) view.insertAdjacentHTML('afterbegin', dataBanner());
@@ -262,7 +264,7 @@ async function route() {
   view.focus({ preventScroll: true });
 }
 const ROOTS = ['inicio', 'herramientas', 'mifiat'];
-const TITLES = { inicio: 'Mi Fiat', herramientas: 'Mi Fiat', mifiat: 'Mi Fiat', sim3d: '3D', ficha: 'Ficha técnica', mantenimiento: 'Mantenimiento', fusibles: 'Fusibles', fallas: 'Fallas comunes', gasolina: 'Gasolina en Bolivia', tablero: 'Luces del tablero', fuentes: 'Fuentes', bitacora: 'Bitácora', camara: 'Cámara', sonido: 'Sonido', caso: 'Lo aprendido', manual: 'Manual', obd: 'Lector OBD2', correa: 'Correa dentada' };
+const TITLES = { inicio: 'Mi Fiat', herramientas: 'Mi Fiat', mifiat: 'Mi Fiat', sim3d: '3D', ficha: 'Ficha técnica', mantenimiento: 'Mantenimiento', fusibles: 'Fusibles', fallas: 'Fallas comunes', gasolina: 'Gasolina en Bolivia', tablero: 'Luces del tablero', fuentes: 'Fuentes', bitacora: 'Bitácora', camara: 'Cámara', sonido: 'Sonido', caso: 'Lo aprendido', manual: 'Manual', obd: 'Lector OBD2', correa: 'Correa dentada', correas: 'Correas del motor' };
 // pila propia para que "volver" nunca saque de la app
 const stack = [location.hash || '#inicio'];
 window.addEventListener('hashchange', () => {

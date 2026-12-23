@@ -1,6 +1,6 @@
 // Motor de guías paso a paso: cada guía (por síntoma) está en guias.js.
-import { GUIDES } from './guias.js?v=202612230421';
-import { carName, isFull, isDiesel } from './modelo.js?v=202612230421';
+import { GUIDES } from './guias.js?v=202612230425';
+import { carName, isFull, isDiesel } from './modelo.js?v=202612230425';
 
 const enc = encodeURIComponent;
 function realLinks(q) {
@@ -65,6 +65,7 @@ export function mount(el, gid = 'noarranca', startAt = null) {
     return `<div class="card step" id="cur" style="border-left-color:${r.bad ? '#e8483f' : r.ok ? '#3fbf7f' : '#f2b84b'}">
       <span class="pill ${r.bad ? 'bad' : r.ok ? 'ok' : 'warn'}">${r.lvl}</span>
       <h2 style="margin:.4rem 0">${r.t}</h2>
+      ${r.stop ? `<div class="card alert small" style="margin:.4rem 0"><b>⛔ ${r.stop}</b></div>` : ''}
       <p>${r.why}</p>
       <h4 style="margin:.5rem 0 .2rem">Qué hacer, en este orden</h4>
       <ol>${r.do.map((d) => `<li>${d}</li>`).join('')}</ol>
