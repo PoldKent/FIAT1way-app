@@ -1,6 +1,6 @@
 // Guías por síntoma para cualquier Fiat a nafta. Cada guía: pasos (pregunta, cómo verificar, respuestas) y soluciones.
 // Orden de lo más barato y fácil a lo más caro. Escrito con palabras propias (manuales M1/M2, informe R1, conocimiento general de mecánica).
-import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay, beltStates, camView } from './figs.js?v=202612230407';
+import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay, beltStates, camView } from './figs.js?v=202612230408';
 const FUSE_FIG = () => `<h4 style="margin:.6rem 0 .2rem">Dónde está la caja</h4>${engineBay('fusibles')}<h4 style="margin:.6rem 0 .2rem">Qué fusibles mirar</h4>${fuseBoxMap()}<p class="small">La tapa de la caja tiene dibujado el número de cada lugar: guíate por eso, porque el esquema es aproximado. En el Uno Way 1.4 Evo: <b>F21</b> es azul de 15 A (bomba de gasolina), <b>F22</b> es amarillo de 20 A (inyectores y bobina) y <b>F18</b> es rojo de 10 A (módulo del motor). En otros Fiat los números cambian: busca en la tapa el dibujo de la bomba, la bobina o “injection”.</p><h4 style="margin:.6rem 0 .2rem">Cómo saber si está quemado</h4>${fuseGoodBad()}<p class="small">El color dice los amperios. Si cambias uno, pon otro del mismo color.</p>${fuseColors()}<p class="small muted">Otra forma, sin sacarlos: cada fusible tiene dos puntitos de metal arriba. Con una lámpara de prueba y el contacto dado, si prende en los dos puntitos el fusible está bien.</p>`;
 
 const NA_STEPS = {
@@ -48,23 +48,16 @@ const NA_STEPS = {
     links: [['#fusibles', '⚡ Tabla de fusibles'], ['#sim3d?s=auto&h=fusibles', '🧊 Dónde está la caja']],
   },
   correa: {
-    q: { img: 'Fiat Fire Evo 1.4 tampa de óleo comando de válvulas', vid: 'como saber se a correia dentada rompeu olhando pela tampa do óleo' },
-    cmp: ['Que la tapa tenga el dibujo de una aceitera.', 'Por el agujero: piezas de metal con forma de huevo.', 'Si grabas un video corto, mira si esas piezas cambian de posición.'],
-    t: 'Antes de seguir dando arranque: ¿se mueve el árbol de levas cuando giras el motor?',
-    why: 'Si el auto se apagó andando y la correa dentada se cortó, cada arranque puede dañar más el motor, por eso se revisa primero.', uno: 'En motores con cadena de distribución (algunos Firefly) esta prueba no hace falta: la cadena casi nunca se corta.',
-    how: ['Motor apagado y frío. Quita la tapa por donde se echa el aceite, arriba del motor.', 'Alumbra adentro con la linterna: verás piezas metálicas (levas y balancines).', 'Que otra persona dé un arranque corto de 2 segundos mientras miras por el agujero.', 'Si esas piezas se mueven, la correa trabaja. Si no se mueve nada, la correa está cortada.', 'Puedes apuntar la cámara del celular con el detector de movimiento.'],
-    need: 'Linterna y otra persona', time: '10 minutos', care: 'No metas los dedos ni nada por el agujero. Vuelve a cerrar la tapa.',
+    q: { img: 'correia dentada Fiat Fire Evo 1.4 tampa protetora', vid: 'como verificar correia dentada Fiat Uno Evo 1.4 sem girar o motor' },
+    cmp: ['Correa en su lugar, tensa, con todos los dientes.', 'Sin grietas ni bordes deshilachados.', 'Sin aceite ni refrigerante encima.'],
+    t: '¿La correa dentada ya se cortó? Revísala sin dar más arranque',
+    stop: 'No le des más arranque ni lo remolques en marcha para hacerlo arrancar. Si la correa saltó o se cortó, cada vuelta del motor puede doblar válvulas.',
+    why: 'Si el auto se apagó andando, la correa dentada es la primera sospechosa, sobre todo si nunca se cambió. Hay que descartarla antes de cualquier prueba que haga girar el motor.', uno: 'En motores con cadena de distribución (algunos Firefly) este paso no hace falta: la cadena casi nunca se corta.',
+    how: ['Si la correa nunca se cambió, o pasó de 5 años o 60.000 km, no hagas pruebas que giren el motor.', 'Que un mecánico quite la tapa plástica del costado del motor (lado del pasajero) y mire la correa con el motor quieto.', 'Busca: correa cortada o suelta, fuera de su lugar, o con dientes que faltan.', 'Solo si sabes que la correa está dentro del plazo hay una prueba casera: quitar la tapa del aceite y mirar las levas mientras otra persona da un arranque de un segundo. Si no se mueven, la correa está cortada.'],
+    need: 'Un mecánico (para la prueba casera: linterna y otra persona)', time: '15 a 30 minutos en el taller', care: 'Para la prueba casera no metas los dedos ni nada por el agujero, y vuelve a cerrar la tapa.',
     fig: () => `<h4 style="margin:.6rem 0 .2rem">Dónde está la tapa del aceite</h4>${engineBay('aceite')}<p class="small">Busca la tapa con el dibujo de una aceitera. Suele ser una tapa redonda de color, a un costado de la tapa grande del motor.</p><h4 style="margin:.6rem 0 .2rem">Qué vas a ver por el agujero</h4>${camView()}<p class="small">Adentro hay piezas de metal con forma de huevo (levas) y unas palancas encima (balancines). Si la correa está bien, se mueven mientras el motor gira. Si no se mueve nada, la correa se cortó.</p><h4 style="margin:.6rem 0 .2rem">Cómo es la correa</h4>${beltStates()}<p class="small">Es una correa de goma negra con dientes, que une el cigüeñal con el árbol de levas. Está en el costado derecho del motor (lado del pasajero), tapada por una cubierta de plástico negro, así que no se ve sin desarmar. Por eso se revisa mirando las levas.</p>`,
-    a: [['Se mueve', 'fus22'], ['No se mueve nada', 'R_correa'], ['No pude ver', 'correa2']],
-    links: [['#camara', '📷 Detector de movimiento'], ['#sim3d?s=motor', '🧊 Simulación: correa cortada'], ['#correa', '🔧 Todo sobre la correa']],
-  },
-  correa2: {
-    q: { img: '', vid: 'som de motor girando sem compressão correia rompida' },
-    t: 'Escucha el arranque: ¿gira más rápido y liviano que antes, parejo, como sin fuerza?',
-    how: ['Graba un arranque de 3 segundos con la herramienta de sonido, modo “Arranque”.', 'Si la app dice “sin compresión”, o lo notas más liviano que de costumbre, sospecha de la correa.'],
-    need: 'El celular', time: '2 minutos',
-    a: [['Suena normal, con fuerza', 'fus22'], ['Liviano, sin compresión', 'R_correa']],
-    links: [['#sonido', '🎙️ Grabar el arranque']],
+    a: [['Está sana, o las levas se mueven', 'fus22'], ['Cortada, suelta, o las levas no se mueven', 'R_correa'], ['Todavía no la revisó nadie', 'R_correa_revisar']],
+    links: [['#sim3d?s=auto&h=correa', '🧊 Dónde está la correa'], ['#correa', '🔧 ¿Te toca cambiarla?']],
   },
   fus22: {
     uno: 'Los números son del Uno Way 1.4 Evo. En tu modelo, busca el fusible de inyección y bobina en la tapa o el manual.',
@@ -132,6 +125,13 @@ const NA_RESULTS = {
     do: ['Pide la medición de presión con manómetro para confirmarlo (guía 3,5–4,2 bar, sin confirmar).', 'Cambia el filtro de gasolina de la línea: es lo más barato.', 'Si sigue baja, que bajen la bomba (bajo el asiento trasero) y miren el colador y si hay goma en el tanque.', 'Si la bomba no da presión con todo limpio, se cambia la bomba. Verifica el número de la tuya antes de comprar.', 'Si la goma llegó a los inyectores, que los limpien con ultrasonido o los cambien.', 'Guarda las piezas viejas y la factura: si el taller confirma que fue la gasolina, pregunta si el seguro de YPFB sigue recibiendo casos.'],
     cost: 'Talleres bolivianos citaron en 2025: reparación por gasolina mala Bs 500–1.000; bomba Bs 2.000 o más; inyectores Bs 500–2.500.',
     links: [['#sim3d?s=combustible', '🧊 Simulación del combustible'], ['#gasolina', '⛽ Gasolina en Bolivia'], ['#caso', '🧩 Lo aprendido de tu falla']],
+  },
+  R_correa_revisar: {
+    t: 'Falta revisar la correa dentada antes de seguir', lvl: 'Importante: no gires el motor', bad: true,
+    why: 'Mientras no se sepa si la correa está entera, cualquier arranque puede empeorar el daño. Las demás pruebas de esta guía (gasolina y chispa) hacen girar el motor, así que esperan.',
+    do: ['No le des más arranque ni lo remolques en marcha.', 'Llévalo al taller en grúa, o remolcado en punto muerto.', 'Pide que quiten la tapa plástica y miren la correa con el motor quieto.', 'Si nunca se cambió, o pasó de 5 años o 60.000 km, que la cambien de todos modos: kit completo con tensor.', 'Con la correa revisada y sana, vuelve a esta guía y sigue con la gasolina y la chispa.'],
+    cost: 'Referencia en Brasil (2026): kit R$ 200–350 más R$ 150–300 de mano de obra. No hay precios bolivianos publicados.',
+    links: [['#correa', '🔧 ¿Te toca cambiarla? y videos del cambio']],
   },
   R_correa: {
     q: { img: 'correia dentada Fiat Fire Evo 1.4 troca', vid: 'correia dentada Fiat Fire Evo 1.4 troca' },

@@ -1,6 +1,6 @@
 // Correa dentada (distribución) del Fire Evo 1.4: dónde está, cuándo cambiarla y videos del cambio.
-import { beltStates } from './figs.js?v=202612230407';
-import { isFull, carName } from './modelo.js?v=202612230407';
+import { beltStates } from './figs.js?v=202612230408';
+import { isFull, carName } from './modelo.js?v=202612230408';
 
 const KEY = 'uno-correa-v1';
 const enc = encodeURIComponent;
@@ -29,6 +29,7 @@ export function mount(el) {
   el.innerHTML = `
     <h1>Correa dentada</h1>
     ${full ? '' : `<div class="card alert small">Estos datos son del motor 1.4 Evo del Uno Way. Tu ${carName()} puede tener otro plazo, o cadena en vez de correa: confírmalo en su manual.</div>`}
+    <div class="card alert"><b>⛔ Si tu auto se apagó andando y no arranca:</b> no le des más arranque ni lo remolques en marcha para hacerlo arrancar. Si la correa saltó o se cortó, cada vuelta del motor puede doblar válvulas. Llévalo en grúa o remolcado en punto muerto.</div>
     <div class="card">
       <p style="margin-top:0">Es la correa que sincroniza el motor por dentro. <b>Casi nunca avisa antes de cortarse</b>: el auto se apaga de golpe y después gira pero no arranca. Por eso se cambia por kilómetros o por años, aunque se vea bien.</p>
       ${twoBelts()}
@@ -63,8 +64,8 @@ export function mount(el) {
         <li>Aceite o refrigerante encima: hay una fuga que arreglar antes de poner la nueva.</li>
         <li>Tensor que suena o tiene juego.</li>
       </ul>
-      <p class="small">Si el auto no arranca y quieres saber si ya se cortó, hay una prueba sin desarmar: mirar por la tapa del aceite mientras alguien da arranque.</p>
-      <a class="btn small primary" href="#falla?s=noarranca&p=correa">🔑 Hacer la prueba paso a paso</a>
+      <p class="small"><b>Para saber si ya se cortó</b>, lo seguro es que el mecánico quite la tapa plástica y la mire con el motor quieto. La prueba casera por la tapa del aceite pide dar arranque: úsala solo si la correa está dentro del plazo.</p>
+      <a class="btn small" href="#falla?s=noarranca&p=correa">🔑 Ver ese paso en la guía “No arranca”</a>
     </div>
 
     <h2>El cambio</h2>
@@ -97,7 +98,7 @@ export function mount(el) {
     const col = { bad: '#e8483f', warn: '#f2b84b', ok: '#3fbf7f' }[cls];
     const parts = [yr ? `unos ${years.toFixed(1).replace('.', ',')} años` : '', km ? `${km.toLocaleString('es-BO')} km` : ''].filter(Boolean).join(' y ');
     const why = `Tiene ${parts}; el plazo es 5 años o 60.000 km`;
-    const msg = p >= 1 ? 'Ya pasó el plazo: conviene cambiarla pronto. Si el auto se apagó andando y no arranca, no le sigas dando arranque y haz la prueba de abajo.'
+    const msg = p >= 1 ? 'Ya pasó el plazo: conviene cambiarla. Si el auto no arranca, no le des más arranque: que el mecánico quite la tapa plástica, la mire con el motor quieto y la cambie.'
       : p >= 0.8 ? 'Está cerca del plazo: agenda el cambio.' : 'Todavía está dentro del plazo.';
     $('#cOut').innerHTML = `<div style="height:14px;background:#0c0f12;border-radius:7px;overflow:hidden"><div style="height:100%;width:${Math.min(100, p * 100).toFixed(0)}%;background:${col}"></div></div>
       <p class="small"><span class="pill ${cls}">${p >= 1 ? 'Toca cambiarla' : p >= 0.8 ? 'Cerca del cambio' : 'En plazo'}</span> ${why}. ${msg}</p>`;
