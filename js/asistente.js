@@ -1,6 +1,6 @@
 // Motor de guías paso a paso: cada guía (por síntoma) está en guias.js.
-import { GUIDES } from './guias.js?v=202612230428';
-import { carName, isFull, isDiesel } from './modelo.js?v=202612230428';
+import { GUIDES } from './guias.js?v=202612230441';
+import { carName, isFull, isDiesel } from './modelo.js?v=202612230441';
 
 const enc = encodeURIComponent;
 function realLinks(q) {
@@ -29,7 +29,7 @@ export function mount(el, gid = 'noarranca', startAt = null) {
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(path)); } catch { /* sin almacenamiento */ } };
   // empezar directo en un paso (por ejemplo, la prueba de la correa)
   let start = 'inicio';
-  if (startAt && STEPS[startAt]) { start = startAt; path = []; }
+  if (startAt && (STEPS[startAt] || RESULTS[startAt])) { start = startAt; path = []; }
   const current = () => (path.length ? path[path.length - 1][2] : start);
 
   function loadMyCase() {

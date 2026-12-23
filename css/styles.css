@@ -120,3 +120,4 @@ a.btn{text-decoration:none}
 a.btn.on{background:var(--blue);border-color:var(--blue)}
 .sim-wrap.embed .hud{right:3.2rem}
 .csteps li{margin:.35rem 0}
+.bigsearch{width:100%;font-size:1.05rem;padding:.8rem 1rem;border-radius:14px;margin:.4rem 0 .2rem}

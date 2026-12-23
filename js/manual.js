@@ -221,6 +221,8 @@ function dataTopics() {
   ];
 }
 
+export const TOPIC_INDEX = () => TOPICS.map((t) => ({ t: t.t, k: t.k || '' }));
+
 export function mount(el) {
   const all = [...dataTopics(), ...TOPICS];
   el.innerHTML = `
@@ -250,6 +252,8 @@ export function mount(el) {
     $('#mnone').hidden = shown > 0;
   };
   $('#mq').oninput = filter;
+  const q0 = new URLSearchParams(location.hash.split('?')[1] || '').get('q');
+  if (q0) { $('#mq').value = q0; setTimeout(filter, 0); }
   el.querySelectorAll('#mg [data-g]').forEach((b) => b.onclick = () => {
     group = b.dataset.g; el.querySelectorAll('#mg button').forEach((x) => x.classList.toggle('on', x === b)); filter();
   });

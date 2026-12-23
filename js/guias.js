@@ -1,6 +1,6 @@
 // Guías por síntoma para cualquier Fiat a nafta. Cada guía: pasos (pregunta, cómo verificar, respuestas) y soluciones.
 // Orden de lo más barato y fácil a lo más caro. Escrito con palabras propias (manuales M1/M2, informe R1, conocimiento general de mecánica).
-import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay, beltStates, camView } from './figs.js?v=202612230428';
+import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay, beltStates, camView } from './figs.js?v=202612230441';
 const FUSE_FIG = () => `<h4 style="margin:.6rem 0 .2rem">Dónde está la caja</h4>${engineBay('fusibles')}<h4 style="margin:.6rem 0 .2rem">Qué fusibles mirar</h4>${fuseBoxMap()}<p class="small">La tapa de la caja tiene dibujado el número de cada lugar: guíate por eso, porque el esquema es aproximado. En el Uno Way 1.4 Evo: <b>F21</b> es azul de 15 A (bomba de gasolina), <b>F22</b> es amarillo de 20 A (inyectores y bobina) y <b>F18</b> es rojo de 10 A (módulo del motor). En otros Fiat los números cambian: busca en la tapa el dibujo de la bomba, la bobina o “injection”.</p><h4 style="margin:.6rem 0 .2rem">Cómo saber si está quemado</h4>${fuseGoodBad()}<p class="small">El color dice los amperios. Si cambias uno, pon otro del mismo color.</p>${fuseColors()}<p class="small muted">Otra forma, sin sacarlos: cada fusible tiene dos puntitos de metal arriba. Con una lámpara de prueba y el contacto dado, si prende en los dos puntitos el fusible está bien.</p>`;
 
 const NA_STEPS = {
