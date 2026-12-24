@@ -221,7 +221,7 @@ function dataTopics() {
   ];
 }
 
-export const TOPIC_INDEX = () => TOPICS.map((t) => ({ t: t.t, k: t.k || '' }));
+export const TOPIC_INDEX = () => [...dataTopics(), ...TOPICS].map((t) => ({ t: t.t, k: t.k || '' }));
 
 export function mount(el) {
   const all = [...dataTopics(), ...TOPICS];
@@ -302,10 +302,10 @@ export function mount(el) {
   const tc = $('#tripChecklist');
   if (tc) {
     const KEY = 'uno-checklist-viaje';
-    const st = JSON.parse(localStorage.getItem(KEY) || '{}');
+    let st; try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { st = {}; }
     tc.innerHTML = TRIP_ITEMS.map((t, i) => `<label class="row" style="color:var(--text);margin:.3rem 0"><input type="checkbox" data-c="${i}" style="width:auto" ${st[i] ? 'checked' : ''}> ${esc(t)}</label>`).join('') + '<button class="btn small" id="tcReset">Desmarcar todo</button>';
-    tc.querySelectorAll('[data-c]').forEach((c) => c.onchange = () => { st[c.dataset.c] = c.checked; localStorage.setItem(KEY, JSON.stringify(st)); });
-    tc.querySelector('#tcReset').onclick = () => { localStorage.removeItem(KEY); tc.querySelectorAll('[data-c]').forEach((c) => c.checked = false); };
+    tc.querySelectorAll('[data-c]').forEach((c) => c.onchange = () => { st[c.dataset.c] = c.checked; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* sin almacenamiento */ } });
+    tc.querySelector('#tcReset').onclick = () => { st = {}; localStorage.removeItem(KEY); tc.querySelectorAll('[data-c]').forEach((c) => c.checked = false); };
   }
 
   // Pasos uno por uno

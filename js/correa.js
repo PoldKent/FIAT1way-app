@@ -1,6 +1,6 @@
 // Correa dentada (distribución) del Fire Evo 1.4: dónde está, cuándo cambiarla y videos del cambio.
-import { beltStates } from './figs.js?v=202612230455';
-import { isFull, carName } from './modelo.js?v=202612230455';
+import { beltStates } from './figs.js?v=202612240013';
+import { isFull, carName } from './modelo.js?v=202612240013';
 
 const KEY = 'uno-correa-v1';
 const enc = encodeURIComponent;
@@ -102,6 +102,7 @@ export function mount(el) {
   function out() {
     const yr = +$('#cYear').value || 0, km = +$('#cKm').value || 0;
     st.year = $('#cYear').value; st.km = $('#cKm').value; save();
+    if (yr && (yr < 1980 || yr > new Date().getFullYear()) || km < 0) { $('#cOut').innerHTML = '<p class="small muted">Revisa los datos: el año va con 4 cifras y no puede ser futuro, y los kilómetros no pueden ser negativos.</p>'; return; }
     if (!yr && !km) { $('#cOut').innerHTML = '<p class="small muted">Escribe el año o los kilómetros, o toca “Nunca se cambió”.</p>'; return; }
     const d = new Date(), now = d.getFullYear() + d.getMonth() / 12;
     const years = yr ? now - yr : 0, py = years / 5, pk = km / 60000, p = Math.max(py, pk);

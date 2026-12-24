@@ -77,7 +77,7 @@ export function mount(el) {
 
     <div class="card">
       <h3>Pruebas, de la más barata a la más cara</h3>
-      <p class="muted small">Las primeras cuatro las puedes hacer tú. Marca el resultado de cada una y la app lo recuerda en este celular.</p>
+      <p class="muted small">Las que dicen “Tú” las puedes hacer en casa; las demás son del taller. Marca el resultado de cada una y la app lo recuerda en este celular.</p>
       <div id="tests"></div>
       <p><button class="btn small" id="resetCase">↺ Borrar mis respuestas</button></p>
     </div>

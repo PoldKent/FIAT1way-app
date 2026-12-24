@@ -1,4 +1,4 @@
-import { analyzeIdle, analyzeCrank, analyzePump, analyzeNoise, synth, EXAMPLES } from './sound-dsp.js?v=202612230455';
+import { analyzeIdle, analyzeCrank, analyzePump, analyzeNoise, synth, EXAMPLES } from './sound-dsp.js?v=202612240013';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -48,7 +48,7 @@ export function mount(el) {
     <div class="disclaimer">El micrófono se usa solo en tu celular; nada se sube. El análisis es orientativo: los ruidos de un motor real se mezclan, y un mecánico con estetoscopio o escáner tiene la última palabra.</div>`;
 
   const $ = (s) => el.querySelector(s);
-  let ctx = null, stream = null, src = null, an = null, node = null, raf = 0, chunks = [], recording = false, timer = 0, startT = 0;
+  let ctx = null, stream = null, src = null, an = null, node = null, raf = 0, chunks = [], recording = false, recMode = 'idle', timer = 0, startT = 0, opening = null, gone = false;
   const saved = [];
 
   const setMode = () => {
@@ -58,14 +58,20 @@ export function mount(el) {
   };
   $('#mode').onchange = setMode; setMode();
 
-  async function open() {
+  // un solo pedido de permiso a la vez, aunque se toque dos veces
+  const open = () => (opening ||= openMic().finally(() => { opening = null; }));
+  async function openMic() {
     if (stream) return true;
+    let s;
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
     } catch (e) {
+      if (gone) return false;
       $('#recInfo').innerHTML = `<span class="pill bad">Sin micrófono</span> ${esc(e.name === 'NotAllowedError' ? 'Activa el permiso de micrófono para esta página.' : (e.message || e))}`;
       return false;
     }
+    if (gone) { s.getTracks().forEach((t) => t.stop()); return false; } // se salió de la pantalla mientras se pedía el permiso
+    stream = s;
     ctx = new (window.AudioContext || window.webkitAudioContext)();
     src = ctx.createMediaStreamSource(stream);
     an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = 0.2;
@@ -76,19 +82,22 @@ export function mount(el) {
       node = new AudioWorkletNode(ctx, 'cap');
       node.port.onmessage = (e) => { if (recording) chunks.push(e.data); };
     } catch {
+      if (!ctx) return false;
       node = ctx.createScriptProcessor(4096, 1, 1);
       node.onaudioprocess = (e) => { if (recording) chunks.push(new Float32Array(e.inputBuffer.getChannelData(0))); };
     }
+    if (!ctx) return false; // se apagó mientras se preparaba
     const mute = ctx.createGain(); mute.gain.value = 0;
     src.connect(node); node.connect(mute); mute.connect(ctx.destination);
     draw();
     return true;
   }
   function close() {
-    cancelAnimationFrame(raf); clearTimeout(timer); recording = false;
+    cancelAnimationFrame(raf); clearTimeout(timer);
+    if (recording) { recording = false; $('#rec').textContent = '⏺️ Grabar'; $('#recInfo').textContent = 'Grabación cancelada.'; }
     if (stream) stream.getTracks().forEach((t) => t.stop());
     if (ctx) ctx.close().catch(() => {});
-    stream = ctx = null;
+    stream = ctx = an = null;
     $('#live').textContent = '👂 Escuchar en vivo';
   }
 
@@ -142,28 +151,31 @@ export function mount(el) {
     if (recording) return stopRec();
     if (!(await open())) return;
     if (ctx.state === 'suspended') await ctx.resume();
-    chunks = []; recording = true; startT = performance.now();
+    chunks = []; recMode = $('#mode').value; recording = true; startT = performance.now();
     $('#rec').textContent = '⏹️ Detener';
     $('#live').textContent = '⏹️ Apagar micrófono';
-    timer = setTimeout(stopRec, MODES[$('#mode').value].secs * 1000);
+    timer = setTimeout(stopRec, MODES[recMode].secs * 1000);
   }
   function stopRec() {
     clearTimeout(timer); recording = false; $('#rec').textContent = '⏺️ Grabar';
     const n = chunks.reduce((a, c) => a + c.length, 0);
     if (n < ctx.sampleRate * 1.5) { $('#recInfo').textContent = 'Grabación muy corta. Intenta de nuevo.'; return; }
     const x = new Float32Array(n); let o = 0; for (const c of chunks) { x.set(c, o); o += c.length; }
-    const sr = ctx.sampleRate, mode = $('#mode').value;
+    const sr = ctx.sampleRate, mode = recMode;
     $('#recInfo').textContent = `Grabado ${(n / sr).toFixed(1)} s`;
     showResult(`Resultado: ${MODES[mode].n}`, mode, x, sr);
     saved.unshift({ x, sr, mode, t: new Date() });
     renderSaved();
   }
 
+  let playing = null;
+  const stopPlay = () => { if (playing) { const a = playing; playing = null; a.close().catch(() => {}); } };
   function play(x, sr) {
+    stopPlay();
     const ac = new (window.AudioContext || window.webkitAudioContext)();
     const b = ac.createBuffer(1, x.length, sr); b.copyToChannel(x, 0);
     const s = ac.createBufferSource(); s.buffer = b; s.connect(ac.destination); s.start();
-    s.onended = () => ac.close();
+    playing = ac; s.onended = () => { if (playing === ac) stopPlay(); };
   }
   function renderSaved() {
     $('#saved').innerHTML = saved.map((s, i) => `<div class="card row" style="justify-content:space-between">
@@ -192,5 +204,5 @@ export function mount(el) {
   $('#rec').onclick = record;
   $('#live').onclick = async () => { if (stream) close(); else if (await open()) { await ctx.resume(); $('#live').textContent = '⏹️ Apagar micrófono'; } };
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) $('#recInfo').innerHTML = '<span class="pill bad">Sin micrófono</span> Abre la página con https en Chrome.';
-  return close;
+  return () => { gone = true; stopPlay(); close(); };
 }

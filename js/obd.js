@@ -1,5 +1,5 @@
 // Lector OBD2 por Bluetooth (Web Bluetooth + adaptador ELM327 Bluetooth LE) con modo demostración.
-import { ELM, PIDS, describeDTC, mockTransport } from './obd-core.js?v=202612230455';
+import { ELM, PIDS, describeDTC, mockTransport } from './obd-core.js?v=202612240013';
 
 // Servicios que usan los adaptadores ELM327 Bluetooth LE más comunes.
 const SERVICES = [0xfff0, 0xffe0, 0x18f0, 'e7810a71-73ae-499d-8c15-faa9aef0c3f2', '0000fff0-0000-1000-8000-00805f9b34fb'];
@@ -20,7 +20,8 @@ async function bleTransport() {
   }
   if (!writeCh || !notifyCh) { device.gatt.disconnect(); throw new Error('Ese aparato no parece un adaptador OBD2 Bluetooth LE.'); }
   const dec = new TextDecoder(), enc = new TextEncoder();
-  let cb = () => {};
+  let cb = () => {}, closed = () => {};
+  device.addEventListener('gattserverdisconnected', () => closed());
   notifyCh.addEventListener('characteristicvaluechanged', (e) => cb(dec.decode(e.target.value)));
   await notifyCh.startNotifications();
   return {
@@ -35,6 +36,7 @@ async function bleTransport() {
       }
     },
     onData(fn) { cb = fn; },
+    onClose(fn) { closed = fn; },
     disconnect() { try { device.gatt.disconnect(); } catch { /* ya desconectado */ } },
   };
 }
@@ -120,49 +122,63 @@ export function mount(el) {
     <p class="disclaimer">El lector solo lee lo que informa el módulo del motor. Un código indica el circuito o sistema con problema, no siempre la pieza rota. Antes de cambiar piezas, confirma con un taller.</p>`;
 
   const $ = (s) => el.querySelector(s);
-  let elm = null, tr = null, live = false, alive = true, last = { codes: null, vals: {}, volt: null, info: null, demo: false };
+  let elm = null, tr = null, live = false, liveN = 0, alive = true;
+  const blank = () => ({ codes: null, vals: {}, volt: null, info: null, demo: false });
+  let last = blank();
   const logLines = [];
   const log = (t) => { logLines.push(t); if (logLines.length > 200) logLines.shift(); const p = $('#obdLog'); if (p) p.textContent = logLines.join('\n'); };
   const state = (t, cls) => { $('#obdState').innerHTML = cls ? `<span class="pill ${cls}">${t}</span>` : t; };
 
   async function start(transport, demo) {
-    tr = transport; last.demo = demo;
-    elm = new ELM(transport, log);
+    if (!alive) { transport.disconnect(); return; }
+    if (tr) disconnect();
+    // cada conexión empieza limpia: los datos de la demostración no se mezclan con los del auto
+    tr = transport; last = blank(); last.demo = demo; logLines.length = 0; $('#obdLog').textContent = '';
+    $('#obdCodes').textContent = 'Toca “Leer códigos”.'; $('#obdTable').innerHTML = ''; $('#obdHint').innerHTML = '';
+    ['rpm', 'temp', 'volt'].forEach((g) => setGauge(el, g, null));
+    const mine = elm = new ELM(transport, log);
+    if (transport.onClose) transport.onClose(() => { if (alive && tr === transport) { disconnect(); state('Se cortó la conexión con el adaptador. Acércate, revisa que siga enchufado y vuelve a conectar.', 'warn'); } });
     state('Conectando con ' + transport.name + '…');
-    const info = await elm.init();
+    const info = await mine.init();
+    if (!alive || elm !== mine) return;
     last.info = info;
     if (!info.ok) state(`${transport.name} responde, pero el auto no contesta. Revisa que la llave esté en MAR y vuelve a intentar.`, 'warn');
     else state(`Conectado: ${transport.name}${demo ? ' (datos inventados para probar)' : ''}`, 'ok');
     $('#obdMain').hidden = false; $('#obdDisc').hidden = false;
-    try { last.volt = await elm.voltage(); if (last.volt) setGauge(el, 'volt', last.volt, 1); } catch { /* opcional */ }
+    try { const v = await mine.voltage(); if (!alive || elm !== mine) return; last.volt = v; if (last.volt) setGauge(el, 'volt', last.volt, 1); } catch { /* opcional */ }
   }
 
   $('#obdConnect').onclick = async () => {
     try { await start(await bleTransport(), false); }
     catch (e) {
+      if (!alive) return;
+      if (tr && !last.info) disconnect(); // el adaptador no respondió: no lo deja tomado
       if (e && e.name === 'NotFoundError') state('No elegiste ningún aparato. Si tu adaptador no aparece en la lista, probablemente es de Bluetooth clásico y no sirve para esta página.', 'warn');
       else state('No se pudo conectar: ' + (e.message || e), 'bad');
     }
   };
-  $('#obdDemo').onclick = async () => { stop(); await start(mockTransport(), true); };
-  $('#obdDisc').onclick = () => { stop(); tr?.disconnect(); elm = null; $('#obdMain').hidden = true; $('#obdDisc').hidden = true; state('Desconectado.'); };
+  $('#obdDemo').onclick = async () => { await start(mockTransport(), true); };
+  function disconnect() { stop(); const t = tr; tr = null; elm = null; t?.disconnect(); $('#obdMain').hidden = true; $('#obdDisc').hidden = true; }
+  $('#obdDisc').onclick = () => { disconnect(); state('Desconectado.'); };
 
-  function renderCodes({ stored, pending }) {
+  function renderCodes({ stored, pending, pendingOk = true }) {
+    const noPend = pendingOk ? '' : '<p class="muted">No se pudieron leer los códigos pendientes; solo se muestran los guardados.</p>';
     const all = [...stored.map((c) => ['Guardado', c]), ...pending.map((c) => ['Pendiente', c])];
-    if (!all.length) { $('#obdCodes').innerHTML = '<p><span class="pill ok">Sin códigos</span> El módulo no tiene fallas guardadas. Si el auto igual no arranca, la causa puede ser mecánica (correa dentada, presión de gasolina) que no siempre deja código.</p>'; return; }
+    if (!all.length) { $('#obdCodes').innerHTML = '<p><span class="pill ok">Sin códigos</span> El módulo no tiene fallas guardadas. Si el auto igual no arranca, la causa puede ser mecánica (correa dentada, presión de gasolina) que no siempre deja código.</p>' + noPend; return; }
     const items = all.map(([kind, c]) => { const d = describeDTC(c); return { kind, ...d }; });
     items.sort((a, b) => (b.r ? 1 : 0) - (a.r ? 1 : 0));
     const anyR = items.some((i) => i.r);
     $('#obdCodes').innerHTML = (anyR ? '<p><span class="pill bad">Atención</span> Hay códigos que pueden explicar que el motor gire y no arranque. Están primero.</p>' : '') +
       items.map((i) => `<div class="step"><b>${i.code}</b> <span class="pill ${i.kind === 'Guardado' ? 'warn' : ''}">${i.kind}</span> ${i.r ? '<span class="pill bad">Puede impedir el arranque</span>' : ''}<br>${i.d}${i.x ? `<br><span class="muted">${i.x}</span>` : ''}</div>`).join('') +
-      '<p class="muted">“Guardado” prendió la luz de falla. “Pendiente” es algo que el módulo vio pero todavía no confirmó. <a href="#caso">🧩 Pruebas paso a paso para tu falla</a></p>';
+      '<p class="muted">“Guardado” prendió la luz de falla. “Pendiente” es algo que el módulo vio pero todavía no confirmó. <a href="#caso">🧩 Pruebas paso a paso para tu falla</a></p>' + noPend;
   }
 
   $('#obdRead').onclick = async () => {
     if (!elm) return;
     $('#obdCodes').textContent = 'Leyendo…';
-    try { const r = await elm.dtcs(); last.codes = r; renderCodes(r); }
-    catch (e) { $('#obdCodes').textContent = 'No se pudo leer: ' + e.message; }
+    const mine = elm;
+    try { const r = await mine.dtcs(); if (!alive || elm !== mine) return; last.codes = r; renderCodes(r); }
+    catch (e) { if (!alive || elm !== mine) return; last.codes = null; $('#obdCodes').textContent = 'No se pudo leer: ' + e.message; }
   };
 
   $('#obdClear').onclick = async () => {
@@ -195,18 +211,23 @@ export function mount(el) {
   }
 
   async function loop() {
-    while (live && alive && elm) {
+    const n = ++liveN, on = () => live && alive && elm && n === liveN; // un solo ciclo a la vez
+    while (on()) {
+      let got = false;
       for (const p of ['01', ...LIVE]) {
-        if (!live || !alive || !elm) break;
+        if (!on()) break;
         try {
           const v = await elm.pid(p);
-          if (v != null) last.vals[p] = v;
+          if (!on()) break;
+          if (v != null) { last.vals[p] = v; got = true; }
           if (p === '0C') setGauge(el, 'rpm', v);
           if (p === '05') setGauge(el, 'temp', v);
           if (p === '42') setGauge(el, 'volt', v, 1);
         } catch { /* PID no soportado o sin respuesta */ }
       }
+      if (!on()) return;
       renderTable();
+      if (!got) await new Promise((r) => setTimeout(r, 1000));
     }
   }
   function stop() { live = false; const b = $('#obdLive'); if (b) { b.textContent = '▶️ Ver datos en vivo'; b.classList.remove('on'); } }
