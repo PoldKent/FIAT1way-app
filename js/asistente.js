@@ -1,6 +1,6 @@
 // Motor de guías paso a paso: cada guía (por síntoma) está en guias.js.
-import { GUIDES } from './guias.js?v=202612230455';
-import { carName, isFull, isDiesel } from './modelo.js?v=202612230455';
+import { GUIDES } from './guias.js?v=202612240013';
+import { carName, isFull, isDiesel } from './modelo.js?v=202612240013';
 
 const enc = encodeURIComponent;
 function realLinks(q) {
@@ -26,6 +26,9 @@ export function mount(el, gid = 'noarranca', startAt = null) {
   const full = isFull(), diesel = isDiesel();
   let path = []; // [[stepId, answerLabel, nextId]]
   try { path = JSON.parse(localStorage.getItem(KEY) || (gid === 'noarranca' ? localStorage.getItem('uno-asistente-v1') : 'null')) || []; } catch { path = []; }
+  // las guías cambian entre versiones: conserva solo los pasos guardados que siguen existiendo
+  const valid = Array.isArray(path) ? path.findIndex((x, i) => !Array.isArray(x) || !(STEPS[x[0]]?.a || []).some(([l, n]) => l === x[1] && n === x[2]) || (i > 0 && path[i - 1][2] !== x[0])) : 0;
+  if (valid >= 0) path = Array.isArray(path) ? path.slice(0, valid) : [];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(path)); } catch { /* sin almacenamiento */ } };
   // empezar directo en un paso (por ejemplo, la prueba de la correa)
   let start = 'inicio';

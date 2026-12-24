@@ -1,5 +1,5 @@
 // Las tres correas del motor: cuál cambiar según lo que pasa y cuándo se cambió cada una.
-import { isFull, carName } from './modelo.js?v=202612230455';
+import { isFull, carName } from './modelo.js?v=202612240013';
 
 const KEY = 'uno-correas-v1';
 const enc = encodeURIComponent;
@@ -81,6 +81,7 @@ export function mount(el) {
     st[b.id] = { y: y || '', k: k || '' }; save();
     if (b.id === 'dentada') { dk.year = y ? String(y) : ''; dk.km = k ? String(k) : ''; try { localStorage.setItem('uno-correa-v1', JSON.stringify(dk)); } catch { /* sin almacenamiento */ } }
     const out = el.querySelector(`[data-out="${b.id}"]`);
+    if (y && (y < 1980 || y > new Date().getFullYear()) || k < 0) { out.innerHTML = '<p class="small muted">Revisa los datos: el año va con 4 cifras y no puede ser futuro, y los kilómetros no pueden ser negativos.</p>'; return; }
     if (!y && !k) { out.innerHTML = '<p class="small muted">Sin datos todavía.</p>'; return; }
     const d = new Date(), now = d.getFullYear() + d.getMonth() / 12;
     const p = Math.max(y ? (now - y) / b.years : 0, k / b.km);

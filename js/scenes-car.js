@@ -1,8 +1,8 @@
 // Escenas 3D del auto completo: mapa de piezas y cambio de rueda.
 // Ubicaciones aproximadas y genéricas, para orientarse; confírmalas en tu auto.
 import * as THREE from './vendor/three.module.min.js';
-import { mat, glass, steel, rubber, plastic, rbox, label, marker, flowParticles, wheel, buildCar, scissorJack } from './sim-helpers.js?v=202612230455';
-import { WHEEL_STEPS } from './manual.js?v=202612230455';
+import { mat, glass, steel, rubber, plastic, rbox, label, marker, flowParticles, wheel, buildCar, scissorJack } from './sim-helpers.js?v=202612240013';
+import { WHEEL_STEPS } from './manual.js?v=202612240013';
 
 export const HOTSPOTS = [
   { id: 'bateria', cat: 'electrico', n: 'Batería', p: [1.58, 0.86, -0.56], d: '12 V, 50 Ah (60 Ah con aire acondicionado) según el manual. Revisa que los bornes estén firmes y sin polvo blanco o verde.', link: ['#manual', 'Cuidados de la batería'] },
@@ -159,7 +159,7 @@ export function wheelScene(scene) {
   tri.add(new THREE.Mesh(new THREE.ExtrudeGeometry(tshape, { depth: 0.02, bevelEnabled: false }), mat(0xff2a1a, { emissive: 0x801008, emissiveIntensity: 0.5 })));
   tri.position.set(-4.2, -0.9, 0.3); tri.rotation.y = Math.PI / 2; g.add(tri);
   const flat = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.02, 6, 30), rubber()); // marca de neumático bajo
-  const nums = target.userData.bolts.map((b, i) => { const m = marker([1, 3, 2, 4][i], '#2b5fa8'); m.scale.setScalar(0.09); target.add(m); m.position.copy(b.position).add(new THREE.Vector3(0, 0, 0.05)); m.visible = false; return m; });
+  const nums = target.userData.bolts.map((b, i) => { const m = marker([1, 3, 2, 4][i], '#2b5fa8'); m.scale.setScalar(0.09); spare.add(m); m.position.copy(b.position).add(new THREE.Vector3(0, 0, 0.05)); m.visible = false; return m; });
   const hz = [-1, 1].map((s) => { const l = rbox(0.04, 0.08, 0.1, 0.02, mat(0xffa000, { emissive: 0xff8800, emissiveIntensity: 0 })); l.position.set(-1.92, 0.65, s * 0.7); g.add(l); return l; });
   car.position.y = -0.9; // suelo en y = -0.9 (como en las demás escenas)
 
@@ -205,12 +205,13 @@ export function wheelScene(scene) {
       if (step >= 2 && step <= 6 && Math.abs(tg.bolt - state.bolt) > 0.02) { wrench.position.copy(target.getWorldPosition(new THREE.Vector3())).add(new THREE.Vector3(0.18, 0.05, 0.2)); wrench.rotation.z += dt * 4; }
       // rueda pinchada sale y entra el repuesto
       target.position.z = wheelHome.z + state.off * 0.6;
+      const aside = state.off * 0.75; // la rueda pinchada queda a un lado y deja ver el repuesto
       target.visible = state.store < 0.9;
       spare.position.set(lerp(-1.6, -1.18, state.spareIn), lerp(-0.6, -0.9 + 0.29 + state.lift * 0.08, state.spareIn), lerp(1.9, wheelHome.z, state.spareIn));
       spare.visible = state.off > 0.5;
       nums.forEach((m) => { m.visible = state.nums > 0.5; });
       if (state.store > 0.5) { target.position.set(-1.6, 0.25, 0); target.rotation.x = Math.PI / 2; target.visible = true; target.scale.setScalar(0.9); }
-      else { target.rotation.x = 0; target.scale.setScalar(1); target.position.x = wheelHome.x; target.position.y = wheelHome.y; }
+      else { target.rotation.x = 0; target.scale.setScalar(1); target.position.x = wheelHome.x - aside; target.position.y = wheelHome.y; }
     },
     camera: [-0.1, 0.7, 3.9], target: [-1.0, -0.45, 0.4],
   };

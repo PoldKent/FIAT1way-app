@@ -1,12 +1,12 @@
-import { SOURCES, SPECS, VERSION_NOTE, MAINTENANCE, COMMON_FAILURES, FUSES, LIGHTS, FUEL_BOLIVIA } from './data.js?v=202612230455';
-import { ICONS, COLOR_LABEL, CAR_SVG, FUEL_SVG } from './icons.js?v=202612230455';
-import { MANUAL_LIGHTS } from './manual.js?v=202612230455';
-import { mountCluster } from './cluster.js?v=202612230455';
-import { VERSION } from './version.js?v=202612230455';
-import { bindSearch } from './buscar.js?v=202612230455';
-import { GUIDES } from './guias.js?v=202612230455';
-import { getCar, carName, isFull, dataBanner, selectorHTML, bindSelector } from './modelo.js?v=202612230455';
-import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay } from './figs.js?v=202612230455';
+import { SOURCES, SPECS, VERSION_NOTE, MAINTENANCE, COMMON_FAILURES, FUSES, LIGHTS, FUEL_BOLIVIA } from './data.js?v=202612240013';
+import { ICONS, COLOR_LABEL, CAR_SVG, FUEL_SVG } from './icons.js?v=202612240013';
+import { MANUAL_LIGHTS } from './manual.js?v=202612240013';
+import { mountCluster } from './cluster.js?v=202612240013';
+import { VERSION } from './version.js?v=202612240013';
+import { bindSearch } from './buscar.js?v=202612240013';
+import { GUIDES } from './guias.js?v=202612240013';
+import { getCar, carName, isFull, dataBanner, selectorHTML, bindSelector } from './modelo.js?v=202612240013';
+import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay } from './figs.js?v=202612240013';
 
 const $ = (s, r = document) => r.querySelector(s);
 const view = $('#view');
@@ -157,6 +157,7 @@ const pages = {
 // ---------- Bitácora ----------
 const LOG_KEY = 'uno-bitacora-v1';
 const loadLog = () => { try { return JSON.parse(localStorage.getItem(LOG_KEY)) || []; } catch { return []; } };
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }; // fecha local, no UTC
 const saveLog = (l) => localStorage.setItem(LOG_KEY, JSON.stringify(l));
 
 function renderLog() {
@@ -165,7 +166,7 @@ function renderLog() {
     <h1>Bitácora</h1>
     <p class="muted">Se guarda solo en este celular.</p>
     <form id="logForm" class="card form-grid">
-      <div><label>Fecha</label><input type="date" name="fecha" required value="${new Date().toISOString().slice(0, 10)}"></div>
+      <div><label>Fecha</label><input type="date" name="fecha" required value="${today()}"></div>
       <div><label>Kilometraje</label><input type="number" name="km" inputmode="numeric" placeholder="ej. 85000"></div>
       <div class="full"><label>Qué se hizo o qué pasó</label><textarea name="txt" rows="2" required placeholder="ej. Cambio de filtro de gasolina"></textarea></div>
       <div><label>Costo (Bs)</label><input type="number" name="costo" inputmode="decimal"></div>
@@ -196,6 +197,8 @@ function renderLog() {
 // ---------- 3D dentro de cada pantalla ----------
 let v3d = null; // { box, link, stop }
 function closeV3d() { if (!v3d) return; try { v3d.stop && v3d.stop(); } catch (e) { console.error(e); } v3d.box.remove(); v3d.link.classList.remove('on'); v3d = null; }
+// si la pantalla se redibuja (por ejemplo, al responder una guía), apaga el 3D que quedó fuera
+new MutationObserver(() => { if (v3d && !v3d.box.isConnected) closeV3d(); }).observe(view, { childList: true, subtree: true });
 view.addEventListener('click', async (ev) => {
   const a = ev.target.closest('a[href^="#sim3d"]'); if (!a) return;
   ev.preventDefault();
@@ -209,7 +212,7 @@ view.addEventListener('click', async (ev) => {
   v3d = { box, link: a, stop: null };
   const mine = v3d;
   try {
-    const m = await import('./sim3d.js?v=202612230455');
+    const m = await import('./sim3d.js?v=202612240013');
     if (v3d !== mine) return;
     mine.stop = m.mount(box, { embed: true, scene: q.get('s') || 'auto', hot: q.get('h') });
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -217,10 +220,21 @@ view.addEventListener('click', async (ev) => {
 });
 
 // ---------- Router ----------
+let routeN = 0;
 async function route() {
+  const mine = ++routeN;
+  // carga una sección; si mientras tanto se abrió otra, no la dibuja encima
+  const load = async (imp, start) => {
+    view.innerHTML = '<p class="muted">Cargando…</p>';
+    const m = await imp;
+    if (mine !== routeN) return false;
+    cleanup = start(m);
+    return true;
+  };
   closeV3d();
   if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
-  const id = (location.hash || '#inicio').slice(1).split('?')[0];
+  let id = (location.hash || '#inicio').slice(1).split('?')[0];
+  if (!Object.hasOwn(pages, id) && !LOADED.includes(id)) id = 'inicio';
   const GROUP = { falla: 'inicio', noarranca: 'inicio', obd: 'herramientas', tablero: 'herramientas', camara: 'herramientas', sonido: 'herramientas', bitacora: 'herramientas', manual: 'mifiat', ficha: 'mifiat', mantenimiento: 'mifiat', fusibles: 'mifiat', fallas: 'mifiat', gasolina: 'mifiat', caso: 'mifiat', fuentes: 'mifiat', correa: 'mifiat', correas: 'mifiat' };
   document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + (GROUP[id] || id)));
   const root = ROOTS.includes(id);
@@ -230,24 +244,28 @@ async function route() {
   window.scrollTo(0, 0);
   view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
   try {
-    if (id === 'noarranca' || id === 'falla') { view.innerHTML = '<p class="muted">Cargando…</p>'; const g = id === 'falla' ? new URLSearchParams(location.hash.split('?')[1] || '').get('s') : 'noarranca'; const qs = new URLSearchParams(location.hash.split('?')[1] || ''); cleanup = (await import('./asistente.js?v=202612230455')).mount(view, g || 'noarranca', qs.get('p')); }
+    if (id === 'noarranca' || id === 'falla') {
+      const qs = new URLSearchParams(location.hash.split('?')[1] || ''), g = id === 'falla' ? qs.get('s') : 'noarranca';
+      if (!await load(import('./asistente.js?v=202612240013'), (m) => m.mount(view, g || 'noarranca', qs.get('p')))) return;
+    }
     else if (id === 'bitacora') renderLog();
-    else if (id === 'correa') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./correa.js?v=202612230455')).mount(view); }
-    else if (id === 'correas') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./correas.js?v=202612230455')).mount(view); }
-    else if (id === 'manual') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./manual.js?v=202612230455')).mount(view); if (!isFull()) view.insertAdjacentHTML('afterbegin', dataBanner()); }
-    else if (id === 'caso') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./caso.js?v=202612230455')).mount(view); }
-    else if (id === 'obd') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./obd.js?v=202612230455')).mount(view); }
-    else if (id === 'camara') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./camera.js?v=202612230455')).mount(view); }
-    else if (id === 'sonido') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./sound.js?v=202612230455')).mount(view); }
-    else if (id === 'sim3d') { view.innerHTML = '<p class="muted">Cargando el motor 3D…</p>'; cleanup = (await import('./sim3d.js?v=202612230455')).mount(view); }
+    else if (id === 'correa') { if (!await load(import('./correa.js?v=202612240013'), (m) => m.mount(view))) return; }
+    else if (id === 'correas') { if (!await load(import('./correas.js?v=202612240013'), (m) => m.mount(view))) return; }
+    else if (id === 'manual') { if (!await load(import('./manual.js?v=202612240013'), (m) => m.mount(view))) return; if (!isFull()) view.insertAdjacentHTML('afterbegin', dataBanner()); }
+    else if (id === 'caso') { if (!await load(import('./caso.js?v=202612240013'), (m) => m.mount(view))) return; }
+    else if (id === 'obd') { if (!await load(import('./obd.js?v=202612240013'), (m) => m.mount(view))) return; }
+    else if (id === 'camara') { if (!await load(import('./camera.js?v=202612240013'), (m) => m.mount(view))) return; }
+    else if (id === 'sonido') { if (!await load(import('./sound.js?v=202612240013'), (m) => m.mount(view))) return; }
+    else if (id === 'sim3d') { if (!await load(import('./sim3d.js?v=202612240013'), (m) => m.mount(view))) return; }
     else {
-      view.innerHTML = (pages[id] || pages.inicio)();
+      view.innerHTML = pages[id]();
       if (['ficha', 'mantenimiento', 'fusibles', 'fallas'].includes(id) && !isFull()) view.insertAdjacentHTML('afterbegin', dataBanner());
       if (id === 'inicio') bindSearch(view);
       if (id === 'mifiat') bindSelector(view, () => { $('#datosH').textContent = isFull() ? 'Datos de tu Uno Way' : 'Datos del Uno Way 2020 (referencia)'; });
     }
   } catch (e) {
     console.error(e);
+    if (mine !== routeN) return;
     view.innerHTML = `<div class="card alert"><h3>No se pudo abrir esta sección</h3><p class="small">${esc(e.message || e)}</p></div>`;
   }
   if (id === 'tablero') {
@@ -266,6 +284,7 @@ async function route() {
   document.title = root ? 'Mi Fiat · Diagnóstico' : `${$('#title').textContent} · Mi Fiat`;
   view.focus({ preventScroll: true });
 }
+const LOADED = ['falla', 'noarranca', 'bitacora', 'correa', 'correas', 'manual', 'caso', 'obd', 'camara', 'sonido', 'sim3d'];
 const ROOTS = ['inicio', 'herramientas', 'mifiat'];
 const TITLES = { inicio: 'Mi Fiat', herramientas: 'Mi Fiat', mifiat: 'Mi Fiat', sim3d: '3D', ficha: 'Ficha técnica', mantenimiento: 'Mantenimiento', fusibles: 'Fusibles', fallas: 'Fallas comunes', gasolina: 'Gasolina en Bolivia', tablero: 'Luces del tablero', fuentes: 'Fuentes', bitacora: 'Bitácora', camara: 'Cámara', sonido: 'Sonido', caso: 'Lo aprendido', manual: 'Manual', obd: 'Lector OBD2', correa: 'Correa dentada', correas: 'Correas del motor' };
 // pila propia para que "volver" nunca saque de la app

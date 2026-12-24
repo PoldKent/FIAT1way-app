@@ -217,7 +217,9 @@ export function analyzeNoise(x, sr, rpmTablero) {
   const b = bandEnergies(x, sr);
   const rate = 1000;
   const est = analyzeIdle(x, sr);
-  const rpm = rpmTablero > 0 ? rpmTablero : (est.conf > 0.3 ? est.rpm : 0);
+  // un golpe fuerte por vuelta tapa las explosiones y el audio parece ir a la mitad: ningún motor sano gira a menos de 600 rpm
+  const estRpm = est.rpm < 600 ? est.rpm * 2 : est.rpm;
+  const rpm = rpmTablero > 0 ? rpmTablero : (est.conf > 0.3 ? estRpm : 0);
   const envHi = bandPassEnv(x, sr, 1500, 6000, 1 / rate);
   const envLo = bandPassEnv(x, sr, 20, 200, 1 / rate);
   // chirrido: tono agudo y estable

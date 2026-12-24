@@ -1,6 +1,6 @@
 // Guías por síntoma para cualquier Fiat a nafta. Cada guía: pasos (pregunta, cómo verificar, respuestas) y soluciones.
 // Orden de lo más barato y fácil a lo más caro. Escrito con palabras propias (manuales M1/M2, informe R1, conocimiento general de mecánica).
-import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay, beltStates, camView } from './figs.js?v=202612230455';
+import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay, beltStates, camView } from './figs.js?v=202612240013';
 const FUSE_FIG = () => `<h4 style="margin:.6rem 0 .2rem">Dónde está la caja</h4>${engineBay('fusibles')}<h4 style="margin:.6rem 0 .2rem">Qué fusibles mirar</h4>${fuseBoxMap()}<p class="small">La tapa de la caja tiene dibujado el número de cada lugar: guíate por eso, porque el esquema es aproximado. En el Uno Way 1.4 Evo: <b>F21</b> es azul de 15 A (bomba de gasolina), <b>F22</b> es amarillo de 20 A (inyectores y bobina) y <b>F18</b> es rojo de 10 A (módulo del motor). En otros Fiat los números cambian: busca en la tapa el dibujo de la bomba, la bobina o “injection”.</p><h4 style="margin:.6rem 0 .2rem">Cómo saber si está quemado</h4>${fuseGoodBad()}<p class="small">El color dice los amperios. Si cambias uno, pon otro del mismo color.</p>${fuseColors()}<p class="small muted">Otra forma, sin sacarlos: cada fusible tiene dos puntitos de metal arriba. Con una lámpara de prueba y el contacto dado, si prende en los dos puntitos el fusible está bien.</p>`;
 
 const NA_STEPS = {
@@ -409,7 +409,7 @@ const RU_STEPS = {
   },
 };
 const RU_RESULTS = {
-  R_correa_acc: { t: 'Correa de accesorios floja o gastada', lvl: 'Barato', why: 'La correa que mueve el alternador y la dirección patina y chirría.', do: ['Que revisen su tensión y desgaste.', 'Si tiene grietas, se cambia.'], cost: 'Una correa de accesorios es barata.', q: { img: 'correia do alternador gasta', vid: 'barulho correia do alternador chiando' }, links: [['#sonido', '🎙️ Analizar el sonido']] , links: [['#correas', '🛞 Correas del motor']] },
+  R_correa_acc: { t: 'Correa de accesorios floja o gastada', lvl: 'Barato', why: 'La correa que mueve el alternador y la dirección patina y chirría.', do: ['Que revisen su tensión y desgaste.', 'Si tiene grietas, se cambia.'], cost: 'Una correa de accesorios es barata.', q: { img: 'correia do alternador gasta', vid: 'barulho correia do alternador chiando' }, links: [['#correas', '🛞 Correas del motor'], ['#sonido', '🎙️ Analizar el sonido']] },
   R_pastillas: { t: 'Pastillas de freno gastadas', lvl: 'Revisar pronto', why: 'Muchas pastillas traen un testigo que chilla cuando quedan finas.', do: ['Que midan las pastillas y los discos.', 'No esperes al ruido metálico: ahí ya rayan el disco.'], cost: 'Las pastillas son baratas; los discos cuestan más.', links: [] },
   R_homocinetica: { t: 'Junta homocinética', lvl: 'Revisar pronto', why: 'Un clac-clac al girar con el volante a fondo suele ser la junta homocinética, muchas veces por una goma protectora rota.', do: ['Mira si la goma (fuelle) de la rueda delantera está rota y con grasa salpicada.', 'Que cambien la junta o el fuelle.'], cost: 'El fuelle es barato si se cambia a tiempo.', links: [] },
   R_motor_ruido: { t: 'Ruido interno del motor', lvl: 'Taller ya', bad: true, why: 'Un golpeteo que sigue las revoluciones puede ser falta de aceite, válvulas o algo interno.', do: ['Mide el aceite ahora.', 'No exijas el motor hasta que lo revisen.', 'Graba el sonido para mostrarlo.'], cost: 'Depende de la causa.', links: [['#manual', '📘 Cómo medir el aceite'], ['#sonido', '🎙️ Grabar']] },
@@ -487,7 +487,7 @@ const RW_STEPS = {
     how: ['Con el auto quieto, motor apagado y freno de mano, que otra persona mueva el volante de lado a lado, rápido y corto.', 'Tú escucha agachado cerca de cada rueda delantera. Puedes grabar con el celular apoyado en el piso, cerca de la rueda.', 'También puedes empujar con fuerza el auto hacia abajo en cada esquina y soltar.'],
     need: 'Otra persona', time: '10 minutos', care: 'No metas las manos entre la rueda y la carrocería mientras otra persona mueve el volante.',
     a: [['“Toc toc” metálico en una rueda de adelante', 'R_rotula'], ['Crujido o chillido de goma', 'R_bujes'], ['Golpe seco y el auto rebota varias veces', 'R_amortiguador']],
-    links: [['#sim3d?s=auto&h=frenos', '🧊 Ver la rueda en 3D'], ['#sonido', '🎙️ Grabar el ruido']],
+    links: [['#sim3d?s=rueda', '🧊 Ver la rueda en 3D'], ['#sonido', '🎙️ Grabar el ruido']],
   },
   girar: {
     t: 'Al girar, ¿cómo y dónde suena?',

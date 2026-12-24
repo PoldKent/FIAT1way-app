@@ -1,7 +1,7 @@
 // Buscador del inicio: palabras de todos los días → guía o pantalla que corresponde.
-import { GUIDES } from './guias.js?v=202612230455';
-import { LIGHTS } from './data.js?v=202612230455';
-import { TOPIC_INDEX } from './manual.js?v=202612230455';
+import { GUIDES } from './guias.js?v=202612240013';
+import { LIGHTS } from './data.js?v=202612240013';
+import { TOPIC_INDEX } from './manual.js?v=202612240013';
 
 export const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9ñ ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

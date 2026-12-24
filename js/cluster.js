@@ -1,6 +1,6 @@
 // Tablero de instrumentos simulado (dibujo propio, genérico): velocímetro, cuentavueltas,
 // pantalla con nivel de gasolina y temperatura, y las luces de aviso.
-import { ICONS } from './icons.js?v=202612230455';
+import { ICONS } from './icons.js?v=202612240013';
 
 const ROW = ['giro', 'motor', 'aceite', 'bateria', 'temp', 'freno', 'abs', 'airbag', 'llave', 'gasolina', 'cinturon', 'puerta', 'alta', 'antiniebla'];
 const COLOR = { motor: '#ffb020', aceite: '#ff3b30', bateria: '#ff3b30', temp: '#ff3b30', freno: '#ff3b30', abs: '#ffb020', airbag: '#ff3b30', llave: '#ffb020', gasolina: '#ffb020', cinturon: '#ff3b30', puerta: '#ff3b30', alta: '#3d8bff', antiniebla: '#36d46b', giro: '#36d46b' };
@@ -84,18 +84,20 @@ export function mountCluster(host) {
   let scenario = 'normal';
   const blink = (ids) => { clearInterval(state.blinker); let v = true; state.blinker = setInterval(() => { ids.forEach((id) => (v ? state.on.add(id) : state.on.delete(id))); v = !v; draw(); }, 450); };
 
+  // fin de la prueba de luces: se apagan las que solo se prenden unos segundos al dar contacto
+  const endLampTest = () => { ['abs', 'airbag', 'cinturon', 'gasolina', 'temp'].forEach((x) => state.on.delete(x)); if (scenario !== 'llave') state.on.delete('llave'); else state.on.add('llave'); };
   function contact() {
     clear(); state.contact = true; state.rpm = 0; state.warn = '';
     state.on = new Set(ROW.filter((x) => !['giro', 'alta', 'antiniebla', 'puerta'].includes(x)));
     state.fuel = scenario === 'normal' ? 5 : 4; state.temp = 1;
     msg('Con la llave en MAR se encienden casi todas las luces para probarlas. La bomba de gasolina zumba unos segundos.');
-    later(1500, () => { ['abs', 'airbag', 'cinturon', 'gasolina', 'temp'].forEach((x) => state.on.delete(x)); if (scenario !== 'llave') state.on.delete('llave'); else state.on.add('llave'); });
+    later(1500, endLampTest);
     later(1600, () => msg(scenario === 'llave' ? 'La luz de la llave queda encendida junto con la de motor: el auto no reconoce la llave y no arrancará. Vuelve a STOP y luego a MAR, o prueba la otra llave.' : 'Quedan encendidas batería, aceite, motor y freno de mano: es normal antes de arrancar. Al arrancar deben apagarse.'));
     draw();
   }
   function start() {
     if (!state.contact) contact();
-    clear();
+    clear(); endLampTest();
     if (scenario === 'llave') { msg('El motor gira pero el inmovilizador no deja arrancar.'); state.rpm = 250; draw(); later(2500, () => { state.rpm = 0; }); return; }
     state.rpm = 250; draw(); msg('Dando arranque…');
     if (scenario === 'tuyo') {

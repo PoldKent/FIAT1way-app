@@ -3,8 +3,8 @@
 import * as THREE from './vendor/three.module.min.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
-import { mat, glass, steel, plastic, rbox, label, flowParticles } from './sim-helpers.js?v=202612230455';
-import { carMapScene, wheelScene } from './scenes-car.js?v=202612230455';
+import { mat, glass, steel, plastic, rbox, label, flowParticles } from './sim-helpers.js?v=202612240013';
+import { carMapScene, wheelScene } from './scenes-car.js?v=202612240013';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -482,12 +482,13 @@ export function mount(el, opts = {}) {
     const stream = rc.captureStream(30);
     const type = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'].find((m) => MediaRecorder.isTypeSupported(m)) || '';
     chunks = [];
+    const name = $('#sc').value;
     rec = new MediaRecorder(stream, type ? { mimeType: type, videoBitsPerSecond: 4e6 } : undefined);
     rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
     rec.onstop = () => {
       const blob = new Blob(chunks, { type: rec.mimeType || 'video/webm' });
       const ext = (rec.mimeType || '').includes('mp4') ? 'mp4' : 'webm';
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `uno-simulacion-${$('#sc').value}.${ext}`; a.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `uno-simulacion-${name}.${ext}`; a.click();
       rec = null; $('#rec').textContent = '🎬 Grabar video'; $('#recInfo').textContent = 'Video guardado en Descargas.';
     };
     rec.start(500);
