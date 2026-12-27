@@ -19,6 +19,18 @@ export const SOURCES = {
   R1: { t: 'Informe sobre tu falla preparado en el chat (dic. 2026): talleres brasileños del motor Fire Evo, foros de dueños y prensa boliviana', u: null },
   M2: { t: 'Manual de uso y mantenimiento Fiat Uno 1.4 / Way 1.4, impreso IV/2011 (el que compartiste)', u: null },
   S12: { t: 'Los Tiempos: YPFB garantiza combustible sin riesgo para motores (6 may. 2026)', u: 'https://www.lostiempos.com/actualidad/economia/20260506/ypfb-garantiza-combustible-riesgo-motores' },
+  S15: { t: 'Motor Magazine: Dodge V8 con cuatro válvulas de admisión dobladas que explotaba por la admisión (abr. 2009, en inglés)', u: 'https://www.motor.com/magazine-summary/trouble-shooter-april-2009/' },
+  S16: { t: 'General Motors: boletín sobre válvulas pegadas por carbonilla (2024, en inglés; motores GM)', u: 'https://static.nhtsa.gov/odi/tsbs/2024/MC-11004761-0001.pdf' },
+  S17: { t: 'Underhood Service: diagnóstico de un motor que gira y no arranca (en inglés)', u: 'https://www.underhoodservice.com/tech-tip-diagnosing-an-engine-that-won-t-start/' },
+  S18: { t: 'Auto Bild: rotura de la correa dentada (en alemán)', u: 'https://www.autobild.de/artikel/zahnriemenriss-16764971.html' },
+  S19: { t: 'André Citroën Club: testimonio de un dueño (foro, en alemán)', u: 'https://www.andre-citroen-club.de/forums/topic/18969-wunderbar-zahnriemen-heute-gerissen-2-tage-vorm-wechsel/' },
+  S20: { t: 'Mobil: cómo se hace la prueba de fugas por cilindro (en inglés)', u: 'https://www.mobil.com/en/lubricants/for-personal-vehicles/auto-care/vehicle-maintenance/how-to-do-a-leakdown-test' },
+  S21: { t: 'Sua Oficina Online: plan de revisión del Fiat Grand Siena, con 1.4 Evo entre sus versiones (en portugués)', u: 'https://www.suaoficinaonline.com.br/conteudo/plano-revisao-fiat-grand-siena/' },
+  S22: { t: 'NSC Total: plazo de la correa según el manual del Grand Siena 2019 (en portugués)', u: 'https://www.nsctotal.com.br/noticias/correia-dentada-vencida-pode-destruir-o-motor-prazo-nao-depende-so-da-quilometragem' },
+  S23: { t: 'Opinautos: casos de correa de distribución contados por dueños del Uno', u: 'https://www.opinautos.com/mx/fiat/uno/defectos/correa-de-distribucion' },
+  S24: { t: 'Sensor Automotriz: qué pasa si las válvulas están carbonizadas', u: 'https://sensorautomotriz.com/preguntas-frecuentes/que-pasa-si-las-valvulas-estan-carbonizadas' },
+  S25: { t: 'Apex Tech Nation: guía de la prueba de compresión (en inglés)', u: 'https://apextechnation.com/articles/compression-testing-guide' },
+  S26: { t: 'DD Motors: por qué se doblan las válvulas al cortarse la correa (en ruso)', u: 'https://ddmotors.ru/blog/post/pochemu-posle-obryva-remnya-grm-gnyot-klapana' },
 };
 
 // Ficha técnica. "nota" explica diferencias entre fuentes.

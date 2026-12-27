@@ -1,7 +1,7 @@
 // Buscador del inicio: palabras de todos los días → guía o pantalla que corresponde.
-import { GUIDES } from './guias.js?v=202612230455';
-import { LIGHTS } from './data.js?v=202612230455';
-import { TOPIC_INDEX } from './manual.js?v=202612230455';
+import { GUIDES } from './guias.js?v=202612270815';
+import { LIGHTS } from './data.js?v=202612270815';
+import { TOPIC_INDEX } from './manual.js?v=202612270815';
 
 export const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9ñ ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -46,6 +46,7 @@ function entries() {
     ['🔌', 'Lector OBD2 por Bluetooth', 'Leer los códigos de falla', '#obd', 'obd codigo codigos escaner bluetooth elm327 falla', false],
     ['📷', 'Revisar con la cámara', 'Humo, fugas y movimiento', '#camara', 'camara foto video humo fuga', false],
     ['🎙️', 'Grabar y analizar un ruido', 'Herramienta de sonido', '#sonido', 'sonido ruido grabar microfono', false],
+    ['🩺', 'Válvulas por sonido', 'Analizar un video del arranque y la prueba de fugas', '#valvulas', 'valvula valvulas doblada dobladas compresion sonido arranque video fugas contraexplosion carbonilla carbon', true],
     ['📓', 'Bitácora de arreglos', 'Anota lo que le hiciste al auto', '#bitacora', 'bitacora anotar historial arreglos gastos', false],
     ['🧩', 'Caso real: Uno Way que no arrancaba', 'Lo aprendido de esa falla', '#caso', 'caso no arranca aprendido', false],
     ['🚗', 'Elegir mi modelo de Fiat', 'Mi Fiat y sus datos', '#mifiat', 'modelo fiat palio mobi strada argo cronos siena motor', false],

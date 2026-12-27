@@ -1,12 +1,12 @@
-import { SOURCES, SPECS, VERSION_NOTE, MAINTENANCE, COMMON_FAILURES, FUSES, LIGHTS, FUEL_BOLIVIA } from './data.js?v=202612230455';
-import { ICONS, COLOR_LABEL, CAR_SVG, FUEL_SVG } from './icons.js?v=202612230455';
-import { MANUAL_LIGHTS } from './manual.js?v=202612230455';
-import { mountCluster } from './cluster.js?v=202612230455';
-import { VERSION } from './version.js?v=202612230455';
-import { bindSearch } from './buscar.js?v=202612230455';
-import { GUIDES } from './guias.js?v=202612230455';
-import { getCar, carName, isFull, dataBanner, selectorHTML, bindSelector } from './modelo.js?v=202612230455';
-import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay } from './figs.js?v=202612230455';
+import { SOURCES, SPECS, VERSION_NOTE, MAINTENANCE, COMMON_FAILURES, FUSES, LIGHTS, FUEL_BOLIVIA } from './data.js?v=202612270815';
+import { ICONS, COLOR_LABEL, CAR_SVG, FUEL_SVG } from './icons.js?v=202612270815';
+import { MANUAL_LIGHTS } from './manual.js?v=202612270815';
+import { mountCluster } from './cluster.js?v=202612270815';
+import { VERSION } from './version.js?v=202612270815';
+import { bindSearch } from './buscar.js?v=202612270815';
+import { GUIDES } from './guias.js?v=202612270815';
+import { getCar, carName, isFull, dataBanner, selectorHTML, bindSelector } from './modelo.js?v=202612270815';
+import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay } from './figs.js?v=202612270815';
 
 const $ = (s, r = document) => r.querySelector(s);
 const view = $('#view');
@@ -66,6 +66,7 @@ const pages = {
         <a class="li" href="#tablero"><b>🚨</b><span>Qué significa cada luz del tablero</span></a>
         <a class="li" href="#camara"><b>📷</b><span>Revisar con la cámara (humo, fugas, correa)</span></a>
         <a class="li" href="#sonido"><b>🎙️</b><span>Grabar y analizar un ruido</span></a>
+        <a class="li" href="#valvulas"><b>🩺</b><span>Válvulas: qué dice el sonido del arranque</span></a>
         <a class="li" href="#bitacora"><b>📓</b><span>Bitácora de arreglos</span></a>
       </div>`;
   },
@@ -209,7 +210,7 @@ view.addEventListener('click', async (ev) => {
   v3d = { box, link: a, stop: null };
   const mine = v3d;
   try {
-    const m = await import('./sim3d.js?v=202612230455');
+    const m = await import('./sim3d.js?v=202612270815');
     if (v3d !== mine) return;
     mine.stop = m.mount(box, { embed: true, scene: q.get('s') || 'auto', hot: q.get('h') });
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -221,7 +222,7 @@ async function route() {
   closeV3d();
   if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
   const id = (location.hash || '#inicio').slice(1).split('?')[0];
-  const GROUP = { falla: 'inicio', noarranca: 'inicio', obd: 'herramientas', tablero: 'herramientas', camara: 'herramientas', sonido: 'herramientas', bitacora: 'herramientas', manual: 'mifiat', ficha: 'mifiat', mantenimiento: 'mifiat', fusibles: 'mifiat', fallas: 'mifiat', gasolina: 'mifiat', caso: 'mifiat', fuentes: 'mifiat', correa: 'mifiat', correas: 'mifiat' };
+  const GROUP = { falla: 'inicio', noarranca: 'inicio', obd: 'herramientas', tablero: 'herramientas', camara: 'herramientas', sonido: 'herramientas', bitacora: 'herramientas', manual: 'mifiat', ficha: 'mifiat', mantenimiento: 'mifiat', fusibles: 'mifiat', fallas: 'mifiat', gasolina: 'mifiat', caso: 'mifiat', fuentes: 'mifiat', correa: 'mifiat', correas: 'mifiat', valvulas: 'herramientas' };
   document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + (GROUP[id] || id)));
   const root = ROOTS.includes(id);
   document.body.classList.toggle('root', root);
@@ -230,16 +231,17 @@ async function route() {
   window.scrollTo(0, 0);
   view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
   try {
-    if (id === 'noarranca' || id === 'falla') { view.innerHTML = '<p class="muted">Cargando…</p>'; const g = id === 'falla' ? new URLSearchParams(location.hash.split('?')[1] || '').get('s') : 'noarranca'; const qs = new URLSearchParams(location.hash.split('?')[1] || ''); cleanup = (await import('./asistente.js?v=202612230455')).mount(view, g || 'noarranca', qs.get('p')); }
+    if (id === 'noarranca' || id === 'falla') { view.innerHTML = '<p class="muted">Cargando…</p>'; const g = id === 'falla' ? new URLSearchParams(location.hash.split('?')[1] || '').get('s') : 'noarranca'; const qs = new URLSearchParams(location.hash.split('?')[1] || ''); cleanup = (await import('./asistente.js?v=202612270815')).mount(view, g || 'noarranca', qs.get('p')); }
     else if (id === 'bitacora') renderLog();
-    else if (id === 'correa') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./correa.js?v=202612230455')).mount(view); }
-    else if (id === 'correas') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./correas.js?v=202612230455')).mount(view); }
-    else if (id === 'manual') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./manual.js?v=202612230455')).mount(view); if (!isFull()) view.insertAdjacentHTML('afterbegin', dataBanner()); }
-    else if (id === 'caso') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./caso.js?v=202612230455')).mount(view); }
-    else if (id === 'obd') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./obd.js?v=202612230455')).mount(view); }
-    else if (id === 'camara') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./camera.js?v=202612230455')).mount(view); }
-    else if (id === 'sonido') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./sound.js?v=202612230455')).mount(view); }
-    else if (id === 'sim3d') { view.innerHTML = '<p class="muted">Cargando el motor 3D…</p>'; cleanup = (await import('./sim3d.js?v=202612230455')).mount(view); }
+    else if (id === 'correa') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./correa.js?v=202612270815')).mount(view); }
+    else if (id === 'correas') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./correas.js?v=202612270815')).mount(view); }
+    else if (id === 'valvulas') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./valvulas.js?v=202612270815')).mount(view); }
+    else if (id === 'manual') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./manual.js?v=202612270815')).mount(view); if (!isFull()) view.insertAdjacentHTML('afterbegin', dataBanner()); }
+    else if (id === 'caso') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./caso.js?v=202612270815')).mount(view); }
+    else if (id === 'obd') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./obd.js?v=202612270815')).mount(view); }
+    else if (id === 'camara') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./camera.js?v=202612270815')).mount(view); }
+    else if (id === 'sonido') { view.innerHTML = '<p class="muted">Cargando…</p>'; cleanup = (await import('./sound.js?v=202612270815')).mount(view); }
+    else if (id === 'sim3d') { view.innerHTML = '<p class="muted">Cargando el motor 3D…</p>'; cleanup = (await import('./sim3d.js?v=202612270815')).mount(view); }
     else {
       view.innerHTML = (pages[id] || pages.inicio)();
       if (['ficha', 'mantenimiento', 'fusibles', 'fallas'].includes(id) && !isFull()) view.insertAdjacentHTML('afterbegin', dataBanner());
@@ -267,7 +269,7 @@ async function route() {
   view.focus({ preventScroll: true });
 }
 const ROOTS = ['inicio', 'herramientas', 'mifiat'];
-const TITLES = { inicio: 'Mi Fiat', herramientas: 'Mi Fiat', mifiat: 'Mi Fiat', sim3d: '3D', ficha: 'Ficha técnica', mantenimiento: 'Mantenimiento', fusibles: 'Fusibles', fallas: 'Fallas comunes', gasolina: 'Gasolina en Bolivia', tablero: 'Luces del tablero', fuentes: 'Fuentes', bitacora: 'Bitácora', camara: 'Cámara', sonido: 'Sonido', caso: 'Lo aprendido', manual: 'Manual', obd: 'Lector OBD2', correa: 'Correa dentada', correas: 'Correas del motor' };
+const TITLES = { inicio: 'Mi Fiat', herramientas: 'Mi Fiat', mifiat: 'Mi Fiat', sim3d: '3D', ficha: 'Ficha técnica', mantenimiento: 'Mantenimiento', fusibles: 'Fusibles', fallas: 'Fallas comunes', gasolina: 'Gasolina en Bolivia', tablero: 'Luces del tablero', fuentes: 'Fuentes', bitacora: 'Bitácora', camara: 'Cámara', sonido: 'Sonido', caso: 'Lo aprendido', manual: 'Manual', obd: 'Lector OBD2', valvulas: 'Válvulas por sonido', correa: 'Correa dentada', correas: 'Correas del motor' };
 // pila propia para que "volver" nunca saque de la app
 const stack = [location.hash || '#inicio'];
 window.addEventListener('hashchange', () => {

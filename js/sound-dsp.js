@@ -160,32 +160,6 @@ export function analyzeIdle(x, sr) {
   return { rpm, conf: p.conf, cv, cycle, notes };
 }
 
-export function analyzeCrank(x, sr) {
-  const rate = 200;
-  const env = bandPassEnv(x, sr, 30, 600, 1 / rate);
-  const loud = Array.from(env).filter((v) => v > mean(env) * 0.5);
-  const p = periodicity(env, rate, 2, 20); // 60–600 rpm
-  const rpm = Math.round(p.f * 30);
-  const pk = peaks(env, rate, 0.6 / (p.f || 5));
-  const amps = pk.map((i) => env[i]);
-  const cv = amps.length > 4 ? std(amps) / mean(amps) : 0;
-  // ¿arrancó? sube mucho la frecuencia en la parte final
-  const tail = x.subarray(Math.floor(x.length * 0.7));
-  const tailIdle = analyzeIdle(tail, sr);
-  const notes = [];
-  if (!loud.length || p.conf < 0.2) {
-    notes.push(['warn', 'No se distingue el ritmo del arranque. Graba desde cerca del capó, empieza a grabar y luego da arranque 4 a 5 segundos.']);
-  } else {
-    if (rpm < 150) notes.push(['bad', `Arranque lento (~${rpm} rpm). Probable batería baja, bornes sucios o motor de arranque.`]);
-    else if (rpm > 380 && cv < 0.15) notes.push(['bad', `Arranque rápido y muy parejo (~${rpm} rpm), como si no hubiera compresión. Una correa dentada cortada puede sonar así. Que el taller lo verifique antes de seguir dando arranque, y no lo remolques en cambio para hacerlo arrancar.`]);
-    else notes.push(['ok', `Velocidad de arranque normal (~${rpm} rpm). El problema probablemente no es la batería: revisa gasolina y chispa.`]);
-    if (cv > 0.4 && rpm >= 150 && rpm <= 380) notes.push(['warn', 'Compresiones desparejas: un cilindro podría tener poca compresión (válvula trabada o mal sellada).']);
-  }
-  const rms = (a) => Math.sqrt(mean(Array.from(a, (v) => v * v)));
-  if (tailIdle.conf > 0.5 && tailIdle.rpm > 600 && tailIdle.rpm < 1600 && tailIdle.rpm > rpm * 2.5 && rms(tail) > 0.3 * rms(x)) notes.push(['ok', `Al final parece que el motor arrancó (~${tailIdle.rpm} rpm).`]);
-  return { rpm, conf: p.conf, cv, notes };
-}
-
 export function analyzePump(x, sr) {
   const size = 2048, hop = 1024, frameS = hop / sr;
   const flags = [];
