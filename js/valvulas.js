@@ -1,7 +1,7 @@
 // Válvulas por sonido: qué se puede saber, análisis de un video ya grabado y prueba de fugas con el mecánico.
-import { analyzeCranking, crankNotes, hissLevel, leakVerdict, synthCrank, PLACES } from './valvulas-dsp.js?v=202612270815';
-import { recorder } from './grabar.js?v=202612270815';
-import { SOURCES } from './data.js?v=202612270815';
+import { analyzeCranking, crankNotes, hissLevel, leakVerdict, synthCrank, PLACES } from './valvulas-dsp.js?v=202612270805';
+import { recorder } from './grabar.js?v=202612270805';
+import { SOURCES } from './data.js?v=202612270805';
 
 const KEY = 'uno-fugas-v1';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

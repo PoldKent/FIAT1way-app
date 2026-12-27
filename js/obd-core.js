@@ -162,6 +162,14 @@ export function parseDTCResponse(raw, mode = 0x43) {
   return [...out];
 }
 
+// Distingue "sin códigos" de "no hubo respuesta": un error de comunicación no puede mostrarse como auto sano.
+export function readDTCs(raw, mode, carOk = true) {
+  const lines = cleanLines(raw);
+  if (lines.some((l) => /NO DATA/i.test(l))) { if (carOk) return []; throw new Error('el auto no contesta. Revisa que la llave esté en MAR'); }
+  if (!lines.some((l) => (hexBytes(l.replace(/^[0-9A-F]:/i, '')) || []).includes(mode))) throw new Error(`respuesta no válida (${lines.join(' ') || 'vacía'}). Revisa que la llave esté en MAR y vuelve a intentar`);
+  return parseDTCResponse(raw, mode);
+}
+
 // ---------- Datos en vivo (modo 01) ----------
 export const PIDS = {
   '01': { n: 'Estado de la luz de falla', parse: ([a]) => ({ v: a & 0x80 ? 'Encendida' : 'Apagada', extra: `${a & 0x7f} código(s) guardado(s)` }) },
@@ -195,7 +203,7 @@ export function parsePID(raw, pid) {
 // transport: { write(text), onData(cb) }. Envía un comando y espera el prompt ">".
 export class ELM {
   constructor(transport, log = () => {}) {
-    this.t = transport; this.buf = ''; this.wait = null; this.log = log; this.queue = Promise.resolve();
+    this.t = transport; this.buf = ''; this.wait = null; this.log = log; this.queue = Promise.resolve(); this.carOk = true;
     transport.onData((s) => {
       this.buf += s;
       if (this.buf.includes('>') && this.wait) { const r = this.buf; this.buf = ''; const w = this.wait; this.wait = null; w(r); }
@@ -206,7 +214,7 @@ export class ELM {
       this.buf = '';
       const to = setTimeout(() => { this.wait = null; reject(new Error(`Sin respuesta a ${cmd}`)); }, timeout);
       this.wait = (r) => { clearTimeout(to); this.log(`> ${cmd}\n${r.trim()}`); resolve(r); };
-      this.t.write(cmd + '\r');
+      Promise.resolve().then(() => this.t.write(cmd + '\r')).catch((e) => { clearTimeout(to); this.wait = null; reject(e); });
     });
     this.queue = this.queue.then(run, run);
     return this.queue;
@@ -216,15 +224,17 @@ export class ELM {
     for (const c of ['ATE0', 'ATL0', 'ATS1', 'ATH0', 'ATSP0']) await this.send(c);
     const probe = await this.send('0100', 12000);
     const ok = !/UNABLE|ERROR|NO DATA|STOPPED/i.test(probe);
+    this.carOk = ok;
     let proto = '';
     try { proto = cleanLines(await this.send('ATDPN')).pop() || ''; } catch { /* algunos clones no lo soportan */ }
     return { id: cleanLines(id).pop() || 'ELM327', ok, proto };
   }
   async voltage() { const r = await this.send('ATRV'); const m = r.match(/(\d+(\.\d+)?)\s*V/i); return m ? parseFloat(m[1]) : null; }
   async dtcs() {
-    const stored = parseDTCResponse(await this.send('03', 8000), 0x43);
-    const pending = parseDTCResponse(await this.send('07', 8000), 0x47);
-    return { stored, pending: pending.filter((c) => !stored.includes(c)) };
+    const stored = readDTCs(await this.send('03', 8000), 0x43, this.carOk);
+    let pending = [], pendingOk = true;
+    try { pending = readDTCs(await this.send('07', 8000), 0x47, this.carOk); } catch { pendingOk = false; } // algunos módulos no dan pendientes
+    return { stored, pending: pending.filter((c) => !stored.includes(c)), pendingOk };
   }
   async clear() { const r = await this.send('04', 8000); return /44/.test(r.replace(/\s/g, '')); }
   async pid(p) { return parsePID(await this.send('01' + p, 3000), p); }

@@ -85,7 +85,7 @@ export function mount(el) {
 
   const $ = (s) => el.querySelector(s);
   const vid = $('#vid');
-  let stream = null, track = null, mode = 'mirar', facing = 'environment', zoom = 1, torchOn = false, raf = 0;
+  let stream = null, track = null, mode = 'mirar', facing = 'environment', zoom = 1, torchOn = false, raf = 0, gen = 0;
   const work = document.createElement('canvas');
   const wctx = work.getContext('2d', { willReadFrequently: true });
 
@@ -180,14 +180,20 @@ export function mount(el) {
 
   async function start() {
     stop();
+    const mine = gen;
+    let s;
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false });
+      s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false });
     } catch (e) {
+      if (mine !== gen) return;
       $('#camHelp').innerHTML = `<span class="pill bad">Sin cámara</span> ${esc(e.name === 'NotAllowedError' ? 'Diste “No permitir”. Activa el permiso de cámara para esta página en los ajustes del navegador.' : (e.message || e))}`;
       return;
     }
-    track = stream.getVideoTracks()[0];
+    // si mientras se pedía el permiso se salió de la pantalla o se volvió a tocar, apaga esta cámara
+    if (mine !== gen) { s.getTracks().forEach((t) => t.stop()); return; }
+    stream = s; track = stream.getVideoTracks()[0];
     vid.srcObject = stream; await vid.play().catch(() => {});
+    if (mine !== gen) return;
     const caps = track.getCapabilities ? track.getCapabilities() : {};
     $('#torch').disabled = !caps.torch;
     $('#zoomIn').disabled = $('#zoomOut').disabled = $('#snap').disabled = $('#flip').disabled = false;
@@ -197,9 +203,10 @@ export function mount(el) {
     cancelAnimationFrame(raf); loop();
   }
   function stop() {
-    cancelAnimationFrame(raf);
+    gen++; cancelAnimationFrame(raf);
     if (stream) stream.getTracks().forEach((t) => t.stop());
-    stream = null; track = null; torchOn = false;
+    stream = null; track = null; torchOn = false; vid.srcObject = null;
+    ['#torch', '#zoomIn', '#zoomOut', '#snap', '#flip'].forEach((b) => { $(b).disabled = true; }); $('#torch').classList.remove('on');
     $('#startCam').textContent = '▶️ Encender cámara';
   }
   function applyZoom() {
