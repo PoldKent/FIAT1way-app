@@ -1,10 +1,11 @@
-import { analyzeIdle, analyzeCrank, analyzePump, analyzeNoise, synth, EXAMPLES } from './sound-dsp.js?v=202612240013';
+import { analyzeCranking, crankNotes } from './valvulas-dsp.js?v=202612270805';
+import { analyzeIdle, analyzePump, analyzeNoise, synth, EXAMPLES } from './sound-dsp.js?v=202612270805';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const MODES = {
   idle: { n: 'Motor en ralentí', secs: 10, how: 'Con el motor encendido y caliente, en neutro, acerca el celular al motor (capó abierto, lejos del ventilador) y graba 10 s.' },
-  crank: { n: 'Arranque', secs: 8, how: 'Pon el celular cerca del capó, empieza a grabar y luego da arranque 4 a 5 segundos. Mide si la batería y el motor de arranque giran bien.' },
+  crank: { n: 'Arranque', secs: 8, how: 'Pon el celular cerca del capó, empieza a grabar y luego da arranque 4 a 5 segundos. Mide a qué velocidad gira y si los golpes son parejos.' },
   pump: { n: 'Bomba al dar contacto', secs: 6, how: 'Motor apagado, todo en silencio. Deja el celular en el asiento trasero, empieza a grabar y da contacto (sin arrancar). La bomba debería zumbar unos segundos.' },
   noise: { n: 'Ruido raro', secs: 10, how: 'Graba cerca de donde sale el ruido. Si puedes, escribe las rpm que marca el cuentavueltas para comparar el ritmo.' },
 };
@@ -27,6 +28,8 @@ export function mount(el) {
     <label>¿Qué vas a grabar?</label>
     <select id="mode">${Object.entries(MODES).map(([k, m]) => `<option value="${k}">${m.n}</option>`).join('')}</select>
     <p class="small muted" id="how"></p>
+    <div id="crankBox" class="card alert small" hidden><b>⛔ Si se apagó andando y no arranca, no grabes un arranque nuevo.</b> Primero hay que revisar la correa dentada y el punto. <a href="#valvulas">Analiza un video que ya tengas</a>.
+      <label class="row" style="color:inherit;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="crankOk"> <span>Mi auto arranca, o el taller ya revisó la correa y el punto.</span></label></div>
     <div id="rpmBox" hidden><label>Rpm del cuentavueltas (opcional)</label><input id="rpm" type="number" inputmode="numeric" placeholder="ej. 850"></div>
     <div class="row" style="margin:.6rem 0">
       <button class="btn primary" id="rec">⏺️ Grabar</button>
@@ -55,6 +58,7 @@ export function mount(el) {
     const m = $('#mode').value;
     $('#how').textContent = MODES[m].how;
     $('#rpmBox').hidden = m !== 'noise';
+    $('#crankBox').hidden = m !== 'crank';
   };
   $('#mode').onchange = setMode; setMode();
 
@@ -134,7 +138,7 @@ export function mount(el) {
   function analyze(mode, x, sr) {
     const rpm = Number($('#rpm').value) || 0;
     if (mode === 'idle') return analyzeIdle(x, sr);
-    if (mode === 'crank') return analyzeCrank(x, sr);
+    if (mode === 'crank') return { notes: crankNotes(analyzeCranking(x, sr)) };
     if (mode === 'pump') return analyzePump(x, sr);
     return analyzeNoise(x, sr, rpm);
   }
@@ -149,6 +153,7 @@ export function mount(el) {
 
   async function record() {
     if (recording) return stopRec();
+    if ($('#mode').value === 'crank' && !$('#crankOk').checked) { $('#recInfo').textContent = 'Marca la casilla de arriba para grabar un arranque.'; return; }
     if (!(await open())) return;
     if (ctx.state === 'suspended') await ctx.resume();
     chunks = []; recMode = $('#mode').value; recording = true; startT = performance.now();

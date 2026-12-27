@@ -1,5 +1,5 @@
 // Las tres correas del motor: cuál cambiar según lo que pasa y cuándo se cambió cada una.
-import { isFull, carName } from './modelo.js?v=202612240013';
+import { isFull, carName } from './modelo.js?v=202612270805';
 
 const KEY = 'uno-correas-v1';
 const enc = encodeURIComponent;

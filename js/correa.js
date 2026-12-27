@@ -1,6 +1,6 @@
 // Correa dentada (distribución) del Fire Evo 1.4: dónde está, cuándo cambiarla y videos del cambio.
-import { beltStates } from './figs.js?v=202612240013';
-import { isFull, carName } from './modelo.js?v=202612240013';
+import { beltStates } from './figs.js?v=202612270805';
+import { isFull, carName } from './modelo.js?v=202612270805';
 
 const KEY = 'uno-correa-v1';
 const enc = encodeURIComponent;
@@ -84,7 +84,7 @@ export function mount(el) {
       <ul class="small" style="margin-top:0">
         <li>Pide el <b>kit completo</b>: correa y tensor. Pregunta si conviene cambiar también la bomba de agua.</li>
         <li>En el 1.4 Evo hay que trabar el motor con herramientas especiales (tiene variador de fase). Mejor en un taller que conozca el motor Fire Evo.</li>
-        <li><b>¿Dobló válvulas?</b> Puede doblar válvulas, pero no está confirmado para el 1.4 Fire Evo: las fuentes se contradicen y no hay dato de Fiat. Antes de abrir el motor o aceptar un precio de culata: con el motor ya a punto, que mire los pistones con una camarita por los agujeros de las bujías y haga una prueba de fugas en cada cilindro. Si el aire no se escapa, basta el kit de correa.</li>
+        <li><b>¿Dobló válvulas?</b> Puede doblar válvulas, pero no está confirmado para el 1.4 Fire Evo: las fuentes se contradicen y no hay dato de Fiat. Antes de abrir el motor o aceptar un precio de culata: con el motor ya a punto, que mire los pistones con una camarita por los agujeros de las bujías y haga una prueba de fugas en cada cilindro. Si el aire no se escapa, basta el kit de correa. <a href="#valvulas">Qué puede decir el sonido</a></li>
         <li><b>Referencia de Brasil (2026):</b> kit R$ 200–350 más R$ 150–300 de mano de obra. No hay precios bolivianos publicados.</li>
       </ul>
       <p class="small"><b>Videos del cambio</b> (se abren en YouTube; hay más en portugués de Brasil):</p>

@@ -1,6 +1,6 @@
 // Guías por síntoma para cualquier Fiat a nafta. Cada guía: pasos (pregunta, cómo verificar, respuestas) y soluciones.
 // Orden de lo más barato y fácil a lo más caro. Escrito con palabras propias (manuales M1/M2, informe R1, conocimiento general de mecánica).
-import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay, beltStates, camView } from './figs.js?v=202612240013';
+import { fuseGoodBad, fuseColors, fuseBoxMap, engineBay, beltStates, camView } from './figs.js?v=202612270805';
 const FUSE_FIG = () => `<h4 style="margin:.6rem 0 .2rem">Dónde está la caja</h4>${engineBay('fusibles')}<h4 style="margin:.6rem 0 .2rem">Qué fusibles mirar</h4>${fuseBoxMap()}<p class="small">La tapa de la caja tiene dibujado el número de cada lugar: guíate por eso, porque el esquema es aproximado. En el Uno Way 1.4 Evo: <b>F21</b> es azul de 15 A (bomba de gasolina), <b>F22</b> es amarillo de 20 A (inyectores y bobina) y <b>F18</b> es rojo de 10 A (módulo del motor). En otros Fiat los números cambian: busca en la tapa el dibujo de la bomba, la bobina o “injection”.</p><h4 style="margin:.6rem 0 .2rem">Cómo saber si está quemado</h4>${fuseGoodBad()}<p class="small">El color dice los amperios. Si cambias uno, pon otro del mismo color.</p>${fuseColors()}<p class="small muted">Otra forma, sin sacarlos: cada fusible tiene dos puntitos de metal arriba. Con una lámpara de prueba y el contacto dado, si prende en los dos puntitos el fusible está bien.</p>`;
 
 const NA_STEPS = {
@@ -132,14 +132,14 @@ const NA_RESULTS = {
     why: 'La correa pudo saltar dientes, o se rompió el dientecito de traba del engranaje del cigüeñal y el engranaje se corrió. Esto último es una falla común en los motores Fire. Puede doblar válvulas, pero no está confirmado para el 1.4 Fire Evo: las fuentes se contradicen y no hay dato de Fiat.',
     do: ['No le des más arranque ni lo remolques en marcha.', 'Que pongan el motor a punto con las trabas y cambien el engranaje del cigüeñal si su traba está rota, junto con el kit de correa y tensor.', 'Antes de abrir el motor o aceptar un precio de culata: con el motor ya a punto, que mire los pistones con una camarita por los agujeros de las bujías y haga una prueba de fugas en cada cilindro. Si el aire no se escapa, basta el kit de correa.', 'Recién después, que den arranque y midan compresión, chispa y presión de gasolina.'],
     cost: 'Pide cotización del engranaje y del kit de correa antes de aceptar un arreglo de culata.',
-    links: [['#correa', '🔧 Correa dentada']],
+    links: [['#correa', '🔧 Correa dentada'], ['#valvulas', '🩺 Válvulas por sonido']],
   },
   R_correa_revisar: {
     t: 'Falta revisar la correa dentada antes de seguir', lvl: 'Importante: no gires el motor', bad: true,
     why: 'Mientras no se sepa si la correa está entera, cualquier arranque puede empeorar el daño. Las demás pruebas de esta guía (gasolina y chispa) hacen girar el motor, así que esperan.',
     do: ['No le des más arranque ni lo remolques en marcha.', 'Llévalo al taller en grúa, o remolcado en punto muerto.', 'Pide que quiten la tapa plástica y miren la correa con el motor quieto.', 'Aunque la correa se vea sana, que compruebe el punto del motor con las trabas y revise el engranaje del cigüeñal: su dientecito de traba se rompe seguido en los motores Fire y deja el motor fuera de punto con la correa entera.', 'Si nunca se cambió, o pasó de 5 años o 60.000 km, que la cambien de todos modos: kit completo con tensor.', 'Con la correa revisada y sana, vuelve a esta guía y sigue con la gasolina y la chispa.'],
     cost: 'Referencia en Brasil (2026): kit R$ 200–350 más R$ 150–300 de mano de obra. No hay precios bolivianos publicados.',
-    links: [['#correa', '🔧 ¿Te toca cambiarla? y videos del cambio']],
+    links: [['#correa', '🔧 ¿Te toca cambiarla? y videos del cambio'], ['#valvulas', '🩺 Válvulas por sonido']],
   },
   R_correa: {
     q: { img: 'correia dentada Fiat Fire Evo 1.4 troca', vid: 'correia dentada Fiat Fire Evo 1.4 troca' },
@@ -147,7 +147,7 @@ const NA_RESULTS = {
     why: 'Sin correa, las válvulas no se mueven y el motor no puede arrancar. Puede doblar válvulas, pero no está confirmado para el 1.4 Fire Evo: las fuentes se contradicen y no hay dato de Fiat.',
     do: ['No des más arranques y no lo remolques en cambio para hacerlo arrancar.', 'Llévalo al taller en grúa, o remolcado en punto muerto.', 'Que cambien el kit completo: correa y tensor. En el 1.4 Evo hacen falta herramientas para trabar el volante y el árbol de levas.', 'Antes de abrir el motor o aceptar un precio de culata: con el motor ya a punto, que mire los pistones con una camarita por los agujeros de las bujías y haga una prueba de fugas en cada cilindro. Si el aire no se escapa, basta el kit de correa.'],
     cost: 'Referencia en Brasil (2026): kit R$ 200–350 más R$ 150–300 de mano de obra; reparar la culata, R$ 2.500–5.000. No hay precios bolivianos publicados.',
-    links: [['#sim3d?s=auto&h=correa', '🧊 Dónde está la correa'], ['#correa', '🔧 Cambio y videos']],
+    links: [['#sim3d?s=auto&h=correa', '🧊 Dónde está la correa'], ['#correa', '🔧 Cambio y videos'], ['#valvulas', '🩺 Válvulas por sonido']],
   },
   R_chispa: {
     q: { img: 'bobina de ignição Fiat Uno Evo 1.4', vid: 'bobina de ignição Fiat Uno Evo 1.4' },
